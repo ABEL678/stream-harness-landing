@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство пользователя Stream-CAD</title>
+<style>
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{--navy:#12233f;--navy2:#1b355d;--ink:#17263b;--muted:#5d708a;--line:#d8e1ee;--soft:#f4f7fb;--gold:#c88a12;--red:#b42318;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;}
+body{font-family:'Golos Text','Segoe UI',Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.47;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+@page{size:A4;margin:0;}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;page-break-after:always;break-after:page;padding:19mm 17mm 16mm;display:flex;flex-direction:column;}
+.page:last-child{page-break-after:auto;break-after:auto;}
+.ph{display:flex;justify-content:space-between;align-items:baseline;height:7mm;border-bottom:1px solid var(--line);font-size:7.4pt;color:#72839a;letter-spacing:.2px;flex:0 0 auto;}
+.ph b{color:var(--navy);font-weight:600;}
+.body{flex:1;min-height:0;padding-top:5mm;overflow:hidden;}
+.pf{display:flex;justify-content:space-between;align-items:baseline;height:6mm;border-top:1px solid var(--line);font-size:7.2pt;color:#7c8da3;flex:0 0 auto;}
+.pf .pno{font-size:8pt;color:var(--navy);font-weight:600;}
+h2{font-size:20pt;line-height:1.12;letter-spacing:-.35px;color:var(--navy);margin:0 0 4mm;font-weight:700;}
+h3{font-size:12pt;line-height:1.25;color:var(--navy2);margin:5mm 0 2mm;font-weight:600;}
+h4{font-size:10pt;color:var(--navy);margin:4mm 0 1.5mm;}
+p{margin:0 0 2.8mm;}
+ul,ol{margin:0 0 3mm 5mm;padding:0;}
+li{margin:0 0 1.2mm;}
+b{font-weight:600;color:#10213a;}
+.note{background:var(--soft);border-left:3px solid var(--gold);padding:3mm 4mm;margin:3mm 0 3.5mm;font-size:8.9pt;color:#33475f;border-radius:0 2px 2px 0;}
+.warn{background:#fff5f3;border-left:3px solid var(--red);padding:3mm 4mm;margin:3mm 0 3.5mm;font-size:8.9pt;color:#5e2a25;border-radius:0 2px 2px 0;}
+.placeholder{background:#fff9e8;border:1px dashed #d9a83a;padding:2.5mm 3mm;font-size:8.4pt;color:#6b4c0d;margin:2.5mm 0;}
+.steps{counter-reset:step;list-style:none;margin-left:0;}
+.steps li{counter-increment:step;position:relative;padding-left:9mm;margin-bottom:2mm;}
+.steps li::before{content:counter(step);position:absolute;left:0;top:.1mm;width:5.6mm;height:5.6mm;border-radius:50%;background:var(--navy);color:#fff;font-size:7.4pt;display:flex;align-items:center;justify-content:center;font-weight:600;}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:8.3pt;line-height:1.35;}
+th{background:#eaf0f8;color:var(--navy);text-align:left;font-weight:600;padding:2mm 2.2mm;border:1px solid var(--line);}
+td{padding:1.8mm 2.2mm;border:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#fafcff;}
+.fig{margin:2mm 0 3.5mm;border:1px solid #cfdae8;border-radius:2px;overflow:hidden;background:#f7f9fc;box-shadow:0 2px 7px rgba(18,35,63,.08);}
+.fig img{display:block;width:100%;height:auto;}
+.fig figcaption{font-size:7.6pt;line-height:1.35;color:#5d708a;padding:2mm 2.5mm;border-top:1px solid #e0e8f2;background:#fbfdff;}
+.fig-wide{width:100%;}
+.fig-half{width:calc(50% - 2mm);display:inline-block;vertical-align:top;margin-right:3mm;}
+.fig-half:nth-of-type(2n){margin-right:0;}
+.fig-row{display:flex;gap:3mm;align-items:flex-start;}
+.fig-row .fig{margin-top:0;}
+.fig-row .fig-half{width:calc(50% - 1.5mm);margin-right:0;}
+.small{font-size:7.8pt;color:var(--muted);}
+.kicker{font-size:7.4pt;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:2mm;}
+/* cover */
+.cover{width:210mm;height:297mm;position:relative;overflow:hidden;background:#08111f;color:#fff;page-break-after:always;break-after:page;padding:24mm 22mm 18mm;display:flex;flex-direction:column;}
+.cover-grid{position:absolute;inset:0;background:radial-gradient(620px 420px at 90% 6%,rgba(59,107,240,.28),transparent 62%),radial-gradient(560px 420px at 0% 100%,rgba(200,138,18,.16),transparent 60%),linear-gradient(140deg,#08111f,#0d1d36 70%,#10233f);}
+.cover-grid::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(154,167,189,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(154,167,189,.06) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 75%);}
+.cover-brand{position:relative;z-index:1;display:flex;gap:3mm;align-items:center;font-size:9pt;letter-spacing:2px;color:#dbe8fb;}
+.cover-mark{width:10mm;height:10mm;border:1px solid rgba(240,180,41,.6);border-radius:2.5mm;display:flex;align-items:center;justify-content:center;color:#f0b429;font-size:7.5pt;font-weight:700;background:rgba(240,180,41,.1);}
+.cover-kicker{position:relative;z-index:1;margin-top:32mm;color:#f0b429;font-size:8pt;letter-spacing:2.4px;font-weight:600;}
+.cover h1{position:relative;z-index:1;margin:5mm 0 0;font-size:37pt;line-height:1.06;letter-spacing:-1.2px;font-weight:700;color:#fff;}
+.cover h1 span{color:#f0b429;}
+.cover-sub{position:relative;z-index:1;margin-top:8mm;font-size:12pt;line-height:1.45;color:#b9c8de;max-width:145mm;}
+.cover-meta{position:relative;z-index:1;display:flex;flex-direction:column;gap:2.2mm;margin-top:22mm;font-size:8.4pt;color:#9fb1c9;}
+.cover-meta b{color:#e8f0fc;font-weight:500;}
+.cover-bottom{position:relative;z-index:1;margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid rgba(154,167,189,.28);padding-top:4mm;font-size:7.8pt;color:#8195b0;}
+/* toc */
+.toc-page-wrap{padding-top:6mm;}
+.toc-kicker{font-size:7.4pt;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:600;}
+.toc-title{font-size:24pt;margin:2mm 0 7mm;color:var(--navy);}
+.toc-row{display:flex;align-items:baseline;gap:2mm;font-size:8.9pt;line-height:1.25;padding:1.15mm 0;border-bottom:1px solid #eef2f7;}
+.toc-row.toc-sub{padding-left:8mm;font-size:8.2pt;color:#40536b;border-bottom:none;}
+.toc-label{flex:0 0 auto;max-width:150mm;}
+.toc-dots{flex:1;border-bottom:1px dotted #c4cfdd;transform:translateY(-1px);min-width:8mm;}
+.toc-page{flex:0 0 10mm;text-align:right;color:var(--navy);font-weight:600;}
+.toc-sub .toc-page{color:#40536b;font-weight:500;}
+/* final */
+.ending{border-top:2px solid var(--gold);padding-top:4mm;margin-top:7mm;font-size:8.4pt;color:var(--muted);}
+</style></head><body>
+
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-brand"><span class="cover-mark">SC</span><span>STREAM-CAD</span></div>
+  <div class="cover-kicker">СРЕДА ОБЩИХ ДАННЫХ</div>
+  <h1>Руководство<br>пользователя<br><span>Stream-CAD</span></h1>
+  <p class="cover-sub">Среда общих данных для проектной документации.<br>Работает в браузере, без внедрения.</p>
+  <div class="cover-meta">
+    <span>Демонстрационный проект: <b>DEMO-2026</b></span>
+    <span>Шифры: <b>2345-12-АР-01</b> и другие</span>
+    <span>РВИ: <b>3-26</b> · версии <b>v1/v2</b> · итог <b>B</b></span>
+  </div>
+  <div class="cover-bottom"><span>© Белов А. В., 2026</span><span>Версия 1.0 · декабрь 2026</span></div>
+</div>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>Содержание</span></div><div class="body"><div class="toc-page-wrap"><div class="toc-kicker">Содержание</div><h2 class="toc-title">Оглавление</h2><div class="toc-row"><span class="toc-label">1. Введение</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row toc-sub"><span class="toc-label">1.1. Общие сведения о системе</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row toc-sub"><span class="toc-label">1.2. Демонстрационный проект</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row toc-sub"><span class="toc-label">1.3. Доступ и авторизация</span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row toc-sub"><span class="toc-label">1.4. Ограничения текущей версии</span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row"><span class="toc-label">2. Интерфейс и навигация</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row toc-sub"><span class="toc-label">2.1. Главный экран и список проектов</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row toc-sub"><span class="toc-label">2.2. Вкладки проекта</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row toc-sub"><span class="toc-label">2.3. Командная палитра и поиск</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label">2.4. Уведомления, PWA и офлайн-страница</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row"><span class="toc-label">3. Проекты</span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row toc-sub"><span class="toc-label">3.1. Создание проекта</span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row toc-sub"><span class="toc-label">3.2. Поля проекта и права</span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row toc-sub"><span class="toc-label">3.3. Вкладки проекта и корзина</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row"><span class="toc-label">4. Документы</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row toc-sub"><span class="toc-label">4.1. Загрузка документа</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row toc-sub"><span class="toc-label">4.2. Состояния, зоны и итог согласования</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row toc-sub"><span class="toc-label">4.3. Публичные share-ссылки</span><span class="toc-dots"></span><span class="toc-page">12</span></div><div class="toc-row"><span class="toc-label">5. Версии</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label">5.1. Создание версии</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label">5.2. Журнал «Запись изменений»</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row"><span class="toc-label">6. Сравнение версий</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row toc-sub"><span class="toc-label">6.1. Подготовка сравнения</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row toc-sub"><span class="toc-label">6.2. Режимы «Рядом», «Шторка», «Наложение»</span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row"><span class="toc-label">7. Замечания</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row toc-sub"><span class="toc-label">7.1. Создание маркером или областью</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row toc-sub"><span class="toc-label">7.2. Поля замечания</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row toc-sub"><span class="toc-label">7.3. Панель и реестр замечаний</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row toc-sub"><span class="toc-label">7.4. Отработка и статусы</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row toc-sub"><span class="toc-label">7.5. «Мои замечания» и уведомления</span><span class="toc-dots"></span><span class="toc-page">19</span></div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">2</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>Содержание</span></div><div class="body"><div class="toc-page-wrap"><div class="toc-kicker">Содержание</div><h2 class="toc-title">Оглавление · продолжение</h2><div class="toc-row"><span class="toc-label">8. РВИ</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row toc-sub"><span class="toc-label">8.1. Назначение и формы 9/9а</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row toc-sub"><span class="toc-label">8.2. Создание черновика</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row toc-sub"><span class="toc-label">8.3. Утверждение</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row toc-sub"><span class="toc-label">8.4. Документы РВИ и история</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row toc-sub"><span class="toc-label">8.5. Печатная форма</span><span class="toc-dots"></span><span class="toc-page">22</span></div><div class="toc-row toc-sub"><span class="toc-label">8.6. Аннулирование</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row toc-sub"><span class="toc-label">8.7. Подлинники и электронная копия</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row"><span class="toc-label">9. Печатные формы и экспорты</span><span class="toc-dots"></span><span class="toc-page">24</span></div><div class="toc-row"><span class="toc-label">10. Задания между разделами</span><span class="toc-dots"></span><span class="toc-page">25</span></div><div class="toc-row toc-sub"><span class="toc-label">10.1. Создание задания</span><span class="toc-dots"></span><span class="toc-page">25</span></div><div class="toc-row toc-sub"><span class="toc-label">10.2. Статусы и приоритеты</span><span class="toc-dots"></span><span class="toc-page">25</span></div><div class="toc-row toc-sub"><span class="toc-label">10.3. Вложения, чек-лист и матрица</span><span class="toc-dots"></span><span class="toc-page">26</span></div><div class="toc-row toc-sub"><span class="toc-label">10.4. Сводка по заданиям смежников</span><span class="toc-dots"></span><span class="toc-page">27</span></div><div class="toc-row"><span class="toc-label">11. Запросы RFI</span><span class="toc-dots"></span><span class="toc-page">28</span></div><div class="toc-row toc-sub"><span class="toc-label">11.1. Создание и статусы</span><span class="toc-dots"></span><span class="toc-page">28</span></div><div class="toc-row toc-sub"><span class="toc-label">11.2. Документы запроса и ответа</span><span class="toc-dots"></span><span class="toc-page">29</span></div><div class="toc-row toc-sub"><span class="toc-label">11.3. История и сводка</span><span class="toc-dots"></span><span class="toc-page">29</span></div><div class="toc-row"><span class="toc-label">12. Почта К10</span><span class="toc-dots"></span><span class="toc-page">30</span></div><div class="toc-row toc-sub"><span class="toc-label">12.1. Реестр внешней корреспонденции</span><span class="toc-dots"></span><span class="toc-page">30</span></div><div class="toc-row toc-sub"><span class="toc-label">12.2. Статусы и категории</span><span class="toc-dots"></span><span class="toc-page">31</span></div><div class="toc-row toc-sub"><span class="toc-label">12.3. Конвертация и дашборд ПДО</span><span class="toc-dots"></span><span class="toc-page">32</span></div><div class="toc-row toc-sub"><span class="toc-label">12.4. Пересылка, ответ и исходящие</span><span class="toc-dots"></span><span class="toc-page">33</span></div><div class="toc-row"><span class="toc-label">13. ИИ-помощник</span><span class="toc-dots"></span><span class="toc-page">34</span></div><div class="toc-row toc-sub"><span class="toc-label">13.1. Запрос к ИИ</span><span class="toc-dots"></span><span class="toc-page">34</span></div><div class="toc-row toc-sub"><span class="toc-label">13.2. Ответ-«Справка»</span><span class="toc-dots"></span><span class="toc-page">34</span></div><div class="toc-row toc-sub"><span class="toc-label">13.3. База знаний</span><span class="toc-dots"></span><span class="toc-page">35</span></div><div class="toc-row toc-sub"><span class="toc-label">13.4. Отчёты ГИПу</span><span class="toc-dots"></span><span class="toc-page">36</span></div><div class="toc-row toc-sub"><span class="toc-label">13.5. История запросов</span><span class="toc-dots"></span><span class="toc-page">36</span></div><div class="toc-row"><span class="toc-label">14. Роли и права</span><span class="toc-dots"></span><span class="toc-page">37</span></div><div class="toc-row toc-sub"><span class="toc-label">14.1. Глобальные роли</span><span class="toc-dots"></span><span class="toc-page">37</span></div><div class="toc-row toc-sub"><span class="toc-label">14.2. Роли в проекте и участники</span><span class="toc-dots"></span><span class="toc-page">38</span></div><div class="toc-row"><span class="toc-label">15. Поддержка</span><span class="toc-dots"></span><span class="toc-page">39</span></div><div class="toc-row"><span class="toc-label">Приложение А. Словарь терминов</span><span class="toc-dots"></span><span class="toc-page">40</span></div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">3</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>1. Введение</span></div><div class="body">
+<h2>1. Введение</h2>
+<h3>1.1. Общие сведения о системе</h3>
+<p><b>Stream-CAD</b> — среда общих данных (СОД) для проектной документации. Система объединяет документы, версии, замечания, разрешения на внесение изменений, задания, почту и ИИ-поиск в одном окне. Работает в браузере, без установки отдельного клиента.</p>
+<p>В руководстве описаны только те возможности, которые подтверждены аудитом и кодом текущей версии. Названия кнопок, вкладок и статусов приведены так, как они отображаются в интерфейсе.</p>
+<ul>
+<li><b>Документы:</b> структура ИРД / ПД / РД, разделы, папки, загрузка и версии.</li>
+<li><b>Согласование:</b> замечания на PDF, итог A/B/C, блокирующие замечания.</li>
+<li><b>Изменения:</b> версии с причиной, РВИ, формы 9/9а и форма 10.</li>
+<li><b>Коммуникации:</b> задания между разделами, RFI, почта К10 и уведомления.</li>
+<li><b>Поиск:</b> поиск по проекту, командная палитра и ИИ-поиск по документации.</li>
+</ul>
+<div class="note"><b>Демо-сценарий.</b> Все примеры в руководстве относятся к проекту <b>DEMO-2026 «Демо-проект ЖК Солнечный»</b>. Шифры документов — <b>2345-12-АР-01</b> и другие, РВИ — <b>3-26</b>, версии документа — <b>v1/v2</b>, итог согласования — <b>B</b>.</div>
+<h3>1.2. Демонстрационный проект</h3>
+<p>Проект DEMO-2026 предназначен для знакомства с системой. В нём есть структура папок ИРД / ПД / РД, семь рабочих разделов и служебный раздел COMMON.</p>
+<table>
+<thead><tr><th>Раздел</th><th>Назначение</th><th>Документ в демо</th></tr></thead>
+<tbody>
+<tr><td>АР</td><td>Архитектурные решения</td><td>2345-12-АР-01, 2345-12-АР-02</td></tr>
+<tr><td>КР</td><td>Конструктивные решения</td><td>2345-12-КР-01</td></tr>
+<tr><td>ОВ</td><td>Отопление, вентиляция и кондиционирование</td><td>2345-12-ОВ-01</td></tr>
+<tr><td>ВК</td><td>Водоснабжение и канализация</td><td>—</td></tr>
+<tr><td>ЭОМ</td><td>Электрооборудование и освещение</td><td>—</td></tr>
+<tr><td>СПА</td><td>Системы пожарной автоматики</td><td>—</td></tr>
+<tr><td>АК</td><td>Автоматизация комплексная</td><td>—</td></tr>
+</tbody>
+</table>
+<p>Для демонстрации в проекте есть замечания, версии, задания, RFI, письма, РВИ 3-26 и история ИИ-запросов. Часть разделов намеренно оставлена пустой: это показывает, как выглядит новый раздел до загрузки документов.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">4</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>1. Введение</span></div><div class="body">
+<h3>1.3. Доступ и авторизация</h3>
+<p>Вход в демо-среду выполняется по логину и паролю. Для сценариев руководства используется роль <b>ГИП</b>.</p>
+<ol class="steps">
+<li>Откройте адрес демо-среды в браузере.</li>
+<li>Введите имя пользователя <b>demo_gip</b>.</li>
+<li>Введите пароль <b>demo12345</b>.</li>
+<li>Нажмите <b>Войти</b>. Откроется список проектов.</li>
+</ol>
+<div class="note">Демо-доступ по запросу: <b>info@stream-cad.ru</b>. Это единственный контакт, указанный в руководстве.</div>
+<p>Пользователей создаёт администратор. Самостоятельной регистрации через интерфейс и восстановления пароля средствами Stream-CAD нет.</p>
+<p>Руководство работает в актуальных версиях Google Chrome, Mozilla Firefox, Microsoft Edge и Яндекс Браузера. Для просмотра чертежей используется PDF.js — требуется современный браузер.</p>
+<h3>1.4. Ограничения текущей версии</h3>
+<p>При работе с руководством учитывайте ограничения:</p>
+<ul>
+<li><b>Просмотр и сравнение — только PDF.</b> Файлы других форматов можно загрузить и скачать, но встроенный просмотрщик и сравнение работают с PDF.</li>
+<li><b>«Ревизия» в замечании — текстовое поле.</b> Это не отдельная сущность и не связано с версией документа автоматически.</li>
+<li><b>Встроенная справка — черновик.</b> Раздел «Помощь» открывается, но статьи помечены «Черновик, контент готовится».</li>
+</ul>
+<div class="warn">Не используйте руководство как описание функций, которых нет в системе. Если поле или действие не описано, значит, оно не подтверждено текущей версией.</div>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">5</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>2. Интерфейс и навигация</span></div><div class="body">
+<h2>2. Интерфейс и навигация</h2>
+<h3>2.1. Главный экран и список проектов</h3>
+<p>После входа открывается список проектов. В верхней панели доступны название компании, раздел <b>Проекты</b>, <b>Мои замечания</b>, <b>Почта</b>, <b>Помощь</b>, колокольчик уведомлений и кнопка <b>Выйти</b>.</p>
+<p>На странице проектов — вкладки <b>Активные</b>, <b>Корзина</b>, <b>РВИ</b> и кнопки <b>Заказчики</b>, <b>Создать проект</b>. В таблице видны шифр, название, заказчик, стадия и статус проекта.</p>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/06_project_structure.png" alt="Структура проекта DEMO-2026: разделы, папки, документы и вкладки."><figcaption>Рисунок 1. Структура проекта DEMO-2026: разделы, папки, документы и вкладки.</figcaption></figure>
+<p>Слева расположено дерево <b>Разделы</b> и <b>Папки проекта</b>. В центре — таблица документов, справа — рабочая область выбранной вкладки. Счётчики у разделов показывают количество документов.</p>
+<h3>2.2. Вкладки проекта</h3>
+<p>Внутри проекта доступны вкладки: <b>Документы</b>, <b>Замечания</b>, <b>Задания</b>, <b>Матрица</b>, <b>Запросы</b>, <b>Участники</b>, <b>Корзина</b>, <b>Поиск</b>, <b>Отчёты</b>, <b>База знаний</b>. Набор видимых вкладок зависит от роли: ИИ-вкладки и управление участниками доступны ГИП и администратору.</p>
+<div class="note">Вкладка <b>Поиск</b> с иконкой робота — это ИИ-поиск. Обычный поиск по проекту открывается отдельной кнопкой/страницей.</div>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">6</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>2. Интерфейс и навигация</span></div><div class="body">
+<h3>2.3. Командная палитра и поиск</h3>
+<p>Командная палитра вызывается сочетанием <b>Ctrl+K</b> и предназначена для быстрого перехода по проектам и документам.</p>
+<ol class="steps">
+<li>Нажмите <b>Ctrl+K</b> в любом месте интерфейса.</li>
+<li>Начните вводить шифр или название документа.</li>
+<li>Выберите строку из списка — откроется карточка выбранного объекта.</li>
+</ol>
+<p>Поиск по проекту открывается со страницы проекта. В нём есть поля <b>Запрос</b>, <b>Раздел</b>, <b>Тип</b> и <b>Статус</b>; запрос ищет по шифру, названию и комментарию версии. В пустом поиске показываются «Последние документы».</p>
+<h3>2.4. Уведомления, PWA и офлайн-страница</h3>
+<p>Колокольчик в верхней панели показывает уведомления: назначение замечания, новый комментарий, смену статуса, подачу/публикацию/возврат документа, блокирующий флаг. Непрочитанные отображаются счётчиком.</p>
+<ol class="steps">
+<li>Нажмите на колокольчик.</li>
+<li>Просмотрите список событий; у каждого указаны дата, автор и тип события.</li>
+<li>Нажмите <b>Прочитать всё</b>, чтобы снять счётчик, или откройте отдельное событие.</li>
+</ol>
+<p>Stream-CAD можно установить как PWA: в интерфейсе есть манифест и service worker, а при потере сети открывается страница <b>/offline/</b>. Это позволяет сохранить доступ к оболочке приложения; работа с документами требует соединения с сервером.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">7</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>3. Проекты</span></div><div class="body">
+<h2>3. Проекты</h2>
+<h3>3.1. Создание проекта</h3>
+<p>Создавать и управлять проектами могут только <b>Администраторы</b> и <b>ГИП</b>. Кнопка <b>Создать проект</b> находится на странице проектов.</p>
+<ol class="steps">
+<li>Откройте <b>Проекты</b>.</li>
+<li>Нажмите <b>Создать проект</b>.</li>
+<li>Заполните шифр, название, заказчика, стадию и тип объекта.</li>
+<li>Проверьте структуру проекта и нажмите <b>Создать проект</b>.</li>
+</ol>
+<h3>3.2. Поля проекта и права</h3>
+<table>
+<thead><tr><th>Поле</th><th>Что означает</th></tr></thead>
+<tbody>
+<tr><td>Шифр</td><td>Уникальный код проекта; используется в обозначениях документов.</td></tr>
+<tr><td>Название</td><td>Полное название объекта или проекта.</td></tr>
+<tr><td>Заказчик</td><td>Организация заказчика из реестра заказчиков.</td></tr>
+<tr><td>Стадия</td><td><b>П</b> или <b>РД</b>.</td></tr>
+<tr><td>Тип объекта</td><td>Жилое, общественное, производственное или линейное.</td></tr>
+<tr><td>Статус</td><td><b>Активен</b> или <b>Архив</b>.</td></tr>
+</tbody>
+</table>
+<p>Структура проекта создаётся по шаблону: корневые папки <b>Исходные данные (ИРД)</b>, <b>ПД (Проектная документация)</b>, <b>РД (Рабочая документация)</b> и рабочие разделы. Шифры документов и папок могут формироваться автоматически по ГОСТ Р 21.101.</p>
+<div class="note">Архивирование, удаление и восстановление проекта выполняет администратор компании. ГИП редактирует проект и участников, но не архивирует его.</div>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">8</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>3. Проекты</span></div><div class="body">
+<h3>3.3. Вкладки проекта и корзина</h3>
+<p>Вкладки проекта открывают разные контуры работы. Их названия и назначение:</p>
+<table>
+<thead><tr><th>Вкладка</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td>Документы</td><td>Таблица документов, фильтры, загрузка, состояния, версии.</td></tr>
+<tr><td>Замечания</td><td>Панель замечаний и переход в реестр проекта.</td></tr>
+<tr><td>Задания</td><td>Задания между разделами, фильтры и сводка.</td></tr>
+<tr><td>Матрица</td><td>Матрица «источник → цель» и экспорт XLSX/PDF.</td></tr>
+<tr><td>Запросы</td><td>RFI: запросы информации и их статусы.</td></tr>
+<tr><td>Участники</td><td>Роли участников проекта; доступно ГИП и администратору.</td></tr>
+<tr><td>Корзина</td><td>Удалённые документы и папки, восстановление и очистка.</td></tr>
+<tr><td>Поиск</td><td>ИИ-поиск по документам проекта и базе знаний.</td></tr>
+<tr><td>Отчёты</td><td>Отчёты ГИПу по подтверждённым замечаниям.</td></tr>
+<tr><td>База знаний</td><td>Индексация документов и внутренние стандарты.</td></tr>
+</tbody>
+</table>
+<p>Удаление документа или папки переводит объект в <b>Корзину</b>, а не удаляет сразу. В корзине доступны кнопки <b>Восстановить</b> и <b>Очистить корзину</b>.</p>
+<ol class="steps">
+<li>Откройте вкладку <b>Корзина</b>.</li>
+<li>Найдите удалённый объект.</li>
+<li>Нажмите <b>Восстановить</b>, чтобы вернуть его в проект.</li>
+<li>Для безвозвратного удаления нажмите <b>Очистить корзину</b> и подтвердите действие.</li>
+</ol>
+<p>Объекты в корзине хранятся до восстановления или удаления вручную; регламент автоматической очистки уточняйте у разработчика.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">9</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>4. Документы</span></div><div class="body">
+<h2>4. Документы</h2>
+<h3>4.1. Загрузка документа</h3>
+<p>Документы загружаются в выбранный раздел или папку. Поддерживаются PDF, DWG, DXF, DOC/DOCX, XLS/XLSX, PPT/PPTX, PNG/JPG/TIFF, ZIP/RAR/7Z, RVT/RFA, IFC, NWD/NWC, TXT/CSV, MSG/EML. Максимальный размер файла — <b>100 МБ</b>.</p>
+<ol class="steps">
+<li>Откройте проект и вкладку <b>Документы</b>.</li>
+<li>Выберите раздел и папку в дереве слева.</li>
+<li>Нажмите <b>Загрузить</b> или перетащите файл в таблицу.</li>
+<li>При необходимости укажите код документа, тип, причину версии и состав изменений.</li>
+<li>Подтвердите загрузку. Документ появится в таблице.</li>
+</ol>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/01_document_viewer_issues.png" alt="Карточка документа 2345-12-АР-01: чертёж, маркер замечания, версия v2 и итог B."><figcaption>Рисунок 2. Карточка документа 2345-12-АР-01: чертёж, маркер замечания, версия v2 и итог B.</figcaption></figure>
+<p>Если код не указан, шифр формируется автоматически по ГОСТ Р 21.101. Тип документа может определяться по расширению файла.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">10</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>4. Документы</span></div><div class="body">
+<h3>4.2. Состояния, зоны и итог согласования</h3>
+<p>Состояние документа определяет, что с ним можно делать. В интерфейсе используются состояния:</p>
+<table>
+<thead><tr><th>Состояние</th><th>Смысл</th></tr></thead>
+<tbody>
+<tr><td>В работе</td><td>Черновик или внутренняя работа.</td></tr>
+<tr><td>На внутренней проверке</td><td>Документ проверяет команда.</td></tr>
+<tr><td>На доработке</td><td>Возвращён исполнителю.</td></tr>
+<tr><td>Готов к передаче</td><td>Можно передавать дальше.</td></tr>
+<tr><td>На согласовании</td><td>Передан заказчику или смежнику.</td></tr>
+<tr><td>Утверждён</td><td>Согласование завершено.</td></tr>
+<tr><td>Архив</td><td>Только чтение, дальнейшие изменения запрещены.</td></tr>
+</tbody>
+</table>
+<p>Документ находится в одной из зон: <b>WIP</b>, <b>SHARED</b>, <b>PUBLISHED</b> или <b>ARCHIVE</b>. Зона влияет на права записи: в WIP пишут разработчики, смежники, ГИП и администратор; в SHARED — ГИП и администратор; в PUBLISHED — администратор; в ARCHIVE запись запрещена.</p>
+<p>Итог согласования вычисляется по открытым замечаниям:</p>
+<ul>
+<li><b>A</b> — согласовано, открытых замечаний нет;</li>
+<li><b>B</b> — согласовано с замечаниями, открыты только неблокирующие;</li>
+<li><b>C</b> — есть открытые блокирующие замечания.</li>
+</ul>
+<div class="warn">Публикация блокируется, пока открыты блокирующие замечания. Кнопка <b>Отправить на проверку</b> в этом случае не выполняет переход и показывает предупреждение.</div>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">11</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>4. Документы</span></div><div class="body">
+<h3>4.3. Публичные share-ссылки</h3>
+<p>Для документа можно создать публичную ссылку. Она открывает текущую версию в режиме только для чтения и действует ограниченное время — по умолчанию <b>30 дней</b>.</p>
+<ol class="steps">
+<li>Откройте проект, вкладку <b>Документы</b>.</li>
+<li>В строке документа нажмите значок ссылки или выберите <b>Скопировать ссылку</b> в меню строки.</li>
+<li>Дождитесь тоста <b>«Ссылка скопирована. Действует до …»</b>.</li>
+<li>Передайте ссылку внешнему получателю.</li>
+</ol>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/16_share_link.png" alt="Создание share-ссылки на документ 2345-12-АР-01: подтверждение и срок действия."><figcaption>Рисунок 3. Создание share-ссылки на документ 2345-12-АР-01: подтверждение и срок действия.</figcaption></figure>
+<p>Отозвать ссылку можно командой <b>Отозвать ссылку</b> в меню строки документа. После отзыва ссылка перестаёт открываться.</p>
+<div class="note">Публичная ссылка показывает только текущую версию документа. Просмотр WIP-версий по share-ссылке не предусмотрен.</div>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">12</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>5. Версии</span></div><div class="body">
+<h2>5. Версии</h2>
+<h3>5.1. Создание версии</h3>
+<p>Каждая загрузка нового файла в документ создаёт новую версию: <b>v1</b>, <b>v2</b> и далее. Текущая версия отмечена в селекторе как <b>(текущая)</b>.</p>
+<p>При загрузке указывается причина версии:</p>
+<table>
+<thead><tr><th>Причина</th><th>Когда используется</th></tr></thead>
+<tbody>
+<tr><td>Замечание</td><td>Версия выпущена по замечанию; нужно выбрать источник.</td></tr>
+<tr><td>Задание</td><td>Версия выпущена по заданию между разделами.</td></tr>
+<tr><td>Запрос на информацию</td><td>Версия является ответом на RFI.</td></tr>
+<tr><td>Другое</td><td>Причина описывается текстом.</td></tr>
+<tr><td>Исходная</td><td>Первая версия документа; источник и РВИ не требуются.</td></tr>
+</tbody>
+</table>
+<ol class="steps">
+<li>Откройте карточку документа.</li>
+<li>Нажмите <b>Загрузить</b>.</li>
+<li>Выберите файл и причину версии.</li>
+<li>Укажите источник причины или текст для «Другое».</li>
+<li>Заполните <b>Состав изменений</b> и при необходимости <b>Затронутые листы</b>.</li>
+<li>Если документ согласован, выберите основание изменения — утверждённое РВИ.</li>
+<li>Подтвердите загрузку.</li>
+</ol>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">13</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>5. Версии</span></div><div class="body">
+<h3>5.2. Журнал «Запись изменений»</h3>
+<p>В карточке документа есть раскрывающийся блок <b>Запись изменений</b>. В нём фиксируются выпуск версии, переопределение итога согласования и одобрение документа. Для каждой записи видны версия, автор, дата и текст.</p>
+<p>Отдельная ссылка <b>Таблица регистрации изменений</b> открывает форму 10 (приложение М ГОСТ Р 21.101-2026).</p>
+<h3>6. Сравнение версий</h3>
+<h3>6.1. Подготовка сравнения</h3>
+<p>Сравнение доступно из любой версии документа. В тулбаре просмотра выберите версию в селекторе, затем нажмите <b>Сравнить</b> и укажите <b>С чем сравнить</b>.</p>
+<ol class="steps">
+<li>Откройте документ с двумя и более версиями.</li>
+<li>Выберите текущую версию или откройте нужную версию через селектор.</li>
+<li>Нажмите <b>Сравнить</b>.</li>
+<li>В поле <b>С чем сравнить</b> выберите вторую версию.</li>
+<li>Выберите режим сравнения.</li>
+</ol>
+<div class="note">Сравнение работает только для PDF. Для документов без второй версии показывается подсказка «Сравнение недоступно: нет других версий».</div>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">14</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>6. Сравнение версий</span></div><div class="body">
+<h3>6.2. Режимы «Рядом», «Шторка», «Наложение»</h3>
+<p>В меню <b>Сравнить</b> доступны три режима:</p>
+<ul>
+<li><b>Рядом</b> — две страницы бок о бок; подписи показывают выбранную версию и цель сравнения.</li>
+<li><b>Шторка</b> — подвижная граница между двумя версиями.</li>
+<li><b>Наложение</b> — верхний слой накладывается на нижний; доступны прозрачность <b>5–100 %</b>, режимы <b>Обычный</b> / <b>Разница</b> / <b>Умножение</b> и сдвиг слоя стрелками.</li>
+</ul>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/03_versions_compare.png" alt="Сравнение версий v2 и v1 документа 2345-12-АР-01, режим «Рядом»."><figcaption>Рисунок 4. Сравнение версий v2 и v1 документа 2345-12-АР-01, режим «Рядом».</figcaption></figure>
+<ol class="steps">
+<li>Выберите режим <b>Рядом</b>, <b>Шторка</b> или <b>Наложение</b>.</li>
+<li>Для наложения настройте прозрачность и режим смешивания.</li>
+<li>При необходимости сдвиньте слой стрелками и нажмите <b>0</b>, чтобы сбросить сдвиг.</li>
+<li>Для выхода выберите <b>Закрыть сравнение</b>.</li>
+</ol>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">15</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>7. Замечания</span></div><div class="body">
+<h2>7. Замечания</h2>
+<h3>7.1. Создание маркером или областью</h3>
+<p>Замечание создаётся прямо на PDF. Можно поставить маркер-точку или выделить область; система сохраняет номер страницы и координаты.</p>
+<ol class="steps">
+<li>Откройте документ в просмотрщике.</li>
+<li>Нажмите <b>+ Замечание</b> в панели справа.</li>
+<li>Укажите точку или растяните область на листе.</li>
+<li>Заполните текст и параметры замечания.</li>
+<li>Нажмите <b>Сохранить</b>.</li>
+</ol>
+<p>На листе появляется маркер с номером. В панели справа отображаются карточки замечаний; маркер и карточка связаны.</p>
+<h3>7.2. Поля замечания</h3>
+<table>
+<thead><tr><th>Поле</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td>Текст замечания</td><td>Формулировка ошибки или требования.</td></tr>
+<tr><td>Ответственный</td><td>Кому назначено замечание.</td></tr>
+<tr><td>От подразделения</td><td>Подразделение автора.</td></tr>
+<tr><td>Проектная организация</td><td>Организация, к которой относится замечание.</td></tr>
+<tr><td>Срок ответа</td><td>Дата, до которой нужен ответ.</td></tr>
+<tr><td>Ревизия</td><td>Текстовое поле; не связано с версией автоматически.</td></tr>
+<tr><td>Блокирующее замечание</td><td>Флаг с обязательным обоснованием; блокирует переход документа.</td></tr>
+<tr><td>Ответ</td><td>Текст ответа исполнителя.</td></tr>
+</tbody>
+</table>
+<p>Для иллюстрации маркера см. <b>рисунок 2</b> в разделе 4.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">16</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>7. Замечания</span></div><div class="body">
+<h3>7.3. Панель и реестр замечаний</h3>
+<p>Панель замечаний в карточке документа содержит вкладки <b>Все</b>, <b>Открытые</b>, <b>В работе</b>, <b>На проверке</b>, <b>Закрытые</b>. В карточке замечания доступны <b>Детали</b>, ответ, смена статуса и вложения.</p>
+<p>Реестр проекта открывается со вкладки <b>Замечания</b> или кнопкой <b>К замечаниям</b>. В верхней части — счётчики <b>Всего замечаний</b>, <b>Открытые</b>, <b>На проверке</b>, <b>Просрочено</b>.</p>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/02_issues_registry.png" alt="Реестр замечаний проекта DEMO-2026: счётчики, фильтры, просрочка и Excel."><figcaption>Рисунок 5. Реестр замечаний проекта DEMO-2026: счётчики, фильтры, просрочка и Excel.</figcaption></figure>
+<ol class="steps">
+<li>Откройте вкладку <b>Замечания</b>.</li>
+<li>При необходимости выберите статус и ответственного.</li>
+<li>Введите текст, шифр или название документа в поле поиска.</li>
+<li>Нажмите <b>Excel</b>, чтобы выгрузить реестр.</li>
+</ol>
+<p>Строки с просроченным сроком подсвечиваются. Кнопка <b>Сбросить</b> снимает фильтры.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">17</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>7. Замечания</span></div><div class="body">
+<h3>7.4. Отработка и статусы</h3>
+<p>Замечание проходит статусы:</p>
+<table>
+<thead><tr><th>Статус</th><th>Смысл</th></tr></thead>
+<tbody>
+<tr><td>Новое</td><td>Замечание создано, ответа ещё нет.</td></tr>
+<tr><td>Принято в работу</td><td>Исполнитель взял замечание в работу.</td></tr>
+<tr><td>Не принято</td><td>Замечание отклонено проверяющим.</td></tr>
+<tr><td>К обсуждению</td><td>Нужно совместное решение.</td></tr>
+<tr><td>Выполнено</td><td>Исполнитель отметил исправление.</td></tr>
+<tr><td>Закрыто</td><td>Проверяющий принял результат.</td></tr>
+<tr><td>Аннулировано</td><td>Замечание снято.</td></tr>
+</tbody>
+</table>
+<p>Действия доступны из карточки и контекстного меню маркера: <b>Ответить</b>, изменить статус, <b>Скопировать ссылку</b>, <b>Удалить</b>, <b>Показать маркап</b>, <b>Скачать вложение</b>.</p>
+<p>Комментарии и история сохраняются. Блокирующий флаг меняется только с обоснованием; изменение фиксируется в журнале. Замечание может быть связано с заданиями и RFI: связи «блокирует задания» и «блокирует RFI» останавливают их переходы, пока замечание открыто.</p>
+<div class="note">Права на смену статуса зависят от роли: разработчик ведёт свои статусы, проверяющий/нормоконтроль/заказчик закрывают или отклоняют, ГИП и администратор — все статусы.</div>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">18</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>7. Замечания</span></div><div class="body">
+<h3>7.5. «Мои замечания» и уведомления</h3>
+<p>Личный инбокс <b>Мои замечания</b> открывается из верхней панели. В нём собраны замечания, где пользователь автор, ответственный или участник обсуждения.</p>
+<ol class="steps">
+<li>Нажмите <b>Мои замечания</b> в верхней панели.</li>
+<li>Отфильтруйте список по статусу или документу.</li>
+<li>Откройте замечание и ответьте или измените статус.</li>
+</ol>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/15_notifications.png" alt="Уведомления в колокольчике: события по заданиям и замечаниям."><figcaption>Рисунок 6. Уведомления в колокольчике: события по заданиям и замечаниям.</figcaption></figure>
+<p>Уведомления создаются при назначении замечания, новом комментарии, смене статуса, подаче/публикации/возврате документа и изменении блокирующего флага. Непрочитанные события отмечаются счётчиком; кнопка <b>Прочитать всё</b> очищает его.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">19</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>8. РВИ</span></div><div class="body">
+<h2>8. РВИ</h2>
+<h3>8.1. Назначение и формы 9/9а</h3>
+<p><b>РВИ</b> — разрешение на внесение изменений. Раздел доступен из списка проектов, вкладка <b>РВИ</b>, и имеет заголовок <b>«Разрешения на внесение изменений»</b>. Печатная форма — <b>форма 9</b> (первый лист) и <b>форма 9а</b> (последующие) приложения К ГОСТ Р 21.101-2026.</p>
+<p>Статусы РВИ: <b>Черновик</b>, <b>Утверждено</b>, <b>Аннулировано</b>. Обозначение выдаёт реестр организации; в демо используется <b>3-26</b>.</p>
+<h3>8.2. Создание черновика</h3>
+<p>Создавать черновик РВИ может только <b>ГИП</b> проекта. Кнопка <b>+ Создать РВИ</b> находится в списке РВИ.</p>
+<ol class="steps">
+<li>Откройте <b>Проекты → РВИ</b>.</li>
+<li>Нажмите <b>+ Создать РВИ</b>.</li>
+<li>Выберите проект.</li>
+<li>Заполните <b>Содержание изменения</b>, <b>Код причины</b> и <b>Примечание</b>.</li>
+<li>Нажмите <b>Создать черновик</b>.</li>
+</ol>
+<table>
+<thead><tr><th>Код</th><th>Причина по К.1</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Введение усовершенствований</td></tr>
+<tr><td>2</td><td>Изменение стандартов и норм</td></tr>
+<tr><td>3</td><td>Дополнительные требования заказчика</td></tr>
+<tr><td>4</td><td>Устранение ошибок</td></tr>
+<tr><td>5</td><td>Другие причины</td></tr>
+</tbody>
+</table>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">20</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>8. РВИ</span></div><div class="body">
+<h3>8.3. Утверждение</h3>
+<p>Утвердить РВИ может <b>ГИП проекта</b> или <b>Руководитель организации</b>. Если хотя бы один документ РВИ находится в архиве, утверждать может только Руководитель.</p>
+<ol class="steps">
+<li>Откройте карточку черновика.</li>
+<li>Проверьте содержание, код причины и документы.</li>
+<li>Нажмите <b>Утвердить</b> и подтвердите действие.</li>
+<li>Система присвоит обозначение из реестра организации.</li>
+</ol>
+<p>После утверждения РВИ неизменяемо: нельзя изменить содержание, документы или удалить запись. Опечатка исправляется аннулированием и выпуском нового РВИ.</p>
+<h3>8.4. Документы РВИ и история</h3>
+<p>В карточке РВИ есть блок <b>Документы РВИ</b>. Документ добавляется через выбор документа проекта и указание листов; номер изменения назначается системой — следующий порядковый номер изменения этого документа.</p>
+<p>Для каждого документа отображается расход изменения: <b>не израсходовано</b> или дата/действие. Изменение расходуется загрузкой новой версии, выводом документа из архива или аннулированием. В блоке <b>История статусов</b> фиксируются переходы, автор, дата и комментарий.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">21</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>8. РВИ</span></div><div class="body">
+<h3>8.5. Печатная форма</h3>
+<p>Печатная форма открывается кнопкой <b>Печатная форма</b> в карточке РВИ. На странице доступны <b>Печать</b> и <b>Скачать PDF</b>.</p>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/04_rvi_form9_print.png" alt="Форма 9 (первый лист) / 9а (последующие) РВИ 3-26."><figcaption>Рисунок 7. Форма 9 (первый лист) / 9а (последующие) РВИ 3-26.</figcaption></figure>
+<div class="fig-row">
+<figure class="fig fig-half"><img src="../Презентация/screenshots/04b_rvi_form9_stamp.png" alt="Нижний штамп и таблица согласования формы 9."><figcaption>Рисунок 8. Нижний штамп и таблица согласования формы 9.</figcaption></figure><figure class="fig fig-half"><img src="../Презентация/screenshots/08_rvi_registry.png" alt="Реестр РВИ: обозначение, проект, документы и статус."><figcaption>Рисунок 9. Реестр РВИ: обозначение, проект, документы и статус.</figcaption></figure>
+</div>
+<p>Форма содержит шапку, таблицу данных, подписную таблицу, основную надпись по форме 3 и полосы «Согласовано» / «Н. контр.». Подписи и даты в форме — места для подписи.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">22</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>8. РВИ</span></div><div class="body">
+<h3>8.6. Аннулирование</h3>
+<p>Утверждённое РВИ можно аннулировать. Причина аннулирования указывается в поле <b>Причина</b>; действие необратимо. Обозначение остаётся занятым в журнале и не переиспользуется.</p>
+<ol class="steps">
+<li>Откройте карточку утверждённого РВИ.</li>
+<li>В блоке <b>Аннулирование РВИ</b> укажите причину.</li>
+<li>Нажмите <b>Аннулировать</b> и подтвердите.</li>
+<li>Проверьте запись в <b>Истории статусов</b>.</li>
+</ol>
+<h3>8.7. Подлинники и электронная копия</h3>
+<p>При утверждении и аннулировании РВИ система записывает подлинник: тип записи, инвентарный номер и <b>SHA-256</b> файла. Подлинники доступны в реестре подлинников; изменение и удаление записей не предусмотрены.</p>
+<p>Для архивного документа можно выдать электронную копию по утверждённому РВИ. В журнале фиксируются кому, кем и когда выдана копия; дата возврата проставляется автоматически при возврате документа в архив.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">23</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>9. Печатные формы и экспорты</span></div><div class="body">
+<h2>9. Печатные формы и экспорты</h2>
+<p>Печатные формы и выгрузки используют те же данные, что и экран. Доступны:</p>
+<table>
+<thead><tr><th>Форма / выгрузка</th><th>Где открыть</th><th>Результат</th></tr></thead>
+<tbody>
+<tr><td>РВИ, форма 9/9а</td><td>Карточка РВИ → <b>Печатная форма</b></td><td>Печать, PDF</td></tr>
+<tr><td>Форма 10 «Таблица регистрации изменений»</td><td>Карточка документа → <b>Таблица регистрации изменений</b></td><td>Печать, PDF</td></tr>
+<tr><td>PDF с маркапами замечаний</td><td>Карточка документа → <b>Экспорт PDF с маркапами</b></td><td>PDF</td></tr>
+<tr><td>Реестр замечаний</td><td>Вкладка <b>Замечания</b> → <b>Excel</b></td><td>XLSX</td></tr>
+<tr><td>Ведомость документов</td><td>Проект → экспорт ведомости</td><td>XLSX</td></tr>
+<tr><td>Матрица заданий</td><td>Вкладка <b>Матрица</b> → <b>Скачать XLSX</b> / <b>Скачать PDF</b></td><td>XLSX, PDF</td></tr>
+</tbody>
+</table>
+<div class="warn"><b>Честная оговорка по форме 10.</b> Графы «Листы изменённые», «Листы заменённые», «Листы новые», «Листы аннулированные» и «Всего листов в док.» печатаются прочерками: в текущей версии листы не являются структурированной сущностью и хранятся как свободный текст.</div>
+<p>PDF с маркапами наносит на лист видимые маркеры замечаний и подходит для совещаний и передачи подрядчику. Ведомость документов в Excel содержит гиперссылки на документы.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">24</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>10. Задания между разделами</span></div><div class="body">
+<h2>10. Задания между разделами</h2>
+<h3>10.1. Создание задания</h3>
+<p>Задание фиксирует передачу работы из одного раздела в другой: <b>источник → цель</b>. Создать задание может пользователь с правом записи в раздел-источник; ГИП и администратор также могут выдать задание.</p>
+<ol class="steps">
+<li>Откройте проект, вкладку <b>Задания</b>.</li>
+<li>Нажмите <b>Выдать задание</b>.</li>
+<li>Выберите раздел-источник и раздел-цель.</li>
+<li>Укажите название, суть, исполнителя, срок и приоритет.</li>
+<li>Сохраните черновик и нажмите <b>Выдать</b>.</li>
+</ol>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/10_tasks_registry.png" alt="Реестр заданий DEMO-2026: 5 заданий, фильтры, статусы и просрочка."><figcaption>Рисунок 10. Реестр заданий DEMO-2026: 5 заданий, фильтры, статусы и просрочка.</figcaption></figure>
+<h3>10.2. Статусы и приоритеты</h3>
+<p>Задание проходит 9 статусов: <b>Черновик</b>, <b>Выдано</b>, <b>В работе</b>, <b>Приостановлено</b>, <b>Выполнено</b>, <b>На проверке</b>, <b>Принято</b>, <b>Возвращено на доработку</b>, <b>Отменено</b>.</p>
+<p>Приоритеты: <b>Низкий</b>, <b>Обычный</b>, <b>Высокий</b>, <b>Критический</b>. Переход в «Приостановлено», «Возвращено на доработку» и «Отменено» требует комментария. Перед «Выполнено» исполнитель прикладывает результат.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">25</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>10. Задания между разделами</span></div><div class="body">
+<h3>10.3. Вложения, чек-лист и матрица</h3>
+<p>В карточке задания доступны три типа вложений:</p>
+<ul>
+<li><b>Входные данные</b> — документы или файлы от автора задания;</li>
+<li><b>Результат</b> — файлы исполнителя, доступны в статусе «В работе»;</li>
+<li><b>Комментарий</b> — файл-пояснение от участника задания.</li>
+</ul>
+<p>Чек-лист задания позволяет отметить выполненные пункты; отметка фиксирует автора и время. Чек-лист может копироваться из шаблона задания.</p>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/11_tasks_matrix.png" alt="Матрица заданий «источник → цель»: пары разделов, просрочки и завершение."><figcaption>Рисунок 11. Матрица заданий «источник → цель»: пары разделов, просрочки и завершение.</figcaption></figure>
+<p>Вкладка <b>Матрица</b> показывает пары «источник → цель», количество заданий, просрочки и завершённые. Экспорт — <b>Скачать XLSX</b> и <b>Скачать PDF</b>.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">26</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>10. Задания между разделами</span></div><div class="body">
+<h3>10.4. Сводка по заданиям смежников</h3>
+<p>Кнопка <b>Сводка</b> на вкладке <b>Задания</b> открывает страницу <b>«Сводка по заданиям смежников»</b>. На ней видны счётчики по статусам, блок <b>«Требуют внимания»</b> и экспорт в Excel.</p>
+<ol class="steps">
+<li>Откройте вкладку <b>Задания</b>.</li>
+<li>Нажмите <b>Сводка</b>.</li>
+<li>Проверьте счётчики и список «Требуют внимания».</li>
+<li>При необходимости нажмите <b>Экспорт в Excel</b>.</li>
+</ol>
+<p>Сводка показывает просроченные и требующие проверки задания. Для RFI на этой же странице есть блок «Запросы информации» с counters «Ждут ответа», «Просрочены», «Эскалированы», «Всего открытых».</p>
+<div class="note">В DEMO-2026 задания и RFI созданы для демонстрации; часть счётчиков может быть нулевой, если фильтры ограничивают выборку.</div>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">27</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>11. Запросы RFI</span></div><div class="body">
+<h2>11. Запросы RFI</h2>
+<h3>11.1. Создание и статусы</h3>
+<p><b>RFI</b> — запрос информации у заказчика или смежника. Раздел называется <b>Запросы</b> и доступен на вкладке проекта.</p>
+<ol class="steps">
+<li>Откройте вкладку <b>Запросы</b>.</li>
+<li>Нажмите <b>Создать запрос информации</b>.</li>
+<li>Укажите тему, суть запроса, ответственного и срок ответа.</li>
+<li>Сохраните запрос; он получит статус <b>Открыт</b>.</li>
+</ol>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/12_rfi_card.png" alt="Карточка RFI-02 «Ответ получен»: суть, документы, действия и история."><figcaption>Рисунок 12. Карточка RFI-02 «Ответ получен»: суть, документы, действия и история.</figcaption></figure>
+<p>Статусы RFI: <b>Открыт</b>, <b>Отправлен</b>, <b>Ответ получен</b>, <b>ИД зарегистрированы</b>, <b>Закрыт</b>, <b>Эскалирован</b>.</p>
+<p>Для отправки запроса нужен документ запроса; после отправки фиксируется дата. Ответ и регистрация ИД доступны из карточки.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">28</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>11. Запросы RFI</span></div><div class="body">
+<h3>11.2. Документы запроса и ответа</h3>
+<p>В карточке RFI есть блоки <b>Файл запроса</b> и <b>Ответ Заказчика</b>. Для каждого доступна загрузка файла.</p>
+<ol class="steps">
+<li>Откройте карточку RFI.</li>
+<li>В блоке <b>Документы</b> выберите файл запроса и нажмите <b>Загрузить</b>.</li>
+<li>После получения ответа загрузите файл в поле <b>Ответ Заказчика</b>.</li>
+<li>Нажмите <b>Зарегистрировать ИД</b>, если ответ зарегистрирован.</li>
+</ol>
+<h3>11.3. История и сводка</h3>
+<p>Блок <b>История</b> показывает переходы статусов с автором, датой и комментарием. Для эскалации используется кнопка <b>Эскалировать</b> с обязательным комментарием.</p>
+<p>Сводка RFI доступна на странице <b>«Сводка по заданиям смежников»</b>: «Ждут ответа», «Просрочены», «Эскалированы», «Всего открытых». Просроченные запросы выделяются.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">29</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>12. Почта К10</span></div><div class="body">
+<h2>12. Почта К10</h2>
+<h3>12.1. Реестр внешней корреспонденции</h3>
+<p>Раздел <b>Почта</b> — реестр внешней корреспонденции К10. Он показывает входящие письма, их отправителя, дату, статус, категорию, проект, исполнителя и срок.</p>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/13_mail_registry.png" alt="Реестр почты К10: 7 входящих писем, категории, статусы и сроки."><figcaption>Рисунок 13. Реестр почты К10: 7 входящих писем, категории, статусы и сроки.</figcaption></figure>
+<p>Фильтры: <b>Статус</b>, <b>Категория</b>, <b>Проект</b>, <b>Исполнитель</b>, <b>Срок</b>, <b>Подтверждение</b>. Кнопки: <b>Дашборд ПДО</b>, <b>Подтвердить</b>, <b>Собрать почту</b>, <b>Обновить</b>, <b>Сбросить</b>.</p>
+<ol class="steps">
+<li>Откройте <b>Почта</b>.</li>
+<li>Выберите нужный статус или проект.</li>
+<li>Нажмите на строку письма, чтобы открыть карточку.</li>
+<li>Для обновления списка нажмите <b>Обновить</b>.</li>
+</ol>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">30</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>12. Почта К10</span></div><div class="body">
+<h3>12.2. Статусы и категории</h3>
+<p>Статусы письма: <b>Новое</b>, <b>Отсортировано</b>, <b>В задании</b>, <b>Зарегистрировано как документ</b>, <b>В архиве</b>, <b>Спам</b>.</p>
+<p>Категории в демо:</p>
+<table>
+<thead><tr><th>Код в интерфейсе</th><th>Название</th></tr></thead>
+<tbody>
+<tr><td>TASK_REQUEST</td><td>Запрос/поручение — требует задания</td></tr>
+<tr><td>IRD_REQUEST</td><td>Запрос ИРД / исходных данных</td></tr>
+<tr><td>REVIEW_REMARK</td><td>Замечание к переданной документации</td></tr>
+<tr><td>DOC_DELIVERY</td><td>Передача документов от контрагента</td></tr>
+<tr><td>CONTRACT</td><td>Договоры и ОРД</td></tr>
+<tr><td>INFO</td><td>Информационное, без действия</td></tr>
+<tr><td>SPAM</td><td>Спам</td></tr>
+</tbody>
+</table>
+<div class="warn"><b>Оговорка по интерфейсу.</b> В текущей версии в колонке «Категория» отображаются коды (<b>TASK_REQUEST</b>, <b>IRD_REQUEST</b> и т. д.), а не человекочитаемые названия. Ориентируйтесь на таблицу выше.</div>
+<p>Смена категории и спам доступны уполномоченным ролям; подсказка LLM-сортировки применяется только после подтверждения человеком.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">31</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>12. Почта К10</span></div><div class="body">
+<h3>12.3. Конвертация и дашборд ПДО</h3>
+<p>Из карточки письма можно создать задание или зарегистрировать документ. При конвертации в задание письмо получает статус <b>В задании</b>, а задание — статус <b>Черновик</b>; связь «письмо ↔ задание» сохраняется.</p>
+<ol class="steps">
+<li>Откройте карточку письма.</li>
+<li>Нажмите <b>Создать задание</b> или <b>Зарегистрировать документ</b>.</li>
+<li>Проверьте предзаполненные поля.</li>
+<li>Выберите проект, разделы, исполнителя и срок.</li>
+<li>Подтвердите действие.</li>
+</ol>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/14_pdo_dashboard.png" alt="Дашборд ПДО: объём входящей корреспонденции, доля ручной правки и просрочка."><figcaption>Рисунок 14. Дашборд ПДО: объём входящей корреспонденции, доля ручной правки и просрочка.</figcaption></figure>
+<p><b>Дашборд ПДО</b> показывает объём входящей корреспонденции за период, долю писем без ручной правки категории и просроченную отработку. Период переключается между 7 и 30 днями.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">32</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>12. Почта К10</span></div><div class="body">
+<h3>12.4. Пересылка, ответ и исходящие</h3>
+<p>В карточке письма доступны действия <b>Переслать</b>, <b>Создать задание</b>, <b>Зарегистрировать документ</b>. Ответ на задание формирует черновик <b>«Re: …»</b>; пересылка — черновик <b>«Fwd: …»</b> с цитатой.</p>
+<ol class="steps">
+<li>Откройте карточку письма или задания.</li>
+<li>Нажмите <b>Переслать</b> или <b>Ответить письмом</b>.</li>
+<li>Проверьте адресатов и текст.</li>
+<li>Сохраните черновик или отправьте письмо.</li>
+</ol>
+<p>Исходящие письма получают реестровый номер <b>ИСХ-YY-N</b> при отправке. В карточке исходящего видны адресаты, текст, статус и связанный объект.</p>
+<p>Если отправка недоступна, черновик остаётся в статусе <b>Черновик</b>; причина ошибки отображается в карточке.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">33</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>13. ИИ-помощник</span></div><div class="body">
+<h2>13. ИИ-помощник</h2>
+<h3>13.1. Запрос к ИИ</h3>
+<p>ИИ-поиск открывается на вкладке <b>Поиск</b> с иконкой робота. Форма содержит вопрос, фильтры <b>Раздел</b> и <b>Тип источника</b>, выбор модели <b>GigaChat-2</b>, <b>GigaChat-2-Max</b> или <b>GigaChat-3-Pro</b> и кнопку <b>Найти</b>.</p>
+<ol class="steps">
+<li>Откройте проект → <b>Поиск</b>.</li>
+<li>Введите вопрос по документации.</li>
+<li>При необходимости выберите раздел и тип источника.</li>
+<li>Выберите модель.</li>
+<li>Нажмите <b>Найти</b>.</li>
+</ol>
+<h3>13.2. Ответ-«Справка»</h3>
+<p>Ответ оформлен как <b>«Справка»</b> с блоками <b>Вопрос</b>, <b>Ответ</b>, <b>Источники</b>, <b>Выводы</b>, <b>Рекомендации</b>. Источники содержат документ, раздел, <b>лист</b> и цитату. Бейдж <b>«Лист N»</b> — обозначение источника, а не гиперссылка; перехода к листу нет.</p>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/05_ai_search_answer.png" alt="ИИ-ответ «Справка» по документу 2345-12-АР-01: ответ, источники и история запросов."><figcaption>Рисунок 15. ИИ-ответ «Справка» по документу 2345-12-АР-01: ответ, источники и история запросов.</figcaption></figure>
+<p>Кнопка <b>Скачать справку (PDF)</b> сохраняет ответ и источники в PDF. В истории запросов видны вопрос, автор, дата и модель.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">34</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>13. ИИ-помощник</span></div><div class="body">
+<h3>13.3. База знаний</h3>
+<p>Вкладка <b>База знаний</b> показывает документы проекта и статус их индексации: <b>В очереди</b>, <b>Индексируется</b>, <b>Готово</b>, <b>Ошибка</b>. Для каждого документа видны версия, число чанков и кнопка <b>Переиндексировать</b>.</p>
+<figure class="fig fig-wide"><img src="../Презентация/screenshots/09_ai_knowledge_base.png" alt="База знаний: индексация документов проекта, чанки и переиндексация."><figcaption>Рисунок 16. База знаний: индексация документов проекта, чанки и переиндексация.</figcaption></figure>
+<ol class="steps">
+<li>Откройте вкладку <b>База знаний</b>.</li>
+<li>Проверьте статус индексации документов.</li>
+<li>Для обновления нажмите <b>Переиндексировать</b> у документа или <b>Переиндексировать проект</b>.</li>
+<li>Для загрузки внутреннего стандарта нажмите <b>Загрузить стандарт</b> и выберите PDF.</li>
+</ol>
+<p>Внутренние стандарты имеют область видимости: глобальная, компания или проект. Для стандарта можно посмотреть чанки, изменить название/тип или отключить его из индекса.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">35</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>13. ИИ-помощник</span></div><div class="body">
+<h3>13.4. Отчёты ГИПу</h3>
+<p>Вкладка <b>Отчёты</b> формирует отчёт по подтверждённым замечаниям за период. Доступна ГИП и администратору.</p>
+<ol class="steps">
+<li>Откройте вкладку <b>Отчёты</b>.</li>
+<li>Укажите начало и конец периода.</li>
+<li>Выберите модель.</li>
+<li>Нажмите <b>Сгенерировать</b>.</li>
+<li>Скачайте отчёт в PDF или DOCX.</li>
+</ol>
+<p>В отчёте есть сводка по замечаниям, статусам, ответственным и документам. История отчётов показывает последние 20 записей; отчёт можно удалить.</p>
+<h3>13.5. История запросов</h3>
+<p>История ИИ-поиска доступна под формой. Фильтры: текст вопроса, автор, даты. Запись открывается для просмотра, скачивается в PDF или удаляется. Администратор и ГИП могут удалять записи группой.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">36</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>14. Роли и права</span></div><div class="body">
+<h2>14. Роли и права</h2>
+<h3>14.1. Глобальные роли</h3>
+<p>В системе 10 глобальных ролей. Они задаются в профиле пользователя и определяют базовые права в компании.</p>
+<table>
+<thead><tr><th>Роль</th><th>Основные права</th></tr></thead>
+<tbody>
+<tr><td>Администратор</td><td>Всё в компании: проекты, документы, участники, РВИ.</td></tr>
+<tr><td>Руководитель</td><td>Чтение всей компании; все РВИ организации; утверждение РВИ.</td></tr>
+<tr><td>ГИП</td><td>Свои проекты; участники; РВИ своих проектов; создание и редактирование проектов.</td></tr>
+<tr><td>Разработчик</td><td>Чтение проектов членства; запись в разрешённые разделы; версии и замечания.</td></tr>
+<tr><td>Проверяющий</td><td>Чтение компании; замечания: «Не принято», «Закрыто», «Аннулировано».</td></tr>
+<tr><td>Нормоконтроль</td><td>Чтение компании; те же статусы замечаний; записи нет.</td></tr>
+<tr><td>ПДО</td><td>Почта К10; чтение карточек документов, созданных из писем его компании.</td></tr>
+<tr><td>Заказчик</td><td>Чтение компании; статусы замечаний; записи нет.</td></tr>
+<tr><td>Смежник</td><td>Только разделы из allowed_sections; чтение/запись в WIP; замечания.</td></tr>
+<tr><td>Наблюдатель</td><td>Чтение компании; замечания не создаёт; РВИ не видит.</td></tr>
+</tbody>
+</table>
+<p>Права на запись зависят также от зоны документа: WIP, SHARED, PUBLISHED, ARCHIVE.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">37</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>14. Роли и права</span></div><div class="body">
+<h3>14.2. Роли в проекте и участники</h3>
+<p>В проекте 7 ролей: <b>ГИП</b>, <b>Разработчик</b>, <b>Проверяющий</b>, <b>Нормоконтроль</b>, <b>Заказчик</b>, <b>Смежник</b>, <b>Наблюдатель</b>. ГИП в проекте один.</p>
+<ol class="steps">
+<li>Откройте проект → <b>Участники</b>.</li>
+<li>Найдите пользователя в таблице.</li>
+<li>В колонке <b>Изменить роль</b> выберите роль.</li>
+<li>Нажмите кнопку сохранения.</li>
+</ol>
+<div class="fig-row">
+<figure class="fig fig-half"><img src="../Презентация/screenshots/07_roles_dashboard.png" alt="Панель управления: глобальные роли и права участников."><figcaption>Рисунок 17. Панель управления: глобальные роли и права участников.</figcaption></figure><figure class="fig fig-half"><img src="../Презентация/screenshots/17_project_participants.png" alt="Вкладка «Участники»: роли в проекте и изменение роли."><figcaption>Рисунок 18. Вкладка «Участники»: роли в проекте и изменение роли.</figcaption></figure>
+</div>
+<p>В <b>Панели управления</b> доступны права: <b>Чтение (файлы)</b>, <b>Запись (загрузка)</b>, <b>Замечания (создание)</b>, <b>Управление (участники)</b>. Самостоятельной регистрации через UI нет — пользователей заводит администратор.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">38</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>15. Поддержка</span></div><div class="body">
+<h2>15. Поддержка</h2>
+<p>Демо-доступ и вопросы по работе системы: <b>info@stream-cad.ru</b>.</p>
+<p>В интерфейсе есть форма обратной связи <b>«Сообщить об ошибке или задать вопрос»</b>. Она открывается кнопкой с иконкой ошибки в верхней панели.</p>
+<ol class="steps">
+<li>Нажмите кнопку <b>Сообщить об ошибке</b> в верхней панели.</li>
+<li>Опишите проблему или вопрос.</li>
+<li>При необходимости приложите скриншот.</li>
+<li>Отправьте обращение.</li>
+</ol>
+<p>Обращения сохраняются в реестре обратной связи; администратор может изменить их статус и добавить комментарий.</p>
+<p>Вопросы и сообщения об ошибках направляйте на info@stream-cad.ru — отвечаем в рабочие дни.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">39</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>Приложение А. Словарь терминов</span></div><div class="body">
+<h2>Приложение А. Словарь терминов</h2>
+<table>
+<thead><tr><th>Термин</th><th>Определение</th></tr></thead>
+<tbody>
+<tr><td>СОД</td><td>Среда общих данных — система управления проектной документацией и коммуникациями.</td></tr>
+<tr><td>РВИ</td><td>Разрешение на внесение изменений; формы 9/9а приложения К ГОСТ Р 21.101-2026.</td></tr>
+<tr><td>ГИП</td><td>Главный инженер проекта; роль и участник проекта.</td></tr>
+<tr><td>ИРД</td><td>Исходные данные для проектирования; корневая папка структуры проекта.</td></tr>
+<tr><td>WIP</td><td>Зона работы над документом; черновики и внутренние версии.</td></tr>
+<tr><td>SHARED</td><td>Зона согласования; доступна ГИП и администратору.</td></tr>
+<tr><td>PUBLISHED</td><td>Зона опубликованных документов; запись только администратор.</td></tr>
+<tr><td>ARCHIVE</td><td>Архив; только чтение.</td></tr>
+</tbody>
+</table>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">40</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>Приложение А. Словарь терминов</span></div><div class="body">
+<h3>Продолжение словаря</h3>
+<table>
+<thead><tr><th>Термин</th><th>Определение</th></tr></thead>
+<tbody>
+<tr><td>A / B / C</td><td>Итог согласования: A — согласовано; B — согласовано с замечаниями; C — есть критические замечания.</td></tr>
+<tr><td>RFI</td><td>Запрос информации у заказчика или смежника; отдельная сущность со статусами и историей.</td></tr>
+<tr><td>К10</td><td>Почтовый контур внешней корреспонденции; реестр писем, категории и конвертации.</td></tr>
+<tr><td>Версия</td><td>Экземпляр документа с номером vN, причиной изменения и составом изменений.</td></tr>
+<tr><td>Замечание</td><td>Маркер или область на PDF с текстом, статусом, ответственным и сроком.</td></tr>
+<tr><td>Чанк</td><td>Фрагмент документа, проиндексированный для ИИ-поиска.</td></tr>
+<tr><td>Подлинник РВИ</td><td>Запись архива с SHA-256 и инвентарным номером, создаваемая при утверждении/аннулировании.</td></tr>
+<tr><td>Матрица заданий</td><td>Сводка заданий по парам «источник → цель».</td></tr>
+</tbody>
+</table>
+<p class="small">Конец руководства. Версия документа: декабрь 2026. © Белов А. В.</p>
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">41</span></div></section>
+</body></html>

@@ -277,6 +277,10 @@ h3{font-size:19px;font-weight:600}
 }
 .shot-frame img{width:100%}
 .shot-frame.tall img{aspect-ratio:auto}
+.shot-frame.multi{display:flex;flex-direction:column;gap:2px;background:var(--line)}
+.shot-frame.multi img{display:block;width:100%}
+.shot-frame.multi .shot-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.shot-frame.multi .shot-thumbs.single{grid-template-columns:1fr}
 
 /* ===== Как это работает ===== */
 .how{background:var(--surface);border-block:1px solid var(--line)}
@@ -343,6 +347,12 @@ details .answer{padding:0 22px 20px;color:var(--ink-2);font-size:15.5px;max-widt
 .cta p{color:#B9C4D8;max-width:540px;margin:16px auto 0;font-size:17px}
 .cta .btn-primary{margin-top:32px}
 .cta small{display:block;margin-top:16px;color:#7E8CA5;font-size:13.5px}
+.cta .doc-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+  color:#fff;font-size:14px;border-bottom:1px solid rgba(255,255,255,.35);
+  padding-bottom:3px;
+}
+.cta .doc-link:hover{color:var(--gold);border-color:var(--gold)}
 
 /* ===== Футер ===== */
 footer{background:var(--header);color:#C9D3E4;padding:56px 0 34px;font-size:14px}
@@ -557,6 +567,83 @@ footer .bottom{
           </ul>
         </div>
       </article>
+
+      <article class="feature reveal">
+        <div class="feature-copy">
+          <span class="num">05</span>
+          <h3>Задания между разделами</h3>
+          <p>Задание фиксирует передачу работы из раздела в раздел: источник → цель. Исполнитель принимает задание, ГИП видит статус, срок и просрочку, а матрица показывает пары разделов.</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>9 статусов: от «Черновик» до «Отменено»; приоритеты до «Критический»</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Входные данные, результаты и комментарии — вложениями; чек-лист</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Матрица «источник → цель» и сводка по заданиям смежников</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Экспорт матрицы в XLSX и PDF</li>
+          </ul>
+        </div>
+        <figure class="shot-frame multi" style="margin:0">
+          <img src="screenshots/10_tasks_registry.png" alt="Реестр заданий между разделами в Stream-CAD: статусы, приоритеты и просрочка" width="1600" height="900" loading="lazy" decoding="async">
+          <div class="shot-thumbs single">
+            <img src="screenshots/11_tasks_matrix.png" alt="Матрица заданий источник → цель в Stream-CAD" width="1600" height="900" loading="lazy" decoding="async">
+          </div>
+        </figure>
+      </article>
+
+      <article class="feature reveal">
+        <figure class="shot-frame" style="margin:0">
+          <img src="screenshots/12_rfi_card.png" alt="Карточка RFI в Stream-CAD: статус, документы и история" width="1600" height="900" loading="lazy" decoding="async">
+        </figure>
+        <div class="feature-copy">
+          <span class="num">06</span>
+          <h3>RFI — запросы информации</h3>
+          <p>Запрос информации у заказчика или смежника не теряется в переписке: у него есть срок ответа, статус, документы запроса и ответа и история переходов.</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>6 статусов: «Открыт», «Отправлен», «Ответ получен», «ИД зарегистрированы», «Закрыт», «Эскалирован»</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Документы запроса и ответа; история переходов</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Контроль срока ответа и эскалация; сводка на дашборде заданий</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-copy">
+          <span class="num">07</span>
+          <h3>Почта К10 и дашборд ПДО</h3>
+          <p>Реестр внешней корреспонденции: письма, категории, исполнители и сроки. Письмо превращается в задание или документ без ручного дублирования.</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Конвертация «письмо → задание» и «письмо → документ» в один клик</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>ИИ-подсказка категории с подтверждением человеком</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Дашборд ПДО: объём, доля ручной правки и просрочка</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Пересылка, ответ «Re: …», исходящие с номерами ИСХ-YY-N</li>
+          </ul>
+        </div>
+        <figure class="shot-frame multi" style="margin:0">
+          <img src="screenshots/13_mail_registry.png" alt="Реестр внешней корреспонденции К10 в Stream-CAD" width="1600" height="900" loading="lazy" decoding="async">
+          <div class="shot-thumbs single">
+            <img src="screenshots/14_pdo_dashboard.png" alt="Дашборд ПДО: объём, доля ручной правки и просрочка" width="1600" height="900" loading="lazy" decoding="async">
+          </div>
+        </figure>
+      </article>
+
+      <article class="feature reveal">
+        <figure class="shot-frame multi" style="margin:0">
+          <img src="screenshots/07_roles_dashboard.png" alt="Панель управления Stream-CAD: глобальные роли и права" width="1600" height="900" loading="lazy" decoding="async">
+          <div class="shot-thumbs">
+            <img src="screenshots/17_project_participants.png" alt="Роли в проекте Stream-CAD: участники и изменение роли" width="1600" height="900" loading="lazy" decoding="async">
+            <img src="screenshots/16_share_link.png" alt="Публичная share-ссылка на документ с ограничением срока" width="1600" height="900" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <div class="feature-copy">
+          <span class="num">08</span>
+          <h3>Роли и права доступа</h3>
+          <p>10 глобальных и 7 проектных ролей. Права задаются на уровне компании, проекта, раздела и зоны, а публичная ссылка ограничена сроком.</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Смежник видит только разрешённые разделы</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Наблюдатель не создаёт замечания и не видит РВИ</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Публичные share-ссылки с ограничением срока</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Участники проекта и смена роли — ГИП или администратор</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -660,6 +747,7 @@ footer .bottom{
       <p>Заведите первый проект и посмотрите, как выглядит работа без ZIP-архивов, дублей и потерянных замечаний.</p>
       <a class="btn btn-primary btn-lg" href="https://stream-cad.ru" rel="noopener">Начать работу</a>
       <small>Понадобится только браузер. Демо-доступ — по запросу: <a href="mailto:info@stream-cad.ru">info@stream-cad.ru</a></small>
+      <a class="doc-link" href="docs/stream-cad-presentation.pdf" download>Скачать презентацию (PDF)</a>
     </div>
   </section>
 </main>
@@ -690,7 +778,7 @@ footer .bottom{
           <li><a href="https://stream-cad.ru" rel="noopener">Войти в систему</a></li>
           <!-- Замените на реальные адреса/страницы при публикации -->
           <li><a href="#faq">Поддержка</a></li>
-          <li><a href="#faq">Документация</a></li>
+          <li><a href="docs/stream-cad-user-guide.pdf" download>Документация</a></li>
           <li><a href="#faq">Политика обработки данных</a></li>
         </ul>
       </nav>
