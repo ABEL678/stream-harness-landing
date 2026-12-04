@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream-CAD — среда общих данных для проектной документации</title>
+<meta name="description" content="СОД для проектных организаций: замечания на чертежах, версии, печатные формы по ГОСТ, ИИ-поиск по документации. Управляйте потоком чертежей в одном окне.">
+<meta name="theme-color" content="#1E293B">
+<link rel="canonical" href="https://landing.stream-cad.ru/">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stream-CAD">
+<meta property="og:url" content="https://landing.stream-cad.ru/">
+<meta property="og:title" content="Stream-CAD — управляйте потоком чертежей, а не папками с файлами">
+<meta property="og:description" content="Среда общих данных для проектной документации: замечания прямо на чертеже, версии документов, печатные формы по ГОСТ и ИИ-поиск по проекту.">
+<meta property="og:image" content="https://landing.stream-cad.ru/screenshots/viewer-remarks.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon и иконки -->
+<link rel="icon" href="icons/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<!-- Шрифт Golos Text (фирменный шрифт продукта). Единственная внешняя зависимость. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+
+<!-- Микроразметка: Organization + Product + FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://stream-cad.ru/#org",
+      "name": "Stream-CAD",
+      "url": "https://stream-cad.ru/",
+      "logo": "https://landing.stream-cad.ru/icons/icon-192.png"
+    },
+    {
+      "@type": "Product",
+      "name": "Stream-CAD",
+      "description": "Среда общих данных (СОД) для проектной документации в строительстве и проектировании.",
+      "brand": { "@id": "https://stream-cad.ru/#org" },
+      "url": "https://landing.stream-cad.ru/",
+      "image": "https://landing.stream-cad.ru/screenshots/viewer-remarks.png",
+      "featureList": [
+        "Замечания и нормоконтроль прямо на чертежах",
+        "Управление версиями документов",
+        "Печатные формы по ГОСТ и ЕСКД",
+        "ИИ-контур: поиск по документации, подсказки по нормам, проверка комплектности"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Чем Stream-CAD отличается от общего диска?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Общий диск хранит файлы, СОД управляет документацией: версии с причинами изменений, замечания с привязкой к месту на листе, итог согласования, печатные формы по ГОСТ и права по ролям." }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли что-то устанавливать?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Нет. Stream-CAD работает в браузере, в том числе как PWA. Достаточно ссылки — расшарить проект можно и внешнему подрядчику." }
+        },
+        {
+          "@type": "Question",
+          "name": "Как устроены права доступа?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Роли на уровне организации и проекта: ГИП, разработчик, нормоконтроль, заказчик, смежник, наблюдатель. Доступ можно ограничить отдельными разделами." }
+        },
+        {
+          "@type": "Question",
+          "name": "Что умеет ИИ-контур?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Отвечает на вопросы по документации проекта, указывая источник, лист и цитату, помогает проверять комплектность и подсказывает нормы." }
+        },
+        {
+          "@type": "Question",
+          "name": "Как перенести текущие проекты?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Документы загружаются через интерфейс и REST API, структуру проекта можно завести по шаблону. Помощь с переносом — через поддержку." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ===== Токены (из дизайн-системы продукта) ===== */
+:root{
+  --navy:#0F1A2B;          /* первый экран */
+  --navy-2:#152238;
+  --header:#1E293B;        /* графитовый хедер продукта */
+  --ink:#17212F;
+  --ink-2:#5C6672;
+  --ink-3:#8A93A0;
+  --bg:#F6F6F4;            /* фон приложения продукта */
+  --surface:#FFFFFF;
+  --line:#E4E4E0;
+  --accent:#2F5BEA;        /* фирменный синий иконки */
+  --accent-hover:#2450D6;
+  --accent-soft:#EAF0FF;
+  --gold:#F0B429;
+  --ok:#3F7D56;
+  --r:14px;
+  --shadow-2:0 2px 8px rgba(15,26,43,.08);
+  --shadow-3:0 12px 32px rgba(15,26,43,.16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font:16px/1.6 "Golos Text",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:600}
+h3{font-size:19px;font-weight:600}
+.lead{color:var(--ink-2);font-size:18px;line-height:1.55}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);
+}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+.section{padding:88px 0}
+.section-head{max-width:640px;margin-bottom:44px}
+.section-head p{margin:14px 0 0;color:var(--ink-2);font-size:17px}
+
+/* ===== Хедер ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(30,41,59,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  transition:box-shadow .2s;
+}
+.topbar.scrolled{box-shadow:0 6px 20px rgba(15,26,43,.25)}
+.topbar .container{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:7px}
+.brand small{display:block;font-size:10.5px;font-weight:500;color:#9AA7BD;letter-spacing:.02em;line-height:1}
+.nav{display:flex;gap:22px;margin-left:8px}
+.nav a{color:#C9D3E4;font-size:14.5px;font-weight:500}
+.nav a:hover{color:#fff;text-decoration:none}
+.topbar .spacer{flex:1}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:11px 22px;border-radius:10px;border:1px solid transparent;
+  font:600 15px/1 "Golos Text",sans-serif;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .15s;
+  white-space:nowrap;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.6)}
+.btn-dark{background:var(--header);color:#fff}
+.btn-dark:hover{background:#2C3E57}
+.btn-lg{padding:14px 28px;font-size:16px;border-radius:12px}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:#fff;margin:5px 0;border-radius:2px;transition:.2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ===== Первый экран ===== */
+.hero{
+  background:
+    radial-gradient(1100px 480px at 78% -10%,rgba(47,91,234,.22),transparent 60%),
+    linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);
+  color:#fff;
+  padding:76px 0 0;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{ /* инженерная сетка */
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(900px 520px at 50% 0%,#000 30%,transparent 80%);
+}
+.hero .container{position:relative}
+.hero h1{
+  font-size:clamp(32px,4.6vw,54px);font-weight:700;
+  max-width:760px;letter-spacing:-.025em;
+}
+.hero h1 em{font-style:normal;color:#9FB6DF}
+.hero .lead{
+  color:#B9C4D8;max-width:620px;margin:20px 0 0;font-size:18px;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:32px}
+.hero-note{font-size:13.5px;color:#7E8CA5;margin-top:14px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding:0;list-style:none}
+.hero-facts li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;color:#C9D3E4;max-width:250px}
+.hero-facts svg{flex:none;margin-top:2px}
+.hero-visual{position:relative;margin-top:56px;padding-bottom:64px}
+.shot-main{
+  border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 24px 70px rgba(3,10,25,.55);
+  background:#101B2E;
+}
+.shot-main img{width:100%;display:block}
+.shot-float{
+  position:absolute;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 18px 44px rgba(3,10,25,.5);
+  background:#fff;width:270px;
+}
+.shot-float img{width:100%}
+.shot-float figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  font-size:12px;font-weight:600;color:#fff;padding:9px 12px 10px;
+  background:linear-gradient(transparent,rgba(10,18,33,.86));
+}
+.float-ai{right:-18px;top:-26px}
+.float-cmp{left:-22px;bottom:26px}
+.float-caption{
+  position:absolute;font-size:12.5px;color:#8FA0BD;
+  background:rgba(16,27,46,.85);border:1px solid rgba(255,255,255,.12);
+  padding:7px 12px;border-radius:8px;backdrop-filter:blur(6px);
+}
+.cap-cmp{left:34px;bottom:112px}
+
+/* ===== Логотип-полоса: плейсхейдер для клиентов ===== */
+.logo-strip{border-bottom:1px solid var(--line);background:var(--surface)}
+.logo-strip .container{
+  display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;
+  padding-top:26px;padding-bottom:26px;
+}
+.logo-strip p{margin:0;font-size:13.5px;color:var(--ink-3)}
+.logo-strip .ph{
+  font-size:13px;color:var(--ink-3);border:1px dashed #C9CFCB;border-radius:8px;
+  padding:10px 18px;background:#FAFAF8;
+}
+
+/* ===== Функции ===== */
+.features{background:var(--bg)}
+.feature{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  gap:clamp(28px,4.5vw,64px);align-items:center;
+  padding:64px 0;border-top:1px solid var(--line);
+}
+.feature:first-of-type{border-top:0;padding-top:8px}
+.feature:last-of-type{padding-bottom:8px}
+.feature:nth-of-type(even){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.feature:nth-of-type(even) .feature-copy{order:2}
+.feature-copy .num{
+  font:600 13px/1 "Golos Text",sans-serif;color:var(--ink-3);letter-spacing:.14em;
+}
+.feature-copy h3{margin:12px 0 12px;font-size:clamp(21px,2.4vw,26px)}
+.feature-copy p{margin:0;color:var(--ink-2);font-size:16.5px}
+.feature-copy ul{margin:16px 0 0;padding:0;list-style:none;color:var(--ink-2);font-size:15px}
+.feature-copy li{display:flex;gap:10px;margin-top:9px}
+.feature-copy li svg{flex:none;margin-top:4px}
+.shot-frame{
+  border-radius:14px;overflow:hidden;background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-3);
+}
+.shot-frame img{width:100%}
+.shot-frame.tall img{aspect-ratio:auto}
+
+/* ===== Как это работает ===== */
+.how{background:var(--surface);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:step}
+.step{
+  position:relative;padding:26px 26px 30px;background:var(--bg);
+  border:1px solid var(--line);border-radius:var(--r);
+}
+.step .n{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:12px;
+  background:var(--header);color:#fff;font:700 17px/1 "Golos Text",sans-serif;
+}
+.step h3{margin:18px 0 10px}
+.step p{margin:0;color:var(--ink-2);font-size:15.5px}
+.step .meta{margin-top:14px;font-size:13px;color:var(--accent);font-weight:600}
+
+/* ===== Роли ===== */
+.roles{background:var(--bg)}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.role{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:30px 28px;box-shadow:var(--shadow-2);
+  display:flex;flex-direction:column;gap:12px;
+}
+.role svg{width:40px;height:40px;color:var(--accent)}
+.role h3{font-size:20px}
+.role p{margin:0;color:var(--ink-2);font-size:15.5px}
+.role .quote{
+  margin-top:auto;padding:13px 16px;background:var(--accent-soft);
+  border-radius:10px;font-size:14px;color:#274089;
+}
+
+/* ===== FAQ ===== */
+.faq{background:var(--surface);border-block:1px solid var(--line)}
+.faq-list{max-width:780px;margin:0 auto}
+details{
+  border:1px solid var(--line);border-radius:12px;background:var(--bg);
+  margin-top:14px;overflow:hidden;
+}
+summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 22px;cursor:pointer;font-weight:600;font-size:16.5px;
+  list-style:none;
+}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;position:relative;width:18px;height:18px}
+summary .plus::before,summary .plus::after{
+  content:"";position:absolute;background:var(--accent);border-radius:2px;transition:.18s;
+}
+summary .plus::before{left:0;right:0;top:8px;height:2px}
+summary .plus::after{top:0;bottom:0;left:8px;width:2px}
+details[open] summary .plus::after{transform:scaleY(0)}
+details .answer{padding:0 22px 20px;color:var(--ink-2);font-size:15.5px;max-width:660px}
+
+/* ===== Финальный CTA ===== */
+.cta{
+  background:
+    radial-gradient(800px 380px at 50% -30%,rgba(47,91,234,.35),transparent 70%),
+    linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);
+  color:#fff;text-align:center;padding:96px 0;
+}
+.cta h2{max-width:640px;margin:0 auto}
+.cta p{color:#B9C4D8;max-width:540px;margin:16px auto 0;font-size:17px}
+.cta .btn-primary{margin-top:32px}
+.cta small{display:block;margin-top:16px;color:#7E8CA5;font-size:13.5px}
+
+/* ===== Футер ===== */
+footer{background:var(--header);color:#C9D3E4;padding:56px 0 34px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.4fr;gap:36px}
+footer h4{color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-top:9px}
+footer a{color:#C9D3E4}
+footer a:hover{color:#fff}
+footer .brand{margin-bottom:12px}
+footer .brand small{color:#9AA7BD}
+footer .req{color:#9AA7BD;line-height:1.7}
+footer .req b{color:#C9D3E4;font-weight:600}
+footer .bottom{
+  margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8A97AE;font-size:13px;
+}
+.ph-inline{border-bottom:1px dashed #6E7E97}
+
+/* ===== Появление при скролле ===== */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn:hover{transform:none}
+}
+
+/* ===== Адаптив ===== */
+@media (max-width:1060px){
+  .float-ai{right:8px;top:-18px;width:220px}
+  .float-cmp{left:6px;bottom:18px;width:230px}
+  .cap-cmp{display:none}
+}
+@media (max-width:900px){
+  .section{padding:64px 0}
+  .feature,.feature:nth-of-type(even){grid-template-columns:1fr;gap:24px;padding:44px 0}
+  .feature:nth-of-type(even) .feature-copy{order:0}
+  .steps,.role-grid{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .shot-float{display:none}
+}
+@media (max-width:760px){
+  .brand small{display:none}
+  .nav{
+    display:none;position:absolute;top:60px;left:0;right:0;
+    background:var(--header);flex-direction:column;gap:0;
+    padding:10px 24px 18px;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:12px 0;font-size:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .burger{display:block}
+  .topbar .btn{padding:9px 16px;font-size:14px}
+  .hero{padding-top:52px}
+  .hero-cta .btn{width:100%}
+  .section-head{margin-bottom:30px}
+}
+@media (max-width:600px){
+  footer .cols{grid-template-columns:1fr}
+  .hero-facts{flex-direction:column;gap:8px}
+}
+@media (max-width:360px){
+  .container{padding:0 16px}
+  h2{font-size:24px}
+  .hero h1{font-size:27px}
+  .lead{font-size:16px}
+  .btn-lg{width:100%}
+  .topbar .btn{padding:9px 12px;font-size:13.5px}
+  .topbar .container{gap:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Stream-CAD — на главную">
+      <img src="icons/icon-192.png" alt="Логотип Stream-CAD" width="30" height="30">
+      <span>Stream-CAD<small>среда общих данных</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#features">Возможности</a>
+      <a href="#how">Как это работает</a>
+      <a href="#roles">Роли</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn btn-primary" href="https://stream-cad.ru" rel="noopener">Начать работу</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= Первый экран ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <h1 id="hero-title">Управляйте потоком чертежей, <em>а не папками с файлами</em></h1>
+      <p class="lead">Stream-CAD — среда общих данных (СОД) для проектной документации. Замечания на чертежах, версии, печатные формы по ГОСТ и ИИ-поиск по проекту — в одном окне, без ZIP-архивов и переписки в чатах.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="https://stream-cad.ru" rel="noopener">Начать работу</a>
+        <a class="btn btn-ghost btn-lg" href="#features">Посмотреть возможности</a>
+      </div>
+      <p class="hero-note">Работает в браузере — начните с одного проекта, без длительного внедрения.</p>
+      <ul class="hero-facts">
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="#F0B429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Замечания с маркером прямо на листе чертежа</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="#F0B429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Версии с причиной изменения и сравнением версий</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="#F0B429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>РВИ и печатные формы по ГОСТ Р 21.101</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="#F0B429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ИИ-поиск по документации проекта с указанием источника и листа</li>
+      </ul>
+
+      <!-- Скриншоты главного экрана -->
+      <div class="hero-visual">
+        <figure class="shot-main" style="margin:0">
+          <img src="screenshots/viewer-remarks.png" alt="Интерфейс Stream-CAD: чертёж «План 1-го этажа» с маркерами замечаний и панелью обсуждения" width="1600" height="900" fetchpriority="high" decoding="async">
+        </figure>
+        <figure class="shot-float float-ai" style="margin:0">
+          <img src="screenshots/ai-search.webp" alt="ИИ-поиск по документации проекта: ответ модели с указанием источника и листа" width="1600" height="900" loading="lazy" decoding="async">
+          <figcaption>ИИ-ответ с указанием источника и листа</figcaption>
+        </figure>
+        <figure class="shot-float float-cmp" style="margin:0">
+          <img src="screenshots/versions-compare.webp" alt="Сравнение двух версий чертежа рядом" width="1600" height="900" loading="lazy" decoding="async">
+          <figcaption>Версии: v2 и v1 рядом</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Плейсхейдер клиентов (замените при необходимости) =================
+       Блок отключён по умолчанию: не публикуйте логотипы без согласия клиентов.
+  <section class="logo-strip" aria-label="Клиенты">
+    <div class="container">
+      <p>В Stream-CAD ведут документацию:</p>
+      <span class="ph">логотип клиента 1</span>
+      <span class="ph">логотип клиента 2</span>
+      <span class="ph">логотип клиента 3</span>
+    </div>
+  </section>
+  -->
+
+  <!-- ================= Функции ================= -->
+  <section class="section features" id="features" aria-label="Возможности">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Возможности</span>
+        <h2>Всё, что происходит с документацией после «сделано»</h2>
+        <p>Stream-CAD закрывает цикл от загрузки листа до выпуска с отметкой «утверждено» — и всё это происходит на самом чертеже, а не в таблицах рядом.</p>
+      </div>
+
+      <article class="feature reveal">
+        <div class="feature-copy">
+          <span class="num">01</span>
+          <h3>Замечания — прямо на чертеже</h3>
+          <p>ГИП и нормоконтроль ставят маркер в точку на листе и пишут замечание. Исполнитель отвечает, статус видно всем участникам. Блокирующие замечания не дают выпустить документ раньше времени, а итог согласования считается автоматически.</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Статусы: новое, в работе, к обсуждению, выполнено</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Реестр замечаний по проекту с фильтрами и экспортом</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Итог согласования: A/B/C по открытым замечаниям</li>
+          </ul>
+        </div>
+        <figure class="shot-frame" style="margin:0">
+          <img src="screenshots/issues-list.webp" alt="Реестр замечаний проекта в Stream-CAD со статусами и ответственными" width="1600" height="900" loading="lazy" decoding="async">
+        </figure>
+      </article>
+
+      <article class="feature reveal">
+        <figure class="shot-frame" style="margin:0">
+          <img src="screenshots/versions-compare.webp" alt="Сравнение версий чертежа в Stream-CAD: версии v1 и v2 рядом" width="1600" height="900" loading="lazy" decoding="async">
+        </figure>
+        <div class="feature-copy">
+          <span class="num">02</span>
+          <h3>Версии документов без «финал_последний_2»</h3>
+          <p>Каждая загрузка — новая версия с причиной изменения: замечание, задание смежника или РВИ. Состав изменений фиксируется, а актуальная версия одна для всей команды.</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Сравнение версий: рядом, шторкой, наложением</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Состояния: в работе, на согласовании, утверждён, архив</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Основание изменения — РВИ с номером по журналу</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-copy">
+          <span class="num">03</span>
+          <h3>Печатные формы по ГОСТ</h3>
+          <p>Разрешение на внесение изменений печатается на формах 9 и 9а по ГОСТ Р 21.101, таблица регистрации изменений формируется из системы. Чертёж с маркапами замечаний выгружается в PDF одним нажатием.</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>РВИ: обозначение «N-YY», подлинник с хешем</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Экспорт PDF с маркапами замечаний</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Ведомости в Excel с гиперссылками на документы</li>
+          </ul>
+        </div>
+        <figure class="shot-frame" style="margin:0">
+          <img src="screenshots/print-form.png" alt="Печатная форма РВИ по ГОСТ Р 21.101 (форма 9) в Stream-CAD" width="804" height="463" loading="lazy" decoding="async">
+        </figure>
+      </article>
+
+      <article class="feature reveal">
+        <figure class="shot-frame" style="margin:0">
+          <img src="screenshots/ai-search.webp" alt="ИИ-контур Stream-CAD: ответ на вопрос по проекту с цитатами из документов" width="1600" height="900" loading="lazy" decoding="async">
+        </figure>
+        <div class="feature-copy">
+          <span class="num">04</span>
+          <h3>ИИ-контур в работе с документацией</h3>
+          <p>Задайте вопрос по проекту обычным языком — ИИ найдёт ответ в чертежах, ведомостях и внутренних стандартах и покажет источник с цитатой и номером листа. История запросов сохраняется и видна команде.</p>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Поиск по документации с цитатами и страницами</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Подсказки по нормам и внутренним стандартам</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 2.7L11.5 4" stroke="#2F5BEA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Помощь в проверке комплектности документации</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= Как это работает ================= -->
+  <section class="section how" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Как это работает</span>
+        <h2 id="how-title">Три шага до порядка в проекте</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="n">1</span>
+          <h3>Заведите проект и структуру</h3>
+          <p>Проект, разделы и папки создаются по шаблону организации за несколько минут. Шифры и базовые обозначения подставляются автоматически.</p>
+          <span class="meta">5–10 минут на проект</span>
+        </div>
+        <div class="step reveal">
+          <span class="n">2</span>
+          <h3>Загружайте и версионствуйте</h3>
+          <p>Документы получают шифр, состояние и причину версии. Смежники работают с актуальной версией, история изменений сохраняется целиком.</p>
+          <span class="meta">Без миграции на другие форматы</span>
+        </div>
+        <div class="step reveal">
+          <span class="n">3</span>
+          <h3>Согласуйте и выпускайте</h3>
+          <p>Замечания закрываются на чертеже, итог согласования считается сам. РВИ, печатные формы и экспорт PDF с маркапами — по ГОСТ, из одного окна.</p>
+          <span class="meta">От замечания до утверждённого листа</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Роли ================= -->
+  <section class="section roles" id="roles" aria-labelledby="roles-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Роли</span>
+        <h2 id="roles-title">Каждому — свой взгляд на проект</h2>
+        <p>Один и тот же чертёж ГИПу нужен для контроля, нормоконтролю — для проверки, исполнителю — для правок. Stream-CAD показывает каждому то, что нужно, и не даёт сделать чужой шаг.</p>
+      </div>
+      <div class="role-grid">
+        <div class="role reveal">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="6" stroke="currentColor" stroke-width="2"/><path d="M13 15h14M13 20h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="27" r="5" fill="var(--accent-soft)" stroke="currentColor" stroke-width="2"/><path d="M25 27l1.6 1.6L30 25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>ГИП</h3>
+          <p>Видит все разделы и состояния документов без обхода рабочих мест. Ставит замечания на листе, выдаёт задания смежникам, переопределяет итог согласования с обоснованием и выпускает РВИ.</p>
+          <div class="quote">«Где проект застрял» — один экран, а не три чата.</div>
+        </div>
+        <div class="role reveal">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 5l14 5v9c0 9-6 14.5-14 17C12 33.5 6 28 6 19v-9l14-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 19.5l4.4 4.3 8.6-8.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Нормоконтроль</h3>
+          <p>Проверяет лист на экране, а не в бумажной папке: замечание — маркер на месте ошибки со ссылкой на норму. Комплектность и статусы видны по разделам, история решений сохраняется.</p>
+          <div class="quote">Замечание по ГОСТ — один клик по листу.</div>
+        </div>
+        <div class="role reveal">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="8" width="26" height="24" rx="4" stroke="currentColor" stroke-width="2"/><path d="M12 15h9M12 20h16M12 25h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="14" r="3" fill="#F0B429"/></svg>
+          <h3>Исполнитель</h3>
+          <p>Получает задания и замечания с точной привязкой к месту на листе. Отвечает по существу прямо в карточке замечания, загружает новую версию с причиной изменения — без переписок и скриншотов.</p>
+          <div class="quote">Понятно что, где и до какого срока.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head reveal" style="margin-inline:auto;text-align:center;max-width:560px">
+        <span class="kicker" style="justify-content:center">Вопросы и ответы</span>
+        <h2 id="faq-title">Частые вопросы</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Чем Stream-CAD отличается от общего диска или облака для файлов?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Общий диск хранит файлы. СОД управляет документацией: у каждого документа — шифр, состояние, версии с причинами изменений, замечания с привязкой к месту на листе и итог согласования. Добавляются права по ролям, печатные формы по ГОСТ и реестры — то, что при работе через диск живёт в отдельных таблицах Excel.</p>
+        </details>
+        <details>
+          <summary>Нужно ли что-то устанавливать на компьютеры?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Нет. Stream-CAD работает в браузере, включая мобильный; система доступна как PWA — её можно установить значком на рабочий стол. Для внешнего подрядчика достаточно публичной ссылки на конкретный документ с ограничением по времени.</p>
+        </details>
+        <details>
+          <summary>Как устроены права доступа и разграничение по разделам?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Роли задаются на уровне организации и проекта: ГИП, разработчик, нормоконтроль, заказчик, смежник, наблюдатель. Доступ можно ограничить отдельными разделами — например, смежник видит только раздел АР, который ему выдали. Все действия фиксируются в журналах.</p>
+        </details>
+        <details>
+          <summary>Что умеет ИИ-контур и откуда он берёт ответы?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">ИИ отвечает на вопросы по документации проекта и внутренним стандартам компании: показывает цитату, номер листа и документ-источник, поэтому ответ можно проверить. Он помогает находить нужные места в сотнях листов, подсказывает нормы и участвует в проверке комплектности. История запросов сохраняется и видна команде.</p>
+        </details>
+        <details>
+          <summary>Как перенести в Stream-CAD текущие проекты?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Документы загружаются через интерфейс по разделам и папкам, структуру проекта можно завести по шаблону. Для автоматизации есть REST API: ведомости, замечания и задания доступны внешним системам. Помощь с переносом — через поддержку.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Финальный CTA ================= -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container">
+      <h2 id="cta-title">Порядок в чертежах начинается с одного окна</h2>
+      <p>Заведите первый проект и посмотрите, как выглядит работа без ZIP-архивов, дублей и потерянных замечаний.</p>
+      <a class="btn btn-primary btn-lg" href="https://stream-cad.ru" rel="noopener">Начать работу</a>
+      <small>Понадобится только браузер. Демо-доступ — по запросу: <a href="mailto:info@stream-cad.ru">info@stream-cad.ru</a></small>
+    </div>
+  </section>
+</main>
+
+<!-- ================= Футер ================= -->
+<footer aria-label="Подвал сайта">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#top" aria-label="Stream-CAD">
+          <img src="icons/icon-192.png" alt="Логотип Stream-CAD" width="30" height="30" loading="lazy">
+          <span>Stream-CAD<small>среда общих данных</small></span>
+        </a>
+        <p style="margin:0;color:#9AA7BD;max-width:300px">Среда общих данных для проектной документации: замечания, версии, печатные формы по ГОСТ и ИИ-поиск — в одном окне.</p>
+      </div>
+      <nav aria-label="Разделы сайта">
+        <h4>Продукт</h4>
+        <ul>
+          <li><a href="#features">Возможности</a></li>
+          <li><a href="#how">Как это работает</a></li>
+          <li><a href="#roles">Роли</a></li>
+          <li><a href="#faq">Вопросы и ответы</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Ссылки">
+        <h4>Ссылки</h4>
+        <ul>
+          <li><a href="https://stream-cad.ru" rel="noopener">Войти в систему</a></li>
+          <!-- Замените на реальные адреса/страницы при публикации -->
+          <li><a href="#faq">Поддержка</a></li>
+          <li><a href="#faq">Документация</a></li>
+          <li><a href="#faq">Политика обработки данных</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Реквизиты и контакты</h4>
+        <p class="req">
+          <b>Разработчик: Белов А. В.</b><br>
+          E-mail: info@stream-cad.ru
+        </p>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span id="year">2026</span> Белов А. В. Все права защищены.</span>
+      <span>Сделано для проектных организаций · <a href="https://stream-cad.ru" rel="noopener" style="color:#C9D3E4">stream-cad.ru</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Хедер: тень при скролле
+const topbar = document.getElementById('topbar');
+const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// Мобильное меню
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+burger.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+nav.addEventListener('click', (e) => {
+  if (e.target.tagName === 'A') {
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+});
+
+// Появление секций
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, {threshold: .12});
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+// Год в футере
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Аналитика: вставьте код счётчика (например, Яндекс.Метрики) здесь */
+</script>
+</body>
+</html>
