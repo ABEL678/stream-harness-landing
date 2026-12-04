@@ -15,7 +15,7 @@ landing/
     ├── viewer-remarks.png      # главный экран: чертёж с замечаниями (используется и как og:image)
     ├── viewer-remarks.webp
     ├── issues-list.webp        # реестр замечаний
-    ├── versions-compare.webp   # сравнение ревизий v1/v2
+    ├── versions-compare.webp   # сравнение версий v1/v2
     ├── print-form.png          # печатная форма РВИ (форма 9 по ГОСТ Р 21.101)
     └── ai-search.webp          # ИИ-поиск по документации проекта
 ```
