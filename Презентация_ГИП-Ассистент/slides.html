@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГИП-Ассистент — управление решениями, а не отчётность</title>
+<style>
+:root{
+  --bg:#08111f;
+  --bg2:#0b1729;
+  --panel:#101e35;
+  --panel2:#13233d;
+  --line:rgba(154,167,189,.20);
+  --text:#eef4ff;
+  --muted:#9aabc4;
+  --gold:#f0b429;
+  --blue:#3b6bf0;
+  --blue2:#8fb0ff;
+  --green:#4fd1a1;
+  --red:#ff6b6b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);}
+body{
+  font-family:'Segoe UI','Segoe UI Variable Text','Arial',sans-serif;
+  color:var(--text);
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+@page{size:1600px 900px;margin:0;}
+
+.slide{
+  width:1600px;height:900px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  background:
+    radial-gradient(900px 520px at 82% -8%,rgba(59,107,240,.22),transparent 62%),
+    radial-gradient(780px 500px at 6% 104%,rgba(240,180,41,.08),transparent 60%),
+    linear-gradient(135deg,var(--bg) 0%,var(--bg2) 58%,#0a1425 100%);
+  padding:46px 66px 54px;
+  page-break-after:always;
+  break-after:page;
+  break-inside:avoid;
+}
+.slide:last-child{page-break-after:auto;break-after:auto;}
+
+.grid-bg{
+  position:absolute;inset:0;pointer-events:none;opacity:.38;
+  background-image:
+    linear-gradient(rgba(154,167,189,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(154,167,189,.055) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 78%);
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 78%);
+}
+
+/* ---------- top bar ---------- */
+.top{
+  position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  height:38px;margin-bottom:20px;flex:0 0 auto;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.mark{
+  width:34px;height:34px;border:1px solid rgba(240,180,41,.55);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--gold);
+  background:linear-gradient(145deg,rgba(240,180,41,.16),rgba(240,180,41,.02));
+}
+.brand-name{font-size:14px;letter-spacing:2.2px;font-weight:600;color:#dce8fb;}
+.brand-sub{font-size:11px;letter-spacing:1.1px;color:var(--muted);margin-top:2px;}
+.slide-no{font-size:13px;letter-spacing:1.8px;color:#7f92ad;white-space:nowrap;}
+.slide-no b{color:var(--gold);font-weight:600;}
+
+/* ---------- foot ---------- */
+.foot{
+  position:absolute;left:66px;right:66px;bottom:24px;z-index:2;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;letter-spacing:.4px;color:#6f839f;
+}
+.foot .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(240,180,41,.4),rgba(154,167,189,.08));margin:0 18px;}
+.foot .dev{display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.foot .dev i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;}
+
+/* ---------- type ---------- */
+h1,h2,h3,p{margin:0;}
+h1{font-size:78px;line-height:1.02;letter-spacing:-2.2px;font-weight:700;}
+h2{font-size:44px;line-height:1.06;letter-spacing:-1.2px;font-weight:700;}
+h3{font-size:19px;line-height:1.2;font-weight:600;letter-spacing:-.2px;}
+.lead{font-size:22px;line-height:1.42;color:#b9c7dc;}
+.muted{color:var(--muted);}
+.gold{color:var(--gold);}
+.small{font-size:13px;line-height:1.4;color:var(--muted);}
+.kicker{
+  font-size:12px;letter-spacing:2.3px;text-transform:uppercase;color:var(--gold);
+  font-weight:600;margin-bottom:13px;
+}
+.rule{width:54px;height:3px;background:var(--gold);border-radius:2px;margin:16px 0 20px;}
+
+/* ---------- layout ---------- */
+.body{position:relative;z-index:2;flex:1 1 auto;min-height:0;}
+.split{display:grid;grid-template-columns:640px 1fr;gap:46px;height:100%;}
+.split.wide{grid-template-columns:600px 1fr;}
+.copy{display:flex;flex-direction:column;min-width:0;justify-content:center;}
+.right{display:flex;flex-direction:column;justify-content:center;min-width:0;}
+
+/* ---------- bullets ---------- */
+.bullets{display:flex;flex-direction:column;gap:15px;}
+.bullet{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;color:#c8d5e7;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:9px;flex:0 0 auto;}
+.bullet.neg .dot{background:var(--red);opacity:.85;}
+.bullet b{color:#fff;font-weight:600;}
+.slide.dense .bullets{gap:12px;}
+.slide.dense .bullet{font-size:16.5px;}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  font-size:12.5px;line-height:1;padding:9px 12px;border-radius:999px;
+  border:1px solid rgba(154,167,189,.26);color:#c9d6e8;background:rgba(16,30,53,.7);
+}
+.chip.gold{border-color:rgba(240,180,41,.5);color:#ffd77a;background:rgba(240,180,41,.08);}
+.chip.blue{border-color:rgba(59,107,240,.55);color:#b8caff;background:rgba(59,107,240,.12);}
+
+/* ---------- frame (screenshot placeholder) ---------- */
+.frame{margin:0;display:flex;flex-direction:column;gap:11px;min-width:0;}
+.frame-inner{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:15px;overflow:hidden;
+  border:1px dashed rgba(240,180,41,.36);
+  background:
+    repeating-linear-gradient(135deg,rgba(154,167,189,.045) 0 1px,transparent 1px 12px),
+    linear-gradient(160deg,rgba(19,35,61,.72),rgba(11,23,41,.6));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  box-shadow:inset 0 0 0 1px rgba(154,167,189,.06);
+}
+.frame-inner .fr-tag{
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ffd77a;
+  border:1px solid rgba(240,180,41,.4);background:rgba(240,180,41,.07);
+  border-radius:999px;padding:8px 13px;
+}
+.frame-inner .fr-ratio{font-size:11px;letter-spacing:2.4px;color:#6f839f;}
+.frame-inner .fr-cross{position:absolute;width:9px;height:9px;border:1px solid rgba(154,167,189,.3);}
+.frame-inner .fr-cross.a{left:16px;top:16px;border-right:0;border-bottom:0;}
+.frame-inner .fr-cross.b{right:16px;top:16px;border-left:0;border-bottom:0;}
+.frame-inner .fr-cross.c{left:16px;bottom:16px;border-right:0;border-top:0;}
+.frame-inner .fr-cross.d{right:16px;bottom:16px;border-left:0;border-top:0;}
+.frame figcaption{font-size:12.5px;line-height:1.35;color:#8296b2;letter-spacing:.2px;}
+
+/* ---------- cover ---------- */
+.cover{padding-top:54px;}
+.cover .top{margin-bottom:10px;}
+.cover-grid{position:relative;z-index:2;display:grid;grid-template-columns:760px 1fr;gap:56px;align-items:center;flex:1;min-height:0;}
+.cover-copy{display:flex;flex-direction:column;}
+.cover-copy h1{font-size:62px;letter-spacing:-1.8px;line-height:1.06;}
+.cover-sub{font-size:23px;line-height:1.32;color:#c7d4e8;margin-top:18px;letter-spacing:-.2px;}
+.cover-bullets{margin-top:26px;}
+.cover-chips{margin-top:26px;}
+
+/* ---------- chain strip ---------- */
+.chain{display:flex;align-items:stretch;gap:0;margin-bottom:22px;}
+.chain .st{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+  background:rgba(16,30,53,.62);
+}
+.chain .st.on{border-color:rgba(240,180,41,.5);background:rgba(240,180,41,.08);}
+.chain .st .en{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#7f93ae;margin-bottom:6px;}
+.chain .st.on .en{color:var(--gold);}
+.chain .st b{display:block;font-size:14.5px;font-weight:600;color:#dbe6f6;line-height:1.25;}
+.chain .st span{display:block;font-size:11.5px;line-height:1.3;color:#8ea1ba;margin-top:5px;}
+.chain .ar{display:flex;align-items:center;justify-content:center;width:26px;color:#506987;font-size:16px;flex:0 0 auto;}
+
+/* ---------- scene cards ---------- */
+.scenes{display:flex;flex-direction:column;gap:11px;}
+.scene{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:rgba(16,30,53,.55);}
+.scene .n{font-size:11px;letter-spacing:1.4px;color:var(--gold);font-weight:600;flex:0 0 auto;margin-top:3px;}
+.scene p{font-size:15.5px;line-height:1.38;color:#c8d5e7;}
+.scene.answer{border-color:rgba(240,180,41,.42);background:rgba(240,180,41,.07);}
+.scene.answer p{color:#ffd77a;}
+
+/* ---------- diagram primitives ---------- */
+.diagram{display:flex;flex-direction:column;gap:12px;}
+.node{
+  border:1px solid var(--line);border-radius:13px;padding:14px 16px;
+  background:rgba(16,30,53,.62);
+}
+.node.gold{border-color:rgba(240,180,41,.5);background:rgba(240,180,41,.08);}
+.node.blue{border-color:rgba(59,107,240,.5);background:rgba(59,107,240,.10);}
+.node .lbl{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#7f93ae;margin-bottom:6px;}
+.node.gold .lbl{color:var(--gold);}
+.node b{display:block;font-size:16px;font-weight:600;color:#e8f0fb;line-height:1.28;}
+.node span{display:block;font-size:12.5px;line-height:1.35;color:#93a6bf;margin-top:5px;}
+.arrow{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.6px;color:#8ea1ba;padding:0 4px;}
+.arrow .ln{flex:1;height:1px;background:linear-gradient(90deg,rgba(240,180,41,.55),rgba(240,180,41,.08));}
+.arrow .tip{color:var(--gold);font-size:14px;line-height:1;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:stretch;}
+.flow5{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;}"
+.flow5 .step{
+  border:1px solid var(--line);border-radius:11px;padding:11px 10px;background:rgba(16,30,53,.6);
+  position:relative;min-height:92px;
+}
+.flow5 .step .i{font-size:10px;letter-spacing:1.4px;color:var(--gold);font-weight:600;}
+.flow5 .step b{display:block;font-size:13px;line-height:1.25;color:#e2ecfa;margin-top:7px;}
+.flow5 .step.on{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.1);}
+
+/* ---------- philosophy ---------- */
+.philosophy{display:flex;flex-direction:column;justify-content:center;height:100%;gap:26px;}
+.phr{
+  display:flex;gap:26px;align-items:baseline;
+  border-left:3px solid rgba(240,180,41,.6);padding:6px 0 6px 26px;
+}
+.phr .n{font-size:14px;letter-spacing:2.4px;color:var(--gold);font-weight:600;flex:0 0 auto;}
+.phr p{font-size:47px;line-height:1.1;letter-spacing:-1.4px;font-weight:700;color:#f4f8ff;}
+.phr:nth-child(2) p{color:#e6eefb;}
+.phr:nth-child(3) p{color:#ffd77a;}
+
+/* ---------- zones ---------- */
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.zone{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:rgba(16,30,53,.6);}
+.zone .zl{font-size:10.5px;letter-spacing:1.7px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.zone b{font-size:15px;color:#e8f0fb;font-weight:600;line-height:1.25;}
+.zone span{display:block;font-size:12px;color:#8ea1ba;margin-top:5px;line-height:1.3;}
+.zone.imm{border-color:rgba(79,209,161,.42);background:rgba(79,209,161,.07);}
+.zone.imm .zl{color:var(--green);}
+
+/* ---------- traffic light ---------- */
+.lights{display:flex;flex-direction:column;gap:11px;}
+.light{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:rgba(16,30,53,.6);}
+.light i{width:13px;height:13px;border-radius:50%;flex:0 0 auto;}
+.light.g i{background:var(--green);box-shadow:0 0 0 4px rgba(79,209,161,.14);}
+.light.y i{background:var(--gold);box-shadow:0 0 0 4px rgba(240,180,41,.14);}
+.light.r i{background:var(--red);box-shadow:0 0 0 4px rgba(255,107,107,.14);}
+.light b{display:block;font-size:14.5px;color:#e8f0fb;font-weight:600;}
+.light span{display:block;font-size:12px;color:#8ea1ba;margin-top:4px;line-height:1.3;}
+
+/* ---------- status columns ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;height:100%;}
+.col{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:16px 17px;background:rgba(16,30,53,.55);}
+.col .ch{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:600;margin-bottom:13px;}
+.col .ch i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.col.done .ch{color:var(--green);} .col.done .ch i{background:var(--green);}
+.col.wip .ch{color:var(--gold);} .col.wip .ch i{background:var(--gold);}
+.col.unk .ch{color:#9aabc4;} .col.unk .ch i{background:#7387a2;}
+.col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;}
+.col li{font-size:14px;line-height:1.35;color:#c8d5e7;padding-left:14px;position:relative;}
+.col li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:rgba(154,167,189,.6);}
+
+/* ---------- final ---------- */
+.final .copy{justify-content:center;}
+.final h2{font-size:52px;line-height:1.06;}
+.contact{
+  border:1px solid rgba(240,180,41,.30);border-radius:15px;
+  background:linear-gradient(160deg,rgba(240,180,41,.10),rgba(16,30,53,.7));
+  padding:20px 22px;margin-top:24px;align-self:flex-start;
+}
+.contact .ct{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin-bottom:9px;}
+.contact .cv{font-size:20px;font-weight:600;color:#fff;letter-spacing:-.2px;}
+.contact .cs{font-size:12px;color:#93a6bf;margin-top:8px;letter-spacing:.2px;}
+
+/* ---------- screen preview only ---------- */
+@media screen and (max-width:1720px){ body{zoom:.7;} }
+@media print{ body{zoom:1;} }
+</style>
+</head>
+<body>
+
+<!-- ============ 01 · титул ============ -->
+<section class="slide cover">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>01</b> / 20</div>
+  </div>
+  <div class="cover-grid">
+    <div class="cover-copy">
+      <div class="kicker">Управляющий контур проектирования</div>
+      <h1>ГИП-Ассистент:<br>управление решениями,<br>а не отчётность</h1>
+      <p class="cover-sub">Организация проектирования — это поток решений. Факты приходят после, решения — до.</p>
+      <div class="bullets cover-bullets">
+        <div class="bullet"><span class="dot"></span><span>Учёт отвечает, что было. ГИП отвечает, что теперь.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Между этими вопросами — вся его работа.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Продукт ставит решения в центр, факты — в подтверждение.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Один проект, одна цель, одна цепочка до действия.</span></div>
+      </div>
+      <div class="chips cover-chips">
+        <span class="chip gold">цель → решение → задача → действие</span>
+        <span class="chip blue">ключ, а не копия файла</span>
+        <span class="chip">модель на площадке организации</span>
+      </div>
+    </div>
+    <div class="right">
+      <figure class="frame">
+        <div class="frame-inner">
+          <span class="fr-cross a"></span><span class="fr-cross b"></span><span class="fr-cross c"></span><span class="fr-cross d"></span>
+          <span class="fr-tag">Кадр требует съёмки</span>
+          <span class="fr-ratio">16 : 9</span>
+        </div>
+        <figcaption>Экран решения: цель этапа, варианты, цена отказа, владелец.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="foot"><span>ГИП-Ассистент</span><span class="line"></span><span class="dev"><i></i>статус: в разработке</span></div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>02</b> / 20</div>
+  </div>
+  <div class="body split">
+    <div class="copy">
+      <div class="kicker">Ставка · 1 из 4</div>
+      <h2>Учёт фактов опаздывает на один шаг</h2>
+      <div class="rule"></div>
+      <p class="lead">Любая сводка по конструкции смотрит назад: факт появляется только после события, которое он описывает.</p>
+      <div class="bullets" style="margin-top:24px">
+        <div class="bullet"><span class="dot"></span><span>Факт фиксируется после события, а не до.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Чем честнее отчёт, тем позже он полезен.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Пока факт не пришёл, проект выглядит ровным.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Отчётность измеряет прошлое, а платят за будущее.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="diagram">
+        <div class="node"><div class="lbl">Событие</div><b>Смена узла начата</b><span>Проектировщики уже работают</span></div>
+        <div class="arrow"><span>опоздание</span><span class="ln"></span><span class="tip">▼</span></div>
+        <div class="node"><div class="lbl">Факт</div><b>Отметка в сводке</b><span>Появляется только после события</span></div>
+        <div class="arrow"><span>опоздание</span><span class="ln"></span><span class="tip">▼</span></div>
+        <div class="node gold"><div class="lbl">Отчёт</div><b>Сводка на стол ГИПу</b><span>Полная, честная — и уже прошедшая</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ставка</span><span class="line"></span><span class="dev"><i></i>02 — учёт опаздывает</span></div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>03</b> / 20</div>
+  </div>
+  <div class="body split wide">
+    <div class="copy">
+      <div class="kicker">Ставка · 2 из 4</div>
+      <h2>Отчёт подменил решение фактом</h2>
+      <div class="rule"></div>
+      <p class="lead">Сводка полная и честная — и при этом не отвечает ни на один вопрос, с которым ГИП вошёл в кабинет.</p>
+      <div class="bullets" style="margin-top:24px">
+        <div class="bullet"><span class="dot"></span><span>Сводка говорит: что передано, что принято, где замечания.</span></div>
+        <div class="bullet"><span class="dot"></span><span>ГИП спрашивает: можно ли начинать смену узла.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Он же спрашивает: кто платит за повторное изыскание.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Он же спрашивает: отправлять раздел сейчас или ждать смежников.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="scenes">
+        <div class="scene"><span class="n">ВОПРОС 01</span><p>Можно ли начинать смену узла?</p></div>
+        <div class="scene"><span class="n">ВОПРОС 02</span><p>Кто платит за повторное изыскание?</p></div>
+        <div class="scene"><span class="n">ВОПРОС 03</span><p>Отправлять раздел сейчас или ждать смежников?</p></div>
+        <div class="scene answer"><span class="n">ОТВЕТ СИСТЕМЫ</span><p>Что передано, что принято, где замечания — то есть ни на один из трёх.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ставка</span><span class="line"></span><span class="dev"><i></i>03 — сцена подмены</span></div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>04</b> / 20</div>
+  </div>
+  <div class="body split">
+    <div class="copy">
+      <div class="kicker">Ставка · 3 из 4</div>
+      <h2>Дефицит не данных, а решений</h2>
+      <div class="rule"></div>
+      <p class="lead">Сводок в проекте достаточно. Не хватает мест, где решение принимается, записывается и доживает до действия.</p>
+      <div class="bullets" style="margin-top:24px">
+        <div class="bullet"><span class="dot"></span><span>Решение требует владельца: у факта владельца нет.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Решение требует альтернатив и цены отказа.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Решение необратимо: его нельзя перепринять задним числом.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Отчёт закрывает вопрос, решение открывает следующий.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="row2">
+        <div class="node"><div class="lbl">Факт</div><b>Есть всегда</b><span>Собирается, хранится, сводится</span></div>
+        <div class="node gold"><div class="lbl">Решение</div><b>Места нет</b><span>Негде принять, записать, донести</span></div>
+      </div>
+      <div class="arrow" style="margin:12px 0"><span class="ln"></span><span>разрыв</span><span class="ln"></span></div>
+      <div class="node blue">
+        <div class="lbl">Нужно</div>
+        <b>Место решения</b>
+        <span>Владелец · варианты · цена отказа · след до действия</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ставка</span><span class="line"></span><span class="dev"><i></i>04 — дефицит решений</span></div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>05</b> / 20</div>
+  </div>
+  <div class="body split">
+    <div class="copy">
+      <div class="kicker">Ставка · 4 из 4</div>
+      <h2>Проектирование производит решения, а не документы</h2>
+      <div class="rule"></div>
+      <p class="lead">Документ — запись уже принятых решений. Считать документы — считать след, а не причину.</p>
+      <div class="bullets" style="margin-top:24px">
+        <div class="bullet"><span class="dot"></span><span>Изменение чертежа — это принятое решение о конструкции.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Замечание — это решение о том, что не принято.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Решение без следа — не решение, а наблюдение.</span></div>
+        <div class="bullet"><span class="dot"></span><span>След: задача, срок, ответственный, результат.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="diagram">
+        <div class="node gold"><div class="lbl">Причина</div><b>Решение</b><span>Принято человеком с правом решения</span></div>
+        <div class="arrow"><span class="ln"></span><span class="tip">▼</span></div>
+        <div class="node"><div class="lbl">След</div><b>Задача · срок · ответственный</b><span>Без этого решение не существует</span></div>
+        <div class="arrow"><span class="ln"></span><span class="tip">▼</span></div>
+        <div class="node"><div class="lbl">Запись</div><b>Документ</b><span>Черновик, раздел, чертёж, протокол</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Ставка</span><span class="line"></span><span class="dev"><i></i>05 — след, а не причина</span></div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>06</b> / 20</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Новизна · 1 из 3</div>
+    <h2>Управляющий контур, а не отчётность</h2>
+    <div class="rule"></div>
+    <div class="chain">
+      <div class="st on"><div class="en">01 · цель</div><b>Цель</b><span>Чему служит, чей заказ</span></div>
+      <div class="ar">→</div>
+      <div class="st on"><div class="en">02 · решение</div><b>Решение</b><span>Варианты, цена отказа</span></div>
+      <div class="ar">→</div>
+      <div class="st on"><div class="en">03 · задача</div><b>Задача</b><span>Объём, срок, ответственный</span></div>
+      <div class="ar">→</div>
+      <div class="st on"><div class="en">04 · действие</div><b>Действие</b><span>Файл, ключ, протокол</span></div>
+    </div>
+    <div class="split" style="height:auto">
+      <div class="copy" style="justify-content:flex-start">
+        <p class="lead">Четыре звена, у каждого свой владелец и свой факт закрытия. Цепочка либо цела, либо видно, где порвалась.</p>
+        <div class="bullets" style="margin-top:22px">
+          <div class="bullet"><span class="dot"></span><span>Цель → решение → задача → действие, без разрывов между звеньями.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Разрыв в цепочке виден как долг, не как ошибка.</span></div>
+        </div>
+      </div>
+      <div class="copy" style="justify-content:flex-start">
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span>Система предлагает структуру — ГИП утверждает.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Отчётность описывает состояние, контур его меняет.</span></div>
+        </div>
+        <div style="margin-top:20px" class="chips">
+          <span class="chip gold">срок сорван — состояние</span>
+          <span class="chip blue">решение есть, задачи нет — разрыв</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Новизна</span><span class="line"></span><span class="dev"><i></i>06 — контур, а не сводка</span></div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>07</b> / 20</div>
+  </div>
+  <div class="body split wide">
+    <div class="copy">
+      <div class="kicker">Новизна · цепочка</div>
+      <h2>Цепочка, по которой видно решение</h2>
+      <div class="rule"></div>
+      <p class="lead">Каждое звено хранит то, без чего звено — не звено, а строчка в таблице.</p>
+      <div class="chips" style="margin-top:22px">
+        <span class="chip">владелец</span>
+        <span class="chip">альтернативы</span>
+        <span class="chip">цена отказа</span>
+        <span class="chip">критерий готовности</span>
+        <span class="chip gold">след в работах</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="row2">
+        <div class="node"><div class="lbl">Цель</div><b>Чему служит</b><span>Чей заказ, когда проверяем</span></div>
+        <div class="node"><div class="lbl">Решение</div><b>Что выбрано</b><span>Варианты, цена отказа, владелец, дата</span></div>
+        <div class="node"><div class="lbl">Задача</div><b>Кто и когда</b><span>Объём, срок, ответственный, критерий готовности</span></div>
+        <div class="node gold"><div class="lbl">Действие</div><b>След в работах</b><span>Файл, ключ, отметка, протокол</span></div>
+      </div>
+      <figure class="frame" style="margin-top:16px">
+        <div class="frame-inner">
+          <span class="fr-cross a"></span><span class="fr-cross b"></span><span class="fr-cross c"></span><span class="fr-cross d"></span>
+          <span class="fr-tag">Кадр требует съёмки</span>
+          <span class="fr-ratio">16 : 9</span>
+        </div>
+        <figcaption>Экран цепочки: цель этапа, реестр решений, матрица задач.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="foot"><span>Новизна</span><span class="line"></span><span class="dev"><i></i>07 — четыре звена</span></div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>08</b> / 20</div>
+  </div>
+  <div class="body split wide">
+    <div class="copy">
+      <div class="kicker">Архитектура обмена · 1 из 3</div>
+      <h2 style="font-size:37px">Обмен ключом объекта, а не копией файла</h2>
+      <div class="rule"></div>
+      <p class="lead" style="font-size:19px">Через контракт не передаётся сам файл: идут ключ объекта (object key) и контрольная сумма (checksum). Каждая сторона читает файл из хранилища сама.</p>
+      <div class="bullets" style="margin-top:22px">
+        <div class="bullet"><span class="dot"></span><span>Файлы — в объектном хранилище (S3); в базе — ключ и сумма.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Через контракт идёт не файл, а ключ объекта и сумма.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Оригинал не меняется: история не переписывается.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Расхождение версий исключено сверкой, а не регламентом.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="row2">
+        <div class="node blue"><div class="lbl">Отправитель</div><b>Продукт А</b><span>Берёт ключ из своей базы</span></div>
+        <div class="node blue"><div class="lbl">Получатель</div><b>Продукт Б</b><span>Идёт по ключу в хранилище</span></div>
+      </div>
+      <div class="arrow" style="margin:10px 0"><span class="ln"></span><span>контракт: ключ объекта + контрольная сумма</span><span class="ln"></span></div>
+      <div class="node gold"><div class="lbl">Объектное хранилище (S3)</div><b>Один файл, один оригинал</b><span>Байты остаются здесь и не двигаются</span></div>
+      <div class="arrow" style="margin:10px 0"><span class="ln"></span><span>в базе — ключ, отпечаток, владелец</span><span class="ln"></span></div>
+      <div class="node"><div class="lbl">Две базы</div><b>Метаданные без байтов</b><span>Сверка — по контрольной сумме</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Архитектура обмена</span><span class="line"></span><span class="dev"><i></i>08 — ключ вместо копии</span></div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>09</b> / 20</div>
+  </div>
+  <div class="body split wide">
+    <div class="copy">
+      <div class="kicker">Архитектура обмена · 2 из 3</div>
+      <h2 style="font-size:38px">Два продукта, две базы, одно хранилище</h2>
+      <div class="rule"></div>
+      <p class="lead">Собирать комплект и вести проект к цели — разные работы. Поэтому это два продукта с двумя базами и одним объектным хранилищем (S3), а не два меню одного.</p>
+      <div class="bullets" style="margin-top:22px">
+        <div class="bullet"><span class="dot"></span><span>Собирать комплект — Стрим-кад; вести проект к цели — Ассистент.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Две базы: продукты не сливаются и не мешают друг другу.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Связь только контрактами: отключи один — второй работает.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Общее хранилище: файл один, владелец зоны один.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="row2">
+        <div class="node"><div class="lbl">Продукт 1 · Стрим-кад</div><b>Собирать комплект</b><span>Своя база</span></div>
+        <div class="node gold"><div class="lbl">Продукт 2 · Ассистент</div><b>Вести проект к цели</b><span>Своя база</span></div>
+      </div>
+      <div class="arrow" style="margin:10px 0"><span class="ln"></span><span>только контракты</span><span class="ln"></span></div>
+      <div class="node gold"><div class="lbl">Одно хранилище</div><b>Общие файлы, ключ и сумма</b><span>Файл один: копий и расхождений нет</span></div>
+      <div class="arrow" style="margin:10px 0"><span class="ln"></span><span>отключение одного не ломает второй</span><span class="ln"></span></div>
+      <div class="node blue"><div class="lbl">Проверка</div><b>Одна копия файла</b><span>Две базы, ноль дублей байтов</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Архитектура обмена</span><span class="line"></span><span class="dev"><i></i>09 — два продукта</span></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>10</b> / 20</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Философия одним экраном</div>
+    <h2>Три фразы, на которых стоит продукт</h2>
+    <div class="philosophy" style="margin-top:26px">
+      <div class="phr"><span class="n">01</span><p>Одна идея — один поток — два контура</p></div>
+      <div class="phr"><span class="n">02</span><p>Решение без следа — не решение, а наблюдение</p></div>
+      <div class="phr"><span class="n">03</span><p>Система предлагает — ГИП решает</p></div>
+    </div>
+    <p class="small" style="margin-top:18px">Если фразу нельзя повторить вслух на планёрке, это не философия, а раздел документации.</p>
+  </div>
+  <div class="foot"><span>Философия</span><span class="line"></span><span class="dev"><i></i>10 — три фразы</span></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>11</b> / 20</div>
+  </div>
+  <div class="body split wide">
+    <div class="copy">
+      <div class="kicker">Архитектура обмена · 3 из 3</div>
+      <h2 style="font-size:38px">Хранилище с описью, а не общая база</h2>
+      <div class="rule"></div>
+      <p class="lead" style="font-size:19px">Файлы лежат в объектном хранилище (S3), по зонам. В базе — опись: ключ объекта (object key), контрольная сумма (checksum), владелец.</p>
+      <div class="bullets" style="margin-top:20px">
+        <div class="bullet"><span class="dot"></span><span>Один раз положить — дальше передаётся ключ объекта.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Четыре зоны: оригиналы, обработанное, обмен, неизменяемое.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Оригинал не правится: правка — новый файл и новая сумма.</span></div>
+        <div class="bullet"><span class="dot"></span><span>В базе — ключ, сумма, владелец; самих файлов нет.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="zones">
+        <div class="zone"><div class="zl">Зона 01</div><b>Оригиналы</b><span>Как получено — без правок</span></div>
+        <div class="zone"><div class="zl">Зона 02</div><b>Обработанное</b><span>Результат работы конвейера</span></div>
+        <div class="zone"><div class="zl">Зона 03</div><b>Обмен</b><span>То, что уходит соседу по контракту</span></div>
+        <div class="zone imm"><div class="zl">Зона 04</div><b>Неизменяемое</b><span>Только запись, без правки</span></div>
+      </div>
+      <figure class="frame" style="margin-top:14px">
+        <div class="frame-inner">
+          <span class="fr-cross a"></span><span class="fr-cross b"></span><span class="fr-cross c"></span><span class="fr-cross d"></span>
+          <span class="fr-tag">Кадр требует съёмки</span>
+          <span class="fr-ratio">16 : 9</span>
+        </div>
+        <figcaption>Опись объектного хранилища: зоны, владельцы, ключи и суммы.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="foot"><span>Архитектура обмена</span><span class="line"></span><span class="dev"><i></i>11 — хранилище и опись</span></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>12</b> / 20</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Архитектура обмена · потоки</div>
+    <h2>Вверх — статусы, вниз — команды</h2>
+    <div class="rule"></div>
+    <div class="split wide" style="height:auto;grid-template-columns:520px 1fr;gap:40px">
+      <div class="copy" style="justify-content:flex-start">
+        <p class="lead">Наверх идут сведения, вниз — обязательства. Потоки несимметричны, и каждое движение вниз подтверждается фактом приёма.</p>
+        <div class="bullets" style="margin-top:22px">
+          <div class="bullet"><span class="dot"></span><span>Приём идемпотентен: повтор не создаёт дубля.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Неподтверждённое движение остаётся в очереди, а не теряется.</span></div>
+        </div>
+      </div>
+      <div class="right" style="justify-content:flex-start">
+        <div class="diagram">
+          <div class="node gold"><div class="lbl">Вверх · сведения</div><b>Статусы комплектов, скорость, замечания, срез (snapshot)</b></div>
+          <div class="arrow" style="justify-content:center"><span class="tip">▲</span><span>сводка</span><span class="ln" style="max-width:120px"></span><span class="tip">▼</span><span>обязательство</span></div>
+          <div class="node blue"><div class="lbl">Вниз · обязательства</div><b>Состав работ, календарь, реализационный след</b></div>
+        </div>
+        <figure class="frame" style="margin-top:16px">
+          <div class="frame-inner">
+            <span class="fr-cross a"></span><span class="fr-cross b"></span><span class="fr-cross c"></span><span class="fr-cross d"></span>
+            <span class="fr-tag">Кадр требует съёмки</span>
+            <span class="fr-ratio">16 : 9</span>
+          </div>
+          <figcaption>Срез производства наверху и календарь работ внизу.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Архитектура обмена</span><span class="line"></span><span class="dev"><i></i>12 — два потока</span></div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>13</b> / 20</div>
+  </div>
+  <div class="body">
+    <div class="kicker">ИИ-контур · 1 из 3</div>
+    <h2>Модель получает подготовленный контекст</h2>
+    <div class="rule"></div>
+    <div class="flow5" style="margin-bottom:22px">
+      <div class="step"><div class="i">01</div><b>Нормализация</b></div>
+      <div class="step"><div class="i">02</div><b>Валидация</b></div>
+      <div class="step"><div class="i">03</div><b>Срез</b></div>
+      <div class="step"><div class="i">04</div><b>Фрагменты</b></div>
+      <div class="step on"><div class="i">05</div><b>Векторный индекс</b></div>
+    </div>
+    <div class="split wide" style="height:auto;grid-template-columns:560px 1fr;gap:40px">
+      <div class="copy" style="justify-content:flex-start">
+        <p class="lead">Модель не читает проект. Ей подают размеченный срез, у каждого фрагмента которого есть источник и версия.</p>
+        <div class="bullets" style="margin-top:20px">
+          <div class="bullet"><span class="dot"></span><span>В индекс попадает срез, а не свалка файлов.</span></div>
+          <div class="bullet"><span class="dot"></span><span>У фрагмента есть источник и версия: ответ проверяем.</span></div>
+        </div>
+      </div>
+      <div class="right" style="justify-content:flex-start">
+        <div class="row2">
+          <div class="node"><div class="lbl">Что на входе</div><b>Срез проекта</b><span>Размечен, проверен, с версией</span></div>
+          <div class="node gold"><div class="lbl">Что на выходе</div><b>Ответ со ссылкой</b><span>Видно, из какого фрагмента</span></div>
+        </div>
+        <div class="node" style="margin-top:12px"><div class="lbl">Где лежит</div><b>Индекс рядом с данными</b><span>В той же базе, что и метаданные</span></div>
+        <figure class="frame" style="margin-top:14px">
+          <div class="frame-inner">
+            <span class="fr-cross a"></span><span class="fr-cross b"></span><span class="fr-cross c"></span><span class="fr-cross d"></span>
+            <span class="fr-tag">Кадр требует съёмки</span>
+            <span class="fr-ratio">16 : 9</span>
+          </div>
+          <figcaption>Ответ со ссылкой на источник и версию фрагмента.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ИИ-контур</span><span class="line"></span><span class="dev"><i></i>13 — контекст, а не проект</span></div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>14</b> / 20</div>
+  </div>
+  <div class="body split wide">
+    <div class="copy">
+      <div class="kicker">ИИ-контур · 2 из 3</div>
+      <h2>Наружу не уходит ничего лишнего</h2>
+      <div class="rule"></div>
+      <p class="lead">По умолчанию модель стоит на площадке заказчика. Внешняя отключается настройкой проекта, а не обещанием.</p>
+      <div class="bullets" style="margin-top:22px">
+        <div class="bullet"><span class="dot"></span><span>По умолчанию — модель на площадке организации.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Светофор данных: конфиденциальный проект — внешняя модель запрещена.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Запрет технический: уровень проекта читается до вызова.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Обезличивание — до отправки, а не после.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="lights">
+        <div class="light g"><i></i><div><b>Зелёный · модель на площадке</b><span>Работает по умолчанию, данные не покидают контур</span></div></div>
+        <div class="light y"><i></i><div><b>Жёлтый · обезличенный материал</b><span>Обезличивание выполнено до отправки</span></div></div>
+        <div class="light r"><i></i><div><b>Красный · внешняя модель запрещена</b><span>Уровень проекта читается до вызова — запрет технический</span></div></div>
+      </div>
+      <div class="node" style="margin-top:14px"><div class="lbl">Свойство</div><b>Отключается настройкой проекта</b><span>Не обещанием и не регламентом</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>ИИ-контур</span><span class="line"></span><span class="dev"><i></i>14 — светофор данных</span></div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>15</b> / 20</div>
+  </div>
+  <div class="body split wide">
+    <div class="copy">
+      <div class="kicker">ИИ-контур · 3 из 3</div>
+      <h2>Предложение модели — не действие</h2>
+      <div class="rule"></div>
+      <p class="lead">Модель формулирует и предлагает. Проверяет правила, подтверждает человек, действует система по его подтверждению.</p>
+      <div class="bullets" style="margin-top:22px">
+        <div class="bullet"><span class="dot"></span><span>Модель предлагает формулировку; действие выполняет человек.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Детерминированные проверки — отдельно: правила, а не генерация.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Комплектность, даты и суммы модели не доверяются.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Без подтверждения человека шага нет.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="row2">
+        <div class="node"><div class="lbl">Шаг 1 · модель</div><b>Формулирует</b><span>Язык, черновик, вариант</span></div>
+        <div class="node gold"><div class="lbl">Шаг 2 · правила</div><b>Проверяют</b><span>Комплектность, даты, суммы</span></div>
+        <div class="node blue"><div class="lbl">Шаг 3 · человек</div><b>Подтверждает</b><span>Владелец решения, подпись</span></div>
+        <div class="node gold"><div class="lbl">Шаг 4 · система</div><b>Действует</b><span>Только по подтверждению</span></div>
+      </div>
+      <div class="arrow" style="margin-top:14px"><span class="ln"></span><span>шаги нельзя переставить</span><span class="ln"></span></div>
+      <div class="node" style="margin-top:14px"><div class="lbl">Правило</div><b>Один ответ дважды</b><span>Детерминированные проверки вне модели</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>ИИ-контур</span><span class="line"></span><span class="dev"><i></i>15 — человек в контуре</span></div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>16</b> / 20</div>
+  </div>
+  <div class="body split wide">
+    <div class="copy">
+      <div class="kicker">Независимость</div>
+      <h2>Работает и там, где СОД нет</h2>
+      <div class="rule"></div>
+      <p class="lead">Ассистенту не нужен чужой продукт, чтобы начать: API, ручной ввод и Excel — равноправные каналы.</p>
+      <div class="bullets" style="margin-top:22px">
+        <div class="bullet"><span class="dot"></span><span>API к любой СОД/CDE — если она есть.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Ручной ввод — если её нет.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Excel — равноправный канал приёма, не костыль.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Факты только на приём: правка запрещена, повтор без дублей.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="diagram">
+        <div class="row3">
+          <div class="node"><div class="lbl">Канал 1</div><b>API</b><span>К любой СОД/CDE</span></div>
+          <div class="node"><div class="lbl">Канал 2</div><b>Excel</b><span>Равноправный приём</span></div>
+          <div class="node"><div class="lbl">Канал 3</div><b>Ручной ввод</b><span>Когда системы нет</span></div>
+        </div>
+        <div class="arrow" style="margin:12px 0"><span class="ln"></span><span>только внутрь, без правки</span><span class="ln"></span></div>
+        <div class="node gold"><div class="lbl">Приём</div><b>Факт с ключом и владельцем</b><span>Повторная загрузка не создаёт дублей</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Независимость</span><span class="line"></span><span class="dev"><i></i>16 — три канала</span></div>
+</section>
+
+<!-- ============ 17 ============ -->
+<section class="slide dense">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>17</b> / 20</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Честность · 1 из 3</div>
+    <h2>Статус: в разработке, и это видно</h2>
+    <div class="rule"></div>
+    <p class="lead" style="margin-bottom:20px">Вехи 1–3 закрыты, веха 4 в работе — так и написано в README продукта. Ниже — что уже есть, что делается и что не проверено.</p>
+        <div class="cols">
+      <div class="col done">
+        <div class="ch"><i></i>Готово · вехи 1–3</div>
+        <ul>
+          <li>Вехи 1–3 закрыты</li>
+          <li>Матрица задач</li>
+          <li>Светофор данных</li>
+        </ul>
+      </div>
+      <div class="col wip">
+        <div class="ch"><i></i>В работе · веха 4</div>
+        <ul>
+          <li>Веха 4: ИИ-контур, хранилище, авторизация</li>
+          <li>Реестр решений — пакет 7.2, 22.03–04.04.2027</li>
+          <li>Контракты с ключами</li>
+          <li>Поиск по документации</li>
+        </ul>
+      </div>
+      <div class="col unk">
+        <div class="ch"><i></i>Не проверено</div>
+        <ul>
+          <li>Промышленный объём — говорим прямо</li>
+          <li>Пилот: один проект, один человек с правом решения</li>
+        </ul>
+        <figure class="frame" style="margin-top:auto">
+          <div class="frame-inner">
+            <span class="fr-cross a"></span><span class="fr-cross b"></span><span class="fr-cross c"></span><span class="fr-cross d"></span>
+            <span class="fr-tag">Кадр требует съёмки</span>
+            <span class="fr-ratio">16 : 9</span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Честность</span><span class="line"></span><span class="dev"><i></i>17 — статус как есть</span></div>
+</section>
+
+<!-- ============ 18 ============ -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>18</b> / 20</div>
+  </div>
+  <div class="body split">
+    <div class="copy">
+      <div class="kicker">Честность · 2 из 3</div>
+      <h2>Чего продукт не делает</h2>
+      <div class="rule"></div>
+      <p class="lead">Отказ — часть конструкции. Всё перечисленное не «пока не сделано», а не будет сделано.</p>
+      <div class="bullets" style="margin-top:24px">
+        <div class="bullet neg"><span class="dot"></span><span>Не выпускает документацию и не подписывает её.</span></div>
+        <div class="bullet neg"><span class="dot"></span><span>Не заменяет СОД/CDE и не делает отчёт «всё в окне».</span></div>
+        <div class="bullet neg"><span class="dot"></span><span>Не хранит байты в базе и не правит факты вручную.</span></div>
+        <div class="bullet neg"><span class="dot"></span><span>Не зовёт внешнюю модель на конфиденциальном проекте.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="node"><div class="lbl">Не «пока»</div><b>Это не очередь работ</b><span>Это граница продукта</span></div>
+      <div class="node gold" style="margin-top:12px"><div class="lbl">Зачем</div><b>Дисциплина отбора функций</b><span>Одна идея — один поток — два контура</span></div>
+      <div class="node blue" style="margin-top:12px"><div class="lbl">Что остаётся</div><b>Решение, след и подтверждение</b><span>Всё, что за границей, — не наша работа</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Честность</span><span class="line"></span><span class="dev"><i></i>18 — граница продукта</span></div>
+</section>
+
+<!-- ============ 19 ============ -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>19</b> / 20</div>
+  </div>
+  <div class="body split">
+    <div class="copy">
+      <div class="kicker">Честность · 3 из 3</div>
+      <h2>Что нужно от организации</h2>
+      <div class="rule"></div>
+      <p class="lead">Старт не требует закупки. Требует доступа, решения и площадки.</p>
+      <div class="bullets" style="margin-top:24px">
+        <div class="bullet"><span class="dot"></span><span>Доступ к данным одного проекта: API, выгрузка или Excel.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Один человек с правом решения — не наблюдатель.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Площадка для локальной модели на территории РФ.</span></div>
+        <div class="bullet"><span class="dot"></span><span>Несколько проектов, чтобы проверить, а не показать.</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="row2">
+        <div class="node"><div class="lbl">Условие 1</div><b>Доступ к данным</b><span>Один проект</span></div>
+        <div class="node"><div class="lbl">Условие 2</div><b>Право решения</b><span>Один человек</span></div>
+        <div class="node gold"><div class="lbl">Условие 3</div><b>Площадка</b><span>Локальная модель, РФ</span></div>
+        <div class="node blue"><div class="lbl">Условие 4</div><b>Несколько проектов</b><span>Проверить, а не показать</span></div>
+      </div>
+      <div class="chips" style="margin-top:16px">
+        <span class="chip">без закупки</span>
+        <span class="chip">без интеграционного проекта</span>
+        <span class="chip gold">пилот на одном проекте</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Честность</span><span class="line"></span><span class="dev"><i></i>19 — что нужно для старта</span></div>
+</section>
+
+<!-- ============ 20 ============ -->
+<section class="slide final">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">ГИП</div><div><div class="brand-name">ГИП-АССИСТЕНТ</div><div class="brand-sub">УПРАВЛЯЮЩИЙ КОНТУР</div></div></div>
+    <div class="slide-no"><b>20</b> / 20</div>
+  </div>
+  <div class="body split">
+    <div class="copy">
+      <div class="kicker">Разбор на вашем материале</div>
+      <h2>Покажите проект, где решение застряло</h2>
+      <div class="rule"></div>
+      <p class="lead">Разберём на вашем материале, где именно оборвалась цепочка и что нужно, чтобы она дошла до действия.</p>
+      <div class="contact">
+        <div class="ct">Контакт</div>
+        <div class="cv">Владелец продукта · почта и телефон</div>
+        <div class="cs">Контакт уточняется у владельца продукта</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="diagram">
+        <div class="node gold"><div class="lbl">Шаг 1</div><b>Один разбор одного решения</b><span>На ваших файлах</span></div>
+        <div class="node"><div class="lbl">Шаг 2</div><b>Без обязательств и без презентации</b><span>Только разбор</span></div>
+        <div class="node blue"><div class="lbl">Шаг 3</div><b>Дальше — пилот на одном проекте</b><span>Если разбор оказался полезен</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ГИП-Ассистент</span><span class="line"></span><span class="dev"><i></i>20 — призыв</span></div>
+</section>
+
+</body>
+</html>

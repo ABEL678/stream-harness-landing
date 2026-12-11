@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream-CAD — среда общих данных</title>
+<style>
+@font-face{
+  font-family:'Golos Text';
+  font-style:normal;
+  font-weight:400 700;
+  font-display:block;
+  src:url('fonts/golos-text-cyrillic.woff2') format('woff2');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:'Golos Text';
+  font-style:normal;
+  font-weight:400 700;
+  font-display:block;
+  src:url('fonts/golos-text-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root{
+  --bg:#08111f;
+  --bg2:#0b1729;
+  --panel:#101e35;
+  --panel2:#13233d;
+  --line:rgba(154,167,189,.20);
+  --text:#eef4ff;
+  --muted:#9aabc4;
+  --gold:#f0b429;
+  --blue:#3b6bf0;
+  --blue2:#8fb0ff;
+  --green:#4fd1a1;
+  --red:#ff6b6b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);}
+body{
+  font-family:'Golos Text','Segoe UI',Arial,sans-serif;
+  color:var(--text);
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+@page{size:1600px 900px;margin:0;}
+.slide{
+  width:1600px;height:900px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 82% -8%,rgba(59,107,240,.22),transparent 62%),
+    radial-gradient(780px 500px at 6% 104%,rgba(240,180,41,.08),transparent 60%),
+    linear-gradient(135deg,var(--bg) 0%,var(--bg2) 58%,#0a1425 100%);
+  padding:46px 66px 54px;
+  page-break-after:always;
+  break-after:page;
+}
+.slide:last-child{page-break-after:auto;break-after:auto;}
+.grid-bg{
+  position:absolute;inset:0;pointer-events:none;opacity:.38;
+  background-image:
+    linear-gradient(rgba(154,167,189,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(154,167,189,.055) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 78%);
+}
+.top{
+  position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  height:38px;margin-bottom:20px;
+}
+.brand{display:flex;align-items:center;gap:12px;}
+.mark{
+  width:34px;height:34px;border:1px solid rgba(240,180,41,.55);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--gold);
+  background:linear-gradient(145deg,rgba(240,180,41,.16),rgba(240,180,41,.02));
+}
+.brand-name{font-size:14px;letter-spacing:2.4px;font-weight:600;color:#dce8fb;}
+.brand-sub{font-size:11px;letter-spacing:1.1px;color:var(--muted);margin-top:2px;}
+.slide-no{font-size:13px;letter-spacing:1.8px;color:#7f92ad;}
+.slide-no b{color:var(--gold);font-weight:600;}
+.foot{
+  position:absolute;left:66px;right:66px;bottom:24px;z-index:2;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;letter-spacing:.4px;color:#6f839f;
+}
+.foot .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(240,180,41,.4),rgba(154,167,189,.08));margin:0 18px;}
+.kicker{
+  font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);
+  font-weight:600;margin-bottom:12px;
+}
+h1,h2,h3,p{margin:0;}
+h1{font-size:92px;line-height:.98;letter-spacing:-2.6px;font-weight:700;}
+h2{font-size:50px;line-height:1.04;letter-spacing:-1.2px;font-weight:700;}
+h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
+.lead{font-size:22px;line-height:1.42;color:#b9c7dc;}
+.muted{color:var(--muted);}
+.gold{color:var(--gold);}
+.blue{color:var(--blue2);}
+.small{font-size:13px;line-height:1.4;color:var(--muted);}
+.tiny{font-size:11px;line-height:1.35;color:#7f93ae;}
+.body{position:relative;z-index:2;flex:1;min-height:0;}
+.two{display:grid;grid-template-columns:560px 1fr;gap:36px;height:100%;}
+.two.wide-left{grid-template-columns:470px 1fr;}
+.two.wide-right{grid-template-columns:520px 1fr;}
+.copy{display:flex;flex-direction:column;gap:14px;min-width:0;}
+.copy h2{font-size:42px;margin-bottom:2px;}
+.copy .lead{font-size:17px;line-height:1.46;}
+.rule{width:54px;height:3px;background:var(--gold);border-radius:2px;margin:2px 0 4px;}
+.card{
+  background:linear-gradient(160deg,rgba(19,35,61,.82),rgba(13,25,44,.76));
+  border:1px solid var(--line);border-radius:15px;padding:17px 18px;
+}
+.card h3{font-size:18px;margin-bottom:6px;}
+.card p{font-size:14px;line-height:1.4;color:#aebdd4;}
+.bullets{display:flex;flex-direction:column;gap:9px;}
+.bullet{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:#c3d0e2;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:7px;flex:0 0 auto;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;}
+.chip{
+  font-size:12px;line-height:1;padding:8px 10px;border-radius:999px;
+  border:1px solid rgba(154,167,189,.26);color:#c9d6e8;background:rgba(16,30,53,.7);
+}
+.chip.gold{border-color:rgba(240,180,41,.5);color:#ffd77a;background:rgba(240,180,41,.08);}
+.chip.blue{border-color:rgba(59,107,240,.55);color:#b8caff;background:rgba(59,107,240,.12);}
+.chip.green{border-color:rgba(79,209,161,.45);color:#9df0d1;background:rgba(79,209,161,.08);}
+.chip.red{border-color:rgba(255,107,107,.45);color:#ffb3b3;background:rgba(255,107,107,.08);}
+.shot{
+  border:1px solid rgba(154,167,189,.26);border-radius:13px;overflow:hidden;
+  background:#0b1424;box-shadow:0 18px 50px rgba(0,0,0,.32);
+}
+.shot img{display:block;width:100%;height:auto;}
+.shot figcaption{font-size:11px;line-height:1.3;color:#8296b2;padding:8px 11px;border-top:1px solid rgba(154,167,189,.14);}
+.shot-grid{display:flex;flex-direction:column;gap:14px;min-width:0;}
+.shot-row{display:flex;gap:14px;}
+.shot-row .shot{flex:1;min-width:0;}
+.shot-main{width:100%;}
+.caption{font-size:11px;color:#8296b2;line-height:1.35;}
+.big-number{font-size:34px;font-weight:700;color:var(--gold);line-height:1;letter-spacing:-1px;}
+.stat-label{font-size:12px;color:var(--muted);line-height:1.3;}
+
+/* cover */
+.cover{padding-top:54px;}
+.cover .top{margin-bottom:8px;}
+.cover-grid{position:relative;z-index:2;display:grid;grid-template-columns:760px 1fr;gap:40px;align-items:center;flex:1;}
+.cover-copy{padding-top:16px;}
+.cover-copy h1{font-size:118px;}
+.cover-sub{font-size:28px;line-height:1.22;color:#c7d4e8;margin-top:16px;letter-spacing:-.4px;}
+.cover-lead{font-size:18px;line-height:1.5;color:#9fb0c8;max-width:620px;margin-top:20px;}
+.cover-facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;}
+.cover-facts span{
+  font-size:12px;letter-spacing:.3px;color:#d9e4f4;border:1px solid rgba(154,167,189,.28);
+  background:rgba(16,30,53,.55);padding:9px 12px;border-radius:999px;
+}
+.cover-shot{transform:translateY(8px);}
+.cover-shot .shot{box-shadow:0 26px 70px rgba(0,0,0,.48);}
+.cover-note{
+  position:relative;z-index:2;display:flex;gap:28px;align-items:center;
+  border-top:1px solid var(--line);padding-top:18px;margin-top:10px;
+  font-size:12px;color:#8195b0;
+}
+.cover-note b{color:#d7e3f4;font-weight:500;}
+.cover-modules{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.cover-modules span{font-size:11px;letter-spacing:.4px;color:#9fb2cc;border:1px solid rgba(154,167,189,.18);background:rgba(16,30,53,.5);padding:7px 10px;border-radius:6px;}
+.pullquote{font-size:34px;line-height:1.24;letter-spacing:-.6px;color:#e7effc;margin-top:46px;max-width:1180px;}
+.pullquote b{color:var(--gold);font-weight:600;}
+
+/* problem */
+.pain-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:10px;}
+.pain{padding:20px 18px;border-radius:15px;background:rgba(16,30,53,.72);border:1px solid var(--line);}
+.pain .pn{font-size:12px;color:var(--red);letter-spacing:1.6px;font-weight:600;margin-bottom:10px;}
+.pain h3{font-size:18px;margin-bottom:8px;}
+.pain p{font-size:13px;line-height:1.42;color:#aebdd4;}
+.chaos-wrap{display:flex;align-items:center;justify-content:center;height:100%;}
+.chaos{
+  width:100%;border:1px solid var(--line);border-radius:18px;background:rgba(13,25,44,.64);
+  padding:26px;position:relative;overflow:hidden;
+}
+.chaos::after{content:'';position:absolute;inset:auto -10% -40% 30%;height:260px;background:radial-gradient(closest-side,rgba(255,107,107,.16),transparent);}
+.file-chip{
+  display:flex;justify-content:space-between;align-items:center;
+  border:1px solid rgba(154,167,189,.18);background:rgba(19,35,61,.86);
+  border-radius:10px;padding:12px 14px;font-size:13px;color:#c7d4e6;margin-bottom:9px;
+}
+.file-chip span{font-size:11px;color:#7f93ae;}
+.file-chip.hot{border-color:rgba(255,107,107,.45);}
+.chaos-quote{font-size:24px;line-height:1.32;letter-spacing:-.4px;color:#e5eefb;margin:18px 0 4px;}
+.chaos-quote b{color:var(--gold);font-weight:600;}
+
+/* solution */
+.solution-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:6px;}
+.solution .card{padding:16px 16px 15px;}
+.solution .card h3{font-size:16px;}
+.solution .card p{font-size:12.5px;}
+.solution .num{font-size:11px;color:var(--gold);letter-spacing:1.8px;font-weight:600;margin-bottom:8px;}
+.solution-shot{margin-top:14px;}
+.solution-shot .shot img{height:212px;object-fit:cover;object-position:top;}
+
+/* common split */
+.split{display:grid;grid-template-columns:560px 1fr;gap:30px;height:100%;}
+.split.left-wide{grid-template-columns:520px 1fr;}
+
+/* versions */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px;}
+.mode{padding:12px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(16,30,53,.64);}
+.mode b{display:block;font-size:13px;color:#e9f1fc;margin-bottom:4px;}
+.mode span{font-size:11px;line-height:1.32;color:#8fa2bb;display:block;}
+.version-line{display:flex;align-items:center;gap:10px;margin:4px 0 2px;}
+.vbox{font-size:13px;padding:8px 10px;border-radius:9px;border:1px solid rgba(59,107,240,.42);background:rgba(59,107,240,.12);color:#c7d6ff;}
+.varrow{color:#6f86a5;font-size:18px;}
+
+/* rvi */
+.rvi-grid{display:flex;flex-direction:column;gap:12px;}
+.rvi-grid .shot-main{width:100%;}
+.rvi-grid .shot-main img{height:auto;}
+.rvi-small{display:flex;gap:12px;}
+.rvi-small .shot{flex:1;min-width:0;}
+
+/* print forms */
+.export-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;}
+.export{
+  position:relative;border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;
+  background:linear-gradient(155deg,rgba(19,35,61,.86),rgba(12,24,42,.78));overflow:hidden;
+}
+.export .form-badge{font-size:11px;letter-spacing:1.5px;color:var(--gold);font-weight:600;margin-bottom:12px;}
+.export h3{font-size:22px;margin-bottom:8px;}
+.export p{font-size:13px;line-height:1.44;color:#aebdd4;}
+.export .filetype{position:absolute;right:18px;top:18px;font-size:11px;color:#8fa3bf;border:1px solid var(--line);padding:5px 7px;border-radius:6px;}
+.export .ghost{position:absolute;right:-18px;bottom:-28px;font-size:92px;font-weight:700;color:rgba(154,167,189,.05);letter-spacing:-6px;}
+
+/* tasks */
+.task-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px;}
+.task-chips .chip{font-size:11px;padding:7px 8px;}
+.two-shots{display:flex;gap:12px;}
+.two-shots .shot{flex:1;min-width:0;}
+
+/* mail */
+.mail-note{display:flex;gap:10px;align-items:flex-start;border-left:2px solid var(--gold);padding-left:12px;font-size:13px;line-height:1.42;color:#aebdd4;}
+
+/* ai */
+.structure{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px;}
+.structure div{font-size:12px;padding:8px 9px;border-radius:7px;background:rgba(59,107,240,.08);border:1px solid rgba(59,107,240,.22);color:#b9caff;}
+
+/* roles */
+.roles-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:3px 0 2px;}
+.roles-list span{font-size:12px;color:#b6c6dc;line-height:1.25;}
+.roles-list span::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:2px;}
+.project-roles{font-size:11px;line-height:1.4;color:#8195b0;border-top:1px solid var(--line);padding-top:10px;margin-top:4px;}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:24px;}
+.step{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:20px 18px;
+  background:linear-gradient(160deg,rgba(19,35,61,.84),rgba(12,24,42,.76));position:relative;
+}
+.step .n{font-size:12px;letter-spacing:1.8px;color:var(--gold);font-weight:600;margin-bottom:14px;}
+.step h3{font-size:18px;margin-bottom:8px;}
+.step p{font-size:12px;line-height:1.38;color:#9fb0c8;}
+.arrow{display:flex;align-items:center;justify-content:center;width:34px;color:#506987;font-size:20px;}
+.demo-strip{
+  margin-top:18px;border:1px solid rgba(240,180,41,.26);background:rgba(240,180,41,.06);
+  border-radius:12px;padding:12px 15px;font-size:12px;color:#c8d5e6;display:flex;gap:16px;flex-wrap:wrap;align-items:center;
+}
+.demo-strip b{color:var(--gold);font-weight:600;}
+
+/* final */
+.final{justify-content:center;}
+.final .body{display:flex;align-items:center;}
+.final-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;width:100%;}
+.final h2{font-size:68px;line-height:1.02;}
+.final .lead{font-size:22px;margin-top:16px;}
+.final-card{border:1px solid rgba(240,180,41,.28);background:linear-gradient(160deg,rgba(240,180,41,.10),rgba(16,30,53,.7));border-radius:18px;padding:30px;}
+.final-card .mail{font-size:30px;font-weight:600;color:#fff;letter-spacing:-.4px;}
+.final-card .mail-sub{font-size:12px;color:#8fa2bb;margin-top:8px;}
+.final-points{display:flex;flex-direction:column;gap:9px;margin-top:18px;font-size:13px;color:#b8c7db;}
+.final-points span::before{content:'—';color:var(--gold);margin-right:8px;}
+
+/* fit rules for dense screenshot slides */
+.s04 .shot-main{width:88%;}
+.s04 .shot-main img{max-height:431px;object-fit:contain;}
+.s08 .shot-main{width:82%;}
+.s08 .shot-row{width:82%;}
+.s09 .shot-main{width:76%;}
+.s10 .shot-main{width:76%;}
+.s10 .shot-row .shot:not(.card){width:30%;}
+.s11 .shot-main{width:74%;}
+.s11 .shot-row .shot{width:32%;}
+.s06 .rvi-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;align-items:start;align-content:start;}
+.s06 .rvi-grid .shot-main{grid-row:1 / 3;}
+.s06 .rvi-small{display:flex;flex-direction:column;gap:12px;}
+.s06 .rvi-small .shot img{height:160px;object-fit:cover;}
+.s06 .rvi-small .shot:first-child img{object-position:bottom;}
+.s06 .rvi-small .shot:last-child img{object-position:top;}
+
+/* small screen preview only */
+@media screen and (max-width:1650px){
+  body{zoom:.62;}
+}
+@media print{
+  body{zoom:1;}
+  .slide{break-after:page;page-break-after:always;}
+  .slide:last-child{break-after:auto;page-break-after:auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- 01 -->
+<section class="slide cover">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">СРЕДА ОБЩИХ ДАННЫХ</div></div></div>
+    <div class="slide-no"><b>01</b> / 13</div>
+  </div>
+  <div class="cover-grid">
+    <div class="cover-copy">
+      <div class="kicker">Среда общих данных</div>
+      <h1>Stream-CAD</h1>
+      <p class="cover-sub">Среда общих данных для проектной документации</p>
+      <p class="cover-lead">Замечания на чертеже, версии, РВИ по ГОСТ, задания, почта К10 и ИИ-поиск — в одном окне. Работает в браузере, без отдельного интеграционного проекта.</p>
+      <div class="cover-facts">
+        <span>Работает в браузере</span>
+        <span>Без интеграционного проекта</span>
+        <span>Старт с одного проекта</span>
+      </div>
+    </div>
+    <div class="cover-shot">
+      <figure class="shot">
+        <img src="screenshots/01_document_viewer_issues.png" alt="Экран Stream-CAD: чертёж с маркером замечания">
+        <figcaption>DEMO-2026 · 2345-12-АР-01 · маркер замечания №18 · итог B</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="cover-note">
+    <span><b>Демо-проект:</b> DEMO-2026 «Демо-проект ЖК Солнечный»</span>
+    <span><b>Документы:</b> 2345-12-АР-01 · v1/v2</span>
+    <span><b>РВИ:</b> 3-26 (номер демонстрационный)</span>
+  </div>
+  <div class="cover-modules"><span>Замечания</span><span>Версии</span><span>РВИ</span><span>Задания</span><span>Почта К10</span><span>ИИ-поиск</span></div>
+  <div class="foot"><span>Stream-CAD · СОД для проектной документации</span><span class="line"></span><span>2026</span></div>
+</section>
+
+<!-- 02 -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ПРОБЛЕМА</div></div></div>
+    <div class="slide-no"><b>02</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Что происходит сейчас</div>
+    <h2 style="font-size:54px;max-width:1180px">Документация теряется между файлами и чатами</h2>
+    <p class="lead" style="max-width:930px;margin-top:14px">Замечание живёт в переписке, версия — в имени файла, итог согласования — в чьей-то голове. В итоге страдает не отчёт, а управляемость проекта.</p>
+    <div class="pain-grid">
+      <div class="pain"><div class="pn">01 / ЗАМЕЧАНИЯ</div><h3>Маркер — в чате</h3><p>Скриншот с пометкой не показывает место на листе, а статус и ответственный не видны команде.</p></div>
+      <div class="pain"><div class="pn">02 / ВЕРСИИ</div><h3>«Финал_2_испр»</h3><p>ZIP-архивы и копии в папках: непонятно, какая версия актуальна и что именно изменилось.</p></div>
+      <div class="pain"><div class="pn">03 / СОГЛАСОВАНИЕ</div><h3>Итог — в переписке</h3><p>Итог A/B/C собирается вручную, история решений и основание изменения не фиксируются.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px;align-items:center">
+      <div class="chaos">
+        <div class="file-chip"><span>План_1_этажа_final.pdf</span><span>v?</span></div>
+        <div class="file-chip"><span>План_1_этажа_final_2.pdf</span><span>v?</span></div>
+        <div class="file-chip hot"><span>План_1_этажа_испр_последний.pdf</span><span>ZIP</span></div>
+        <div class="file-chip"><span>Замечания_в_чате.txt</span><span>без статуса</span></div>
+        <div class="chaos-quote">Одно замечание — <b>три канала</b>.<br>Одна версия — <b>снова «финал»</b>.</div>
+      </div>
+      <div class="card" style="padding:26px">
+        <div class="kicker" style="margin-bottom:10px">Цена хаоса</div>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span>Невозможно быстро ответить: что уже исправлено, а что ещё нет.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Согласование превращается в ручной сбор статусов по почте.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Печатная форма и РВИ собираются отдельно от документа.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Проблема</span><span class="line"></span><span>Stream-CAD</span></div>
+</section>
+
+<!-- 03 -->
+<section class="slide solution">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">РЕШЕНИЕ</div></div></div>
+    <div class="slide-no"><b>03</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Одно окно</div>
+    <h2 style="font-size:50px">Шесть функций, которые работают вместе</h2>
+    <p class="lead" style="max-width:930px;margin-top:10px">Не «ещё один диск», а среда, где документ, замечание, версия, разрешение на изменение и коммуникация связаны между собой.</p>
+    <div class="solution-grid">
+      <div class="card"><div class="num">01</div><h3>Замечания</h3><p>Маркер на PDF, 7 статусов, сроки, ответственные, блокирующие замечания.</p></div>
+      <div class="card"><div class="num">02</div><h3>Версии</h3><p>v1…vN с причиной изменения, состав изменений, сравнение трёх режимов.</p></div>
+      <div class="card"><div class="num">03</div><h3>РВИ</h3><p>Формы 9/9а, реестр обозначений, подлинники с SHA-256, печать и PDF.</p></div>
+      <div class="card"><div class="num">04</div><h3>Задания</h3><p>Раздел → раздел, 9 статусов, приоритеты, вложения, чек-лист, матрица.</p></div>
+      <div class="card"><div class="num">05</div><h3>Почта К10</h3><p>Реестр писем, категории, конвертация в задание или документ, дашборд ПДО.</p></div>
+      <div class="card"><div class="num">06</div><h3>ИИ-поиск</h3><p>Справка по документам и базе знаний — с указанием источника и листа.</p></div>
+    </div>
+    <div class="solution-shot">
+      <figure class="shot">
+        <img src="screenshots/06_project_structure.png" alt="Структура проекта DEMO-2026 в Stream-CAD">
+        <figcaption>DEMO-2026: семь разделов, из них четыре с документами; состояния и версии — в одной структуре.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="foot"><span>Решение</span><span class="line"></span><span>Stream-CAD</span></div>
+</section>
+
+<!-- 04 -->
+<section class="slide s04">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ЗАМЕЧАНИЯ</div></div></div>
+    <div class="slide-no"><b>04</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="split">
+      <div class="copy">
+        <div class="kicker">Замечания</div>
+        <h2>Замечание — на чертеже, а не в чате</h2>
+        <div class="rule"></div>
+        <p class="lead">Маркер-точка или область на PDF с привязкой к странице и координатам. Видно, где именно ошибка, кто отвечает и когда должен быть ответ.</p>
+        <div class="chips">
+          <span class="chip">Новое</span><span class="chip blue">Принято в работу</span><span class="chip red">Не принято</span><span class="chip">К обсуждению</span><span class="chip green">Выполнено</span><span class="chip">Закрыто</span><span class="chip">Аннулировано</span>
+        </div>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span>Ответственный, срок, подразделение; блокирующее замечание — с обоснованием.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Реестр: <b>Всего / Открытые / На проверке / Просрочено</b>, фильтры и Excel.</span></div>
+          <div class="bullet"><span class="dot"></span><span>«Мои замечания» и уведомления в колокольчике — без ручного обхода.</span></div>
+        </div>
+        <div class="card" style="padding:13px 15px;margin-top:2px"><div class="small">Итог согласования: <span style="color:#ffd77a">B — согласовано с замечаниями</span>; открытые блокирующие замечания останавливают выпуск.</div></div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot shot-main">
+          <img src="screenshots/01_document_viewer_issues.png" alt="Чертёж с маркером замечания и панелью замечаний">
+          <figcaption>01 · 2345-12-АР-01: маркер №18 на листе, панель замечаний, версия v2.</figcaption>
+        </figure>
+        <div class="shot-row">
+          <figure class="shot">
+            <img src="screenshots/02_issues_registry.png" alt="Реестр замечаний проекта">
+            <figcaption>02 · реестр: 6 замечаний, Excel.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="screenshots/15_notifications.png" alt="Уведомления Stream-CAD">
+            <figcaption>15 · уведомления по заданиям и замечаниям.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Замечания</span><span class="line"></span><span>01 · 02 · 15</span></div>
+</section>
+
+<!-- 05 -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ВЕРСИИ</div></div></div>
+    <div class="slide-no"><b>05</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="split left-wide">
+      <div class="copy">
+        <div class="kicker">Версии и сравнение</div>
+        <h2>Версии с причиной, а не «финал_2»</h2>
+        <div class="rule"></div>
+        <p class="lead">Каждая загрузка — новая версия. У неё есть причина, состав изменений и место в журнале.</p>
+        <div class="version-line"><span class="vbox">v1</span><span class="varrow">→</span><span class="vbox">v2 · текущая</span><span class="chip gold" style="margin-left:2px">Замечание</span></div>
+        <div class="small">Причина: Замечание / Задание / Запрос на информацию / Другое.</div>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span>Состав изменений, затронутые листы, основание изменения — РВИ.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Журнал «Запись изменений»: выпуск версии, переопределение итога, одобрение.</span></div>
+        </div>
+        <div class="mode-grid">
+          <div class="mode"><b>Рядом</b><span>две страницы бок о бок</span></div>
+          <div class="mode"><b>Шторка</b><span>подвижная граница</span></div>
+          <div class="mode"><b>Наложение</b><span>прозрачность · Обычный / Разница / Умножение · сдвиг</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <figure class="shot" style="width:100%">
+          <img src="screenshots/03_versions_compare.png" alt="Сравнение версий v2 и v1 в Stream-CAD">
+          <figcaption>03 · 2345-12-АР-01: сравнение v2 и v1, режим «Рядом»; цель сравнения — v1.</figcaption>
+        </figure>
+        <div class="demo-strip" style="margin-top:14px"><b>В демо:</b><span>v1 → v2</span><span>причина «Замечание»</span><span>итог B</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Версии</span><span class="line"></span><span>03</span></div>
+</section>
+
+<!-- 06 -->
+<section class="slide s06">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">РВИ</div></div></div>
+    <div class="slide-no"><b>06</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="split" style="grid-template-columns:470px 1fr;gap:30px">
+      <div class="copy">
+        <div class="kicker">Разрешения на внесение изменений</div>
+        <h2 style="font-size:40px">РВИ по ГОСТ Р 21.101-2026</h2>
+        <div class="rule"></div>
+        <p class="lead" style="font-size:15px">Формы 9/9а приложения К. Черновик → утверждение → обозначение из реестра организации → печатная форма и PDF.</p>
+        <div class="chips">
+          <span class="chip">Черновик</span><span class="chip green">Утверждено</span><span class="chip red">Аннулировано</span>
+        </div>
+        <div class="bullets" style="gap:7px">
+          <div class="bullet"><span class="dot"></span><span>Обозначение из реестра: <b>3-26</b> — номер демонстрационный.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Подлинники с SHA-256 и инвентарными номерами.</span></div>
+          <div class="bullet"><span class="dot"></span><span>История статусов, документы РВИ, печать и «Скачать PDF».</span></div>
+        </div>
+      </div>
+      <div class="rvi-grid">
+        <figure class="shot shot-main">
+          <img src="screenshots/04_rvi_form9_print.png" alt="Печатная форма РВИ 3-26, форма 9">
+          <figcaption>04 · форма 9 (первый лист) / 9а (последующие), A4.</figcaption>
+        </figure>
+        <div class="rvi-small">
+          <figure class="shot">
+            <img src="screenshots/04b_rvi_form9_stamp.png" alt="Нижний штамп формы РВИ">
+            <figcaption>04b · нижний штамп и таблица согласования.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="screenshots/08_rvi_registry.png" alt="Реестр РВИ">
+            <figcaption>08 · реестр: обозначение, проект, документы, статус.</figcaption>
+          </figure>
+        </div>
+        <div class="demo-strip" style="grid-column:1 / -1"><b>Формы 9/9а:</b><span>обозначение 3-26</span><span>подлинник с SHA-256</span><span>печать / PDF</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>РВИ · формы 9/9а</span><span class="line"></span><span>04 · 04b · 08</span></div>
+</section>
+
+<!-- 07 -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ПЕЧАТЬ И ЭКСПОРТ</div></div></div>
+    <div class="slide-no"><b>07</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Печатные формы и выгрузки</div>
+    <h2 style="font-size:50px">Один источник — для экрана и для печати</h2>
+    <p class="lead" style="max-width:980px;margin-top:12px">Формы и выгрузки собираются из тех же данных, что видны в системе. Без ручной сверки версий и повторного ввода.</p>
+    <div class="export-grid">
+      <div class="export">
+        <div class="form-badge">ФОРМА 10 · ПРИЛОЖЕНИЕ М</div>
+        <h3>Таблица регистрации изменений</h3>
+        <p>Печатная форма по версиям, выпущенным по РВИ; просмотр, печать и PDF. Графы листов заполняются после структурирования листов.</p>
+        <div class="filetype">PDF</div><div class="ghost">10</div>
+      </div>
+      <div class="export">
+        <div class="form-badge">PDF С МАРКАПАМИ</div>
+        <h3>Чертёж с замечаниями</h3>
+        <p>Экспорт листа с нанесёнными маркерами замечаний — для совещаний и передачи подрядчику.</p>
+        <div class="filetype">PDF</div><div class="ghost">PDF</div>
+      </div>
+      <div class="export">
+        <div class="form-badge">EXCEL</div>
+        <h3>Реестр замечаний и ведомость</h3>
+        <p>Счётчики, фильтры и выгрузка реестра; ведомость документов с гиперссылками.</p>
+        <div class="filetype">XLSX</div><div class="ghost">XL</div>
+      </div>
+      <div class="export">
+        <div class="form-badge">МАТРИЦА ЗАДАНИЙ</div>
+        <h3>Сводка «источник → цель»</h3>
+        <p>Матрица заданий между разделами в XLSX и PDF; видно пары, просрочки и завершение.</p>
+        <div class="filetype">XLSX / PDF</div><div class="ghost">↗</div>
+      </div>
+    </div>
+    <div class="demo-strip"><b>DEMO-2026:</b><span>2345-12-АР-01 · v1/v2</span><span>РВИ 3-26 (номер демонстрационный)</span><span>форма 10 · PDF с маркапами · Excel</span></div>
+    <div class="pullquote">Печать — не отдельный процесс,<br>а ещё один вид <b>того же документа</b>.</div>
+  </div>
+  <div class="foot"><span>Печать и экспорт</span><span class="line"></span><span>Stream-CAD</span></div>
+</section>
+
+<!-- 08 -->
+<section class="slide s08">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ЗАДАНИЯ И RFI</div></div></div>
+    <div class="slide-no"><b>08</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="split" style="grid-template-columns:500px 1fr;gap:28px">
+      <div class="copy">
+        <div class="kicker">Задания между разделами</div>
+        <h2 style="font-size:40px">Раздел → раздел, без устных договорённостей</h2>
+        <div class="rule"></div>
+        <p class="lead" style="font-size:15px">Инициатор фиксирует задание, исполнитель принимает, ГИП видит матрицу и просрочки.</p>
+        <div class="task-chips">
+          <span class="chip">Черновик</span><span class="chip">Выдано</span><span class="chip blue">В работе</span><span class="chip">Приостановлено</span><span class="chip green">Выполнено</span><span class="chip">На проверке</span><span class="chip green">Принято</span><span class="chip red">Возвращено</span><span class="chip">Отменено</span>
+        </div>
+        <div class="chips"><span class="chip">Низкий</span><span class="chip">Обычный</span><span class="chip gold">Высокий</span><span class="chip red">Критический</span></div>
+        <div class="bullets" style="gap:7px">
+          <div class="bullet"><span class="dot"></span><span>Входные данные и результаты — вложениями; чек-лист.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Матрица «источник → цель», экспорт XLSX/PDF.</span></div>
+          <div class="bullet"><span class="dot"></span><span>RFI: контроль срока ответа, статусы, эскалация.</span></div>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot shot-main">
+          <img src="screenshots/10_tasks_registry.png" alt="Реестр заданий DEMO-2026">
+          <figcaption>10 · реестр заданий: фильтры, статусы, просрочка.</figcaption>
+        </figure>
+        <div class="shot-row">
+          <figure class="shot"><img src="screenshots/11_tasks_matrix.png" alt="Матрица заданий источник — цель"><figcaption>11 · матрица источник → цель.</figcaption></figure>
+          <figure class="shot"><img src="screenshots/12_rfi_card.png" alt="Карточка RFI с историей"><figcaption>12 · карточка RFI: поля, статусы, история.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Задания · RFI</span><span class="line"></span><span>10 · 11 · 12</span></div>
+</section>
+
+<!-- 09 -->
+<section class="slide s09">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ПОЧТА К10</div></div></div>
+    <div class="slide-no"><b>09</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="split" style="grid-template-columns:500px 1fr;gap:28px">
+      <div class="copy">
+        <div class="kicker">Внешняя корреспонденция</div>
+        <h2 style="font-size:42px">Письмо становится задачей, а не теряется во «Входящих»</h2>
+        <div class="rule"></div>
+        <p class="lead" style="font-size:15px">Реестр К10 с категориями и статусами; конвертация «письмо → задание» и «письмо → документ».</p>
+        <div class="bullets" style="gap:7px">
+          <div class="bullet"><span class="dot"></span><span>Категории: запрос ИРД, передача документов, договоры, замечания, информационное.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Конвертация в задание или регистрация документа — из карточки письма.</span></div>
+          <div class="bullet"><span class="dot"></span><span>«Дашборд ПДО»: объём за период, доля ручной правки, просрочка.</span></div>
+        </div>
+        <div class="mail-note">Реестр внешней корреспонденции (К10): входящие и исходящие, категории, конвертация письма в задание или документ.</div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot shot-main">
+          <img src="screenshots/13_mail_registry.png" alt="Реестр почты К10">
+          <figcaption>13 · реестр К10: категории и статусы.</figcaption>
+        </figure>
+        <figure class="shot" style="width:30%">
+          <img src="screenshots/14_pdo_dashboard.png" alt="Дашборд ПДО">
+          <figcaption>14 · дашборд ПДО: объём, просрочка, контроль категорий.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Почта К10</span><span class="line"></span><span>13 · 14</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide s10">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ИИ-КОНТУР</div></div></div>
+    <div class="slide-no"><b>10</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="split" style="grid-template-columns:500px 1fr;gap:28px">
+      <div class="copy">
+        <div class="kicker">ИИ-поиск по документации</div>
+        <h2 style="font-size:40px">Ответ в виде «Справки» — с указанием документа и листа</h2>
+        <div class="rule"></div>
+        <p class="lead" style="font-size:15px">Вопрос по документам проекта и базе знаний; ответ, источники, выводы и рекомендации — в одном экране.</p>
+        <div class="structure">
+          <div>Вопрос</div><div>Ответ</div><div>Источники</div><div>Выводы</div><div>Рекомендации</div><div>Скачать PDF</div>
+        </div>
+        <div class="bullets" style="gap:7px;margin-top:6px">
+          <div class="bullet"><span class="dot"></span><span>Источники: документ, раздел, лист, цитата, score.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Модели GigaChat-2 / Max / 3-Pro; история запросов.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Отчёты ГИПу: PDF и DOCX по подтверждённым замечаниям.</span></div>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot shot-main">
+          <img src="screenshots/05_ai_search_answer.png" alt="ИИ-поиск: справка с источниками">
+          <figcaption>05 · «Справка»: вопрос, ответ, источники с листом, история.</figcaption>
+        </figure>
+        <div class="shot-row">
+          <figure class="shot" style="width:30%"><img src="screenshots/09_ai_knowledge_base.png" alt="База знаний проекта"><figcaption>09 · база знаний: индексация и чанки.</figcaption></figure>
+          <div class="card" style="flex:1;padding:14px 15px;display:flex;flex-direction:column;justify-content:center">
+            <div class="kicker" style="font-size:10px;margin-bottom:7px">Источник</div>
+            <div style="font-size:13px;line-height:1.35">2345-12-АР-01 — План 1 этажа<br><span class="muted">Лист 1 · цитата · score</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>ИИ-контур</span><span class="line"></span><span>05 · 09</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide s11">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">РОЛИ И ПРАВА</div></div></div>
+    <div class="slide-no"><b>11</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="split" style="grid-template-columns:470px 1fr;gap:28px">
+      <div class="copy">
+        <div class="kicker">Роли</div>
+        <h2 style="font-size:40px">Каждый видит своё — и не делает чужой шаг</h2>
+        <div class="rule"></div>
+        <p class="lead" style="font-size:15px">10 глобальных ролей и 7 ролей в проекте. Права — на уровне компании, проекта, раздела и зоны.</p>
+        <div class="roles-list">
+          <span>Администратор</span><span>Руководитель</span><span>ГИП</span><span>Руководитель группы</span><span>Разработчик</span><span>Проверяющий</span><span>Нормоконтроль</span><span>Заказчик</span><span>Смежник</span><span>Наблюдатель</span>
+        </div>
+        <div class="project-roles">В проекте: ГИП, разработчик, проверяющий, нормоконтроль, заказчик, смежник, наблюдатель.</div>
+        <div class="bullets" style="gap:6px">
+          <div class="bullet"><span class="dot"></span><span>Смежник видит только разрешённые разделы.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Публичные share-ссылки с ограничением срока.</span></div>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot shot-main">
+          <img src="screenshots/07_roles_dashboard.png" alt="Панель управления: роли и права">
+          <figcaption>07 · «Панель управления»: роли и права участников.</figcaption>
+        </figure>
+        <div class="shot-row">
+          <figure class="shot"><img src="screenshots/17_project_participants.png" alt="Участники проекта и роли"><figcaption>17 · роли в проекте.</figcaption></figure>
+          <figure class="shot"><img src="screenshots/16_share_link.png" alt="Создание share-ссылки на документ"><figcaption>16 · share-ссылка на документ.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Роли и права</span><span class="line"></span><span>07 · 17 · 16</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">КАК ЭТО РАБОТАЕТ</div></div></div>
+    <div class="slide-no"><b>12</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Цикл документа</div>
+    <h2 style="font-size:52px">От замечания до архива — один поток</h2>
+    <p class="lead" style="max-width:1000px;margin-top:12px">Каждый шаг оставляет след: кто, когда, на каком основании и что именно изменилось.</p>
+    <div class="flow">
+      <div class="step"><div class="n">01</div><h3>Замечание</h3><p>Маркер на листе, статус, ответственный, срок.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">02</div><h3>Версия</h3><p>Причина изменения, состав, затронутые листы.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">03</div><h3>РВИ</h3><p>Форма 9/9а, обозначение, утверждение.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">04</div><h3>Печать</h3><p>Форма по ГОСТ, PDF с маркапами, Excel.</p></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">05</div><h3>Архив</h3><p>История, подлинники, статусы и решения.</p></div>
+    </div>
+    <div class="demo-strip"><b>В демо-проекте:</b><span>2345-12-АР-01 · версии v1/v2 · итог B</span><span>РВИ 3-26 (номер демонстрационный) · форма 9</span><span>замечание №18 на листе</span></div>
+    <div class="pullquote">Один поток — <b>одна история изменений</b>.</div>
+  </div>
+  <div class="foot"><span>Как это работает</span><span class="line"></span><span>Stream-CAD</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide final">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">СТАРТ</div></div></div>
+    <div class="slide-no"><b>13</b> / 13</div>
+  </div>
+  <div class="body">
+    <div class="final-grid">
+      <div>
+        <div class="kicker">Начать работу</div>
+        <h2>Начните с одного проекта</h2>
+        <p class="lead">Работает в браузере. Без отдельного интеграционного проекта и длинного запуска: один проект, одна команда, один поток документов.</p>
+        <div class="final-points">
+          <span>Замечания и версии — на чертеже</span>
+          <span>РВИ и печатные формы — по ГОСТ</span>
+          <span>Задания, почта и ИИ-поиск — в том же окне</span>
+        </div>
+      </div>
+      <div class="final-card">
+        <div class="small" style="margin-bottom:8px">Демо-доступ по запросу</div>
+        <div class="mail">info@stream-cad.ru</div>
+        <div class="mail-sub">Единственный контакт на этом слайде</div>
+        <div style="height:1px;background:rgba(240,180,41,.25);margin:18px 0"></div>
+        <div class="small">Покажем DEMO-2026: замечания, версии, РВИ 3-26 (номер демонстрационный), задания, почту К10 и ИИ-поиск.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Stream-CAD · СОД для проектной документации</span><span class="line"></span><span>2026</span></div>
+</section>
+
+</body>
+</html>
+
+
+
