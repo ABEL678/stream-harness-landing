@@ -56,3 +56,12 @@ server {
 - `/sitemap.xml` — 200; `/site.webmanifest` — 200 с типом `application/manifest+json`.
 - `https://landing.stream-cad.ru/проект/` — **404** (служебные каталоги на сервер не попали).
 - `og-image.png` открывается напрямую — превью в Telegram/WhatsApp.
+- Страница читаема с выключенным JS: в DevTools (Settings → Debugger → Disable JavaScript) видны
+  все секции и FAQ, ничего не «пропадает» (анимация появления висит только на классе `js`).
+- На ширине 360 px нет горизонтального скролла: DevTools → устройство 360×740,
+  `document.documentElement.scrollWidth === document.documentElement.clientWidth`.
+- Синхронность FAQ с микроразметкой: число вопросов в `s9` = числу `Question` в JSON-LD `FAQPage`
+  (проверяется `python3 scripts/check_faq_sync.py`; `<details>` вне `s9` в сверку не входят).
+- CI зелёный: в GitHub Actions прогон `checks` по коммиту, который выложен, — все три job
+  (`static`, `faq-sync`, `no-js`) прошли. Локально то же самое: `python3 scripts/check_links.py`,
+  `python3 scripts/check_faq_sync.py`, `python3 scripts/check_no_js.py`.

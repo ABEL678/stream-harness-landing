@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Среда общих данных «Стрим-кад» и ГИП-Ассистент: комплект и готовность</title>
-<meta name="description" content="Комплекс Stream Harness: среда общих данных «Стрим-кад» собирает предъявляемый комплект документации, ГИП-Ассистент ведёт проект к цели и показывает готовность комплекта.">
+<title>СОД «Стрим-кад» и ГИП-Ассистент: комплект для проектных организаций</title>
+<meta name="description" content="Для проектных организаций: СОД «Стрим-кад» собирает предъявляемый комплект — разделы, версии с причиной, замечания; ГИП-Ассистент ведёт проект к цели. На выходе — готовность комплекта и управление проектом на одном экране.">
 <meta name="theme-color" content="#1E293B">
 <link rel="canonical" href="https://landing.stream-cad.ru/">
 <meta name="robots" content="index, follow">
@@ -75,37 +76,52 @@
         {
           "@type": "Question",
           "name": "СОД «Стрим-кад» и ГИП-Ассистент: чем отличаются?",
-          "acceptedAnswer": { "@type": "Answer", "text": "СОД «Стрим-кад» собирает комплект: разделы и тома, версии с причиной изменения, замечания, задания разделам. ГИП-Ассистент ведёт проект к цели — цель, решение, задача, действие — и показывает готовность комплекта." }
+          "acceptedAnswer": { "@type": "Answer", "text": "СОД собирает комплект: разделы и тома, версии с причиной изменения, замечания, задания разделам, разрешения на внесение изменений, печатные формы. Ассистент показывает готовность комплекта и ведёт проект к цели: цель, решение, задача, действие." }
         },
         {
           "@type": "Question",
           "name": "Когда будет ГИП-Ассистент?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Сейчас ГИП-Ассистент в разработке, публичного доступа нет. О раннем доступе можно написать письмом." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Сейчас Ассистент в разработке, публичного доступа нет, сроки не объявляются. О раннем доступе можно написать письмом — мы вернёмся с ответом в рабочие дни." }
         },
         {
           "@type": "Question",
           "name": "Нужно ли менять наши процессы?",
-          "acceptedAnswer": { "@type": "Answer", "text": "СОД встраивается в текущий порядок работы с документацией: каскад приёмок и экспертизы сохраняется." }
+          "acceptedAnswer": { "@type": "Answer", "text": "СОД встраивается в текущий порядок работы с документацией: каскад приёмок и экспертизы сохраняется, роли остаются прежними. Меняется то, где живут версии, замечания и задания." }
         },
         {
           "@type": "Question",
           "name": "Работает ли с DWG?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Просмотр и сравнение — PDF. Форматы систем автоматизированного проектирования не открываются." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Просмотр и сравнение — PDF. Форматы систем автоматизированного проектирования не открываются: документация предъявляется в PDF, а работа с проектной моделью остаётся в вашей проектной среде." }
         },
         {
           "@type": "Question",
           "name": "Есть ли электронная подпись?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Нет, подписи вне системы: документы подписываются в принятом у вас порядке." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Нет, подписи вне системы: документы подписываются в принятом у вас порядке. В СОД фиксируются версии, замечания и итог согласования." }
+        },
+        {
+          "@type": "Question",
+          "name": "Где хранятся данные и что не уходит во внешнюю модель?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Данные проекта хранятся в базе своего продукта: у Стрим-кад — факт производства, у ГИП-Ассистент — решения и их след. Сами файлы лежат один раз в общем объектном хранилище (S3, в разработке), а в базе — ключ объекта и контрольная сумма: поэтому файл не копируется, а стороны сверяют состояние по ключу и контрольной сумме. Общей базы это не создаёт. Контекст для ИИ готовится заранее, отдельной выгрузкой. Если уровень безопасности проекта не разрешает обращение к внешней модели, работает только модель на вашем сервере, а остальные варианты блокируются настройкой." }
+        },
+        {
+          "@type": "Question",
+          "name": "Что Ассистент получает от Стрим-кад и что возвращает?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Вверх идут статусы комплектов, скорость и burn-up, замечания предъявления и срез производства. Вниз возвращается реализационный след решения: состав работ, календарь, план-периоды и задания. Контракты обмена в разработке." }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли работать без СОД?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Да: ручной ввод и загрузка Excel-таблиц заданий, человеко-часов и состава проекта достаточны, чтобы вести контур. Поэтому Ассистент независим от другого ПО и встраивается в управляющий контур организации." }
         },
         {
           "@type": "Question",
           "name": "Сколько это стоит?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Тарифы не публикуются на этом этапе. Условия обсуждаются письмом." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Тарифы на этом этапе не публикуются. Условия обсуждаются письмом — под ваш состав комплекта и число участников." }
         },
         {
           "@type": "Question",
-          "name": "Как получить доступ к СОД «Стрим-кад»?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Письмом на info@stream-cad.ru с темой «Демонстрация комплекта»: показываем работу на демонстрационном комплекте." }
+          "name": "Как получить доступ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Напишите на info@stream-cad.ru — покажем работу на демонстрационном комплекте и ответим на вопросы по вашему процессу." }
         }
       ]
     }
@@ -114,8 +130,8 @@
 </script>
 
 <style>
-/* Шрифт: Golos Text — локальные файлы /fonts/*.woff2, когда они положены в каталог публикации.
-   Внешние CDN и веб-шрифты не используются: до появления файлов работает системный стек. */
+/* Шрифт: только системный стек. Внешние CDN, веб-шрифты, @font-face и preload не используются:
+   локальные файлы шрифта владелец ещё не выбрал. */
 /* ===== Токены (из дизайн-системы продукта) ===== */
 :root{
   --navy:#0F1A2B;          /* первый экран */
@@ -123,7 +139,7 @@
   --header:#1E293B;        /* графитовый хедер продукта */
   --ink:#17212F;
   --ink-2:#5C6672;
-  --ink-3:#8A93A0;
+  --ink-3:#666E7C;
   --bg:#F6F6F4;            /* фон приложения продукта */
   --surface:#FFFFFF;
   --line:#E4E4E0;
@@ -144,7 +160,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  font:16px/1.6 "Golos Text",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   color:var(--ink);
   background:var(--bg);
   -webkit-font-smoothing:antialiased;
@@ -168,7 +184,8 @@ h4{font-size:16px;font-weight:600}
 .section{padding:88px 0}
 .section-head{max-width:720px;margin-bottom:44px}
 .section-head p{margin:14px 0 0;color:var(--ink-2);font-size:17px}
-.anchor{display:block;height:0;scroll-margin-top:76px}
+section[id],footer[id]{scroll-margin-top:76px}
+#top{scroll-margin-top:76px}
 .muted{color:var(--ink-2)}
 
 /* ===== Хедер ===== */
@@ -191,7 +208,7 @@ h4{font-size:16px;font-weight:600}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   padding:11px 22px;border-radius:10px;border:1px solid transparent;
-  font:600 15px/1 "Golos Text",sans-serif;cursor:pointer;
+  font:600 15px/1 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer;
   transition:background .15s,border-color .15s,transform .15s;
   white-space:nowrap;
 }
@@ -231,11 +248,11 @@ h4{font-size:16px;font-weight:600}
 }
 .hero .container{position:relative}
 
-/* Надзаголовок в разрядке (типографический приём): <p>, не заголовок, aria-hidden в разметке.
-   Только прописные кириллические буквы; text-transform не применяется; перенос запрещён. */
+/* Надзаголовок в разрядке (типографический приём): <p>, не заголовок. Текст осмысленный —
+   скрывать его от скринридера нельзя. Только прописные кириллические буквы; перенос запрещён. */
 .eyebrow{
   margin:0 0 18px;
-  font:600 13px/1.4 "Golos Text",sans-serif;
+  font:600 13px/1.4 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   letter-spacing:.2em;
   color:#9FB6DF;
   white-space:nowrap;
@@ -259,7 +276,7 @@ h4{font-size:16px;font-weight:600}
 .level span{color:#B9C4D8;font-size:15.5px}
 .badge{
   display:inline-flex;align-items:center;gap:6px;
-  font:600 12.5px/1 "Golos Text",sans-serif;letter-spacing:.02em;
+  font:600 12.5px/1 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;
   padding:6px 10px;border-radius:999px;white-space:nowrap;
 }
 .badge-ok{background:var(--ok-soft);color:#2C5B3D}
@@ -312,7 +329,7 @@ h4{font-size:16px;font-weight:600}
 }
 .node p{margin:8px 0 0;font-size:14.5px;color:var(--ink-2)}
 .node .tag{
-  display:inline-flex;align-items:center;gap:6px;font:600 12px/1 "Golos Text",sans-serif;
+  display:inline-flex;align-items:center;gap:6px;font:600 12px/1 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   color:var(--dev);background:var(--dev-soft);border:1px dashed #D8B96A;
   padding:5px 9px;border-radius:999px;margin-bottom:10px;
 }
@@ -334,7 +351,7 @@ h4{font-size:16px;font-weight:600}
 .chan h4{margin-bottom:6px;font-size:15px}
 .chan p{margin:0;font-size:13.5px;color:var(--ink-2)}
 .chan .mark{
-  display:inline-block;font:600 11.5px/1 "Golos Text",sans-serif;
+  display:inline-block;font:600 11.5px/1 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   padding:5px 8px;border-radius:6px;background:var(--accent-soft);color:#24408F;margin-bottom:8px;
 }
 .arrows{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
@@ -358,7 +375,7 @@ h4{font-size:16px;font-weight:600}
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
   padding:26px 26px 24px;box-shadow:var(--shadow-2);
 }
-.scene .num{font:600 12px/1 "Golos Text",sans-serif;color:var(--ink-3);letter-spacing:.14em}
+.scene .num{font:600 12px/1 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink-3);letter-spacing:.14em}
 .scene h3{margin:10px 0 10px;font-size:20px}
 .scene p{margin:0;color:var(--ink-2);font-size:15.5px}
 .live-phrase{
@@ -366,6 +383,11 @@ h4{font-size:16px;font-weight:600}
   background:var(--accent-soft);border:1px solid #C6D2F5;color:#1E356F;font-size:16px;
 }
 .live-phrase b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#3A54A8;margin-bottom:8px}
+.origin-note{
+  margin:16px 0 0;padding:14px 18px;border-radius:12px;background:var(--surface);
+  border:1px solid var(--line);font-size:13.5px;line-height:1.55;color:var(--ink-2);
+}
+.origin-note b{font-weight:600;color:var(--ink)}
 
 /* ===== СОД: группы функций (S4) ===== */
 .feature{
@@ -377,7 +399,7 @@ h4{font-size:16px;font-weight:600}
 .feature:last-of-type{padding-bottom:8px}
 .feature:nth-of-type(even){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
 .feature:nth-of-type(even) .feature-copy{order:2}
-.feature-copy .num{font:600 13px/1 "Golos Text",sans-serif;color:var(--ink-3);letter-spacing:.14em}
+.feature-copy .num{font:600 13px/1 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink-3);letter-spacing:.14em}
 .feature-copy h3{margin:12px 0 12px;font-size:clamp(20px,2.3vw,25px)}
 .feature-copy p{margin:0;color:var(--ink-2);font-size:16.5px}
 .feature-copy ul{margin:16px 0 0;padding:0;list-style:none;color:var(--ink-2);font-size:15px}
@@ -404,7 +426,7 @@ h4{font-size:16px;font-weight:600}
 .step .n{
   display:inline-flex;align-items:center;justify-content:center;
   width:42px;height:42px;border-radius:12px;
-  background:var(--header);color:#fff;font:700 17px/1 "Golos Text",sans-serif;
+  background:var(--header);color:#fff;font:700 17px/1 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 .step h3{margin:4px 0 0;font-size:19px}
 .step p{margin:0;color:var(--ink-2);font-size:15.5px}
@@ -443,6 +465,10 @@ table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
 .role .quote{
   margin-top:auto;padding:13px 16px;background:var(--accent-soft);
   border-radius:10px;font-size:14px;color:#274089;
+}
+.role .result{
+  margin:0;padding-left:14px;border-left:2px solid var(--line);
+  font-size:14px;line-height:1.5;color:var(--ink-3);
 }
 
 /* ===== Анти-объём (S8) ===== */
@@ -524,11 +550,11 @@ footer .bottom{
 }
 
 /* ===== Появление при скролле ===== */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
   .btn:hover{transform:none}
 }
 
@@ -538,6 +564,12 @@ footer .bottom{
   .float-cmp{left:6px;bottom:18px;width:230px}
   .flow{grid-template-columns:repeat(4,minmax(0,1fr))}
   .flow li::after{content:""}
+  /* Шапка на 901–1060 px: горизонтальное меню остаётся, но плотнее —
+     иначе логотип + 6 пунктов + CTA не влезают и пункты рвутся по буквам. */
+  .topbar .container{gap:14px}
+  .nav{gap:14px;margin-left:2px}
+  .nav a{font-size:13.5px;white-space:nowrap}
+  .topbar .btn{padding:10px 16px;font-size:14px}
 }
 @media (max-width:900px){
   .section{padding:64px 0}
@@ -548,9 +580,10 @@ footer .bottom{
   .scenes,.scope{grid-template-columns:1fr}
   footer .cols{grid-template-columns:1fr 1fr}
   .shot-float{display:none}
-}
-@media (max-width:760px){
-  .brand small{display:none}
+
+  /* Шапка на ≤900 px: только здесь происходит переход в мобильный режим.
+     Горизонтальное меню при 761–900 px не влезало и разваливалось. */
+  .topbar .btn{display:none}          /* CTA остаётся в hero и в S10 */
   .nav{
     display:none;position:absolute;top:60px;left:0;right:0;
     background:var(--header);flex-direction:column;gap:0;
@@ -559,6 +592,9 @@ footer .bottom{
   .nav.open{display:flex}
   .nav a{padding:12px 0;font-size:16px;border-bottom:1px solid rgba(255,255,255,.07)}
   .burger{display:block}
+}
+@media (max-width:760px){
+  .brand small{display:none}
   .topbar .btn{padding:9px 16px;font-size:14px}
   .hero{padding-top:52px}
   .hero-cta .btn,.cta-actions .btn{width:100%}
@@ -633,9 +669,62 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
 @media (max-width:400px){
   .doc-link{font-size:13.5px}
 }
+
+/* ===== Правки аудита: доступность, sticky-таблица, вынесенные стили ===== */
+
+/* Skip-link: скрыт, пока не получит фокус с клавиатуры; при фокусе — над контентом */
+.skip-link{
+  position:absolute;left:16px;top:-64px;z-index:100;
+  background:var(--accent);color:#fff;font-weight:600;font-size:15px;
+  padding:12px 18px;border-radius:0 0 10px 10px;transition:top .15s ease;
+}
+.skip-link:focus{top:0;text-decoration:none}
+
+/* Липкая первая колонка таблицы сравнения + градиент-подсказка горизонтальной прокрутки */
+.table-wrap{
+  background-color:var(--surface);
+  background-image:linear-gradient(to left,rgba(15,26,43,.18),rgba(15,26,43,0));
+  background-position:100% 0;
+  background-repeat:no-repeat;
+  background-size:22px 100%;
+}
+table.cmp th[scope="row"]{position:sticky;left:0;z-index:1;background:#FAFAF8}
+
+/* Свёртка деталей обмена (S2): то же оформление, что у FAQ */
+.tech-details{max-width:960px}
+.tech-details summary{font-size:15.5px}
+.tech-details .answer{padding:0 22px 16px;max-width:none;color:var(--ink-2)}
+.tech-details .answer:first-of-type{padding-top:4px}
+
+/* Мост «сцена → комплект» после S3 */
+.bridge{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px}
+.bridge p{margin:0;font-size:16.5px;font-weight:500;color:var(--ink)}
+
+/* Печатная форма: реальный размер 804×463, без растягивания */
+.shot-frame.natural img{width:auto;max-width:804px;margin:0 auto}
+
+/* Стили, перенесённые из атрибутов style разметки */
+.schema h3.schema-sub{margin-top:26px;font-size:16px}
+.s4-intro{max-width:820px;margin-bottom:20px}
+p.lead-sm{font-size:17px}
+.s5-section{background:var(--bg)}
+.section-head.s5-head{max-width:820px}
+.feature.s5-first{border-top:0;padding-top:0}
+.flow.flow-2{grid-template-columns:1fr 1fr}
+.list-tight{margin:12px 0 0;padding-left:18px;color:var(--ink-2);font-size:15px}
+.arrows.arrows-tight{margin-top:12px}
+.node p.p-tight{margin-top:12px}
+.section-head.faq-head{margin-inline:auto;text-align:center;max-width:560px}
+.kicker.kicker-center{justify-content:center}
+footer h4.mt-22{margin-top:22px}
+p.mt-10{margin-top:10px}
+p.mt-12{margin-top:12px}
+p.mt-18{margin-top:18px}
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#top">Перейти к содержимому</a>
 
 <header class="topbar" id="topbar">
   <div class="container">
@@ -659,12 +748,12 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
   <!-- ================= S1. Hero ================= -->
   <section class="hero" id="s1" aria-labelledby="hero-title">
     <div class="container">
-      <p class="eyebrow" aria-hidden="true">КОМПЛЕКТ И ГОТОВНОСТЬ</p>
+      <p class="eyebrow">КОМПЛЕКТ И ГОТОВНОСТЬ</p>
       <h1 id="hero-title">Комплект собирается в <span class="nb">Стрим-кад</span>. Проект ведётся к цели в <span class="nb">ГИП-Ассистент</span>.</h1>
       <p class="lead"><span class="nb">Стрим-кад</span> собирает предъявляемый комплект: разделы, версии, замечания, контроль готовности. <span class="nb">ГИП-Ассистент</span> показывает, где комплект стоит и когда выйдет.</p>
 
@@ -683,13 +772,13 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
 
       <div class="hero-cta">
         <a class="btn btn-primary btn-lg" href="mailto:info@stream-cad.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0">Запросить демонстрацию комплекта</a>
-        <a class="btn btn-ghost btn-lg" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF)</a>
+        <a class="btn btn-ghost btn-lg" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a>
       </div>
       <p class="hero-note">Работает в браузере. Отвечаем в рабочие дни.</p>
 
       <div class="hero-visual">
         <div class="shot-main">
-          <img src="screenshots/17_project_participants.png" width="1600" height="900" alt="Участники проекта: роли, разделы и права на уровне организации и проекта">
+          <img src="screenshots/viewer-remarks.webp" width="1600" height="900" alt="Просмотр листа с замечаниями: маркер на чертеже, адресат и срок ответа у каждого замечания" fetchpriority="high">
         </div>
         <figure class="shot-float float-ai">
           <img src="screenshots/ai-search.webp" width="540" height="304" alt="Поиск и справка по документации проекта: ответ с указанием документа и листа" loading="lazy">
@@ -744,7 +833,7 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
           <li><b>07</b>стройка</li>
         </ul>
 
-        <h3 style="margin-top:26px;font-size:16px">Три входа в Ассистент</h3>
+        <h3 class="schema-sub">Три входа в Ассистент</h3>
         <div class="channels">
           <div class="chan">
             <span class="mark">как задумано</span>
@@ -777,9 +866,12 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
 </div>
 </div>
 
-<p class="muted" style="margin-top:18px">Как идёт обмен. Через контракт обмена не передаётся сам файл: передаются ключ объекта (object key) и контрольная сумма (checksum), а каждый продукт читает файл из хранилища напрямую. По этой же проверке стороны сверяют состояние: совпали ключ и контрольная сумма — у обеих сторон один и тот же документ, и сверка не требует выгрузки содержимого.</p>
-<p class="muted" style="margin-top:10px">Что при сбое. Повторный приём не даёт дубля (идемпотентность приёма): ключ приёма включает источник, общий идентификатор сущности и версию среза, поэтому повторная отправка того же среза обновляет ту же запись. Обрыв связи лечится повтором, а не разбирательством, что уже прошло; несовпадение контрольной суммы — явная ошибка приёма, а не молчаливая подмена файла.</p>
-<p class="muted" style="margin-top:10px">Почему файл не копируется и почему это не общая база. Копия неизбежно расходится: у двух копий две версии одного чертежа. Общее объектное хранилище (S3) копий не создаёт — объект один, ссылок на него сколько угодно. Базы двух продуктов при этом остаются раздельными: общее хранилище файлов базы не связывает, связанность идёт по контракту обмена и по адресации объектов, а факт производства в Ассистенте только читается.</p>
+<details class="tech-details">
+          <summary>Детали обмена: контрольные суммы, идемпотентность (для ИТ-службы)<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer muted">Как идёт обмен. Через контракт обмена не передаётся сам файл: передаются ключ объекта (object key) и контрольная сумма (checksum), а каждый продукт читает файл из хранилища напрямую. По этой же проверке стороны сверяют состояние: совпали ключ и контрольная сумма — у обеих сторон один и тот же документ, и сверка не требует выгрузки содержимого.</p>
+          <p class="answer muted">Что при сбое. Повторный приём не даёт дубля (идемпотентность приёма): ключ приёма включает источник, общий идентификатор сущности и версию среза, поэтому повторная отправка того же среза обновляет ту же запись. Обрыв связи лечится повтором, а не разбирательством, что уже прошло; несовпадение контрольной суммы — явная ошибка приёма, а не молчаливая подмена файла.</p>
+          <p class="answer muted">Почему файл не копируется и почему это не общая база. Копия неизбежно расходится: у двух копий две версии одного чертежа. Общее объектное хранилище (S3) копий не создаёт — объект один, ссылок на него сколько угодно. Базы двух продуктов при этом остаются раздельными: общее хранилище файлов базы не связывает, связанность идёт по контракту обмена и по адресации объектов, а факт производства в Ассистенте только читается.</p>
+        </details>
 
         <p class="schema-caption">Комплект — готовность — предъявление</p>
         <p class="schema-note">схема контуров; интеграция — в разработке</p>
@@ -825,12 +917,18 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
         <b>Как это звучит в отделе</b>
         Комплект по КЖ у тебя в Стрим-кад готовность не пройдёт — три замечания открыты. А в Ассистент он в прогнозе на конец месяца, у тебя же в графике — эта неделя.
       </div>
+
+      <p class="origin-note reveal"><b>Происхождение.</b> Сцены собраны по итогам 12 интервью: частные ГИПы, микро-студии, проектные институты. Демонстрация идёт на демо-комплекте реальной структуры: проект «Демо-проект ЖК Солнечный» (DEMO-2026), разделы АР, КР, ОВ, ВК, ЭОМ, версии с причиной изменения, замечания, РВИ 3-26.</p>
+
+      <div class="bridge reveal">
+        <p>Узнали свою сцену — покажем, как её закрывает комплект</p>
+        <a class="btn btn-line" href="mailto:info@stream-cad.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0">Запросить демонстрацию комплекта</a>
+      </div>
     </div>
   </section>
 
   <!-- ================= S4. СОД «Стрим-кад» — собирает комплект ================= -->
   <section class="section" id="s4" aria-labelledby="s4-title">
-    <span class="anchor" id="features" aria-hidden="true"></span>
     <div class="container">
       <div class="section-head reveal">
         <span class="kicker">Тактический контур — доступен</span>
@@ -838,8 +936,8 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
         <p>Среда общих данных для проектной организации: полный тактический контур работы с документацией.</p>
       </div>
 
-      <div class="reveal" style="max-width:820px;margin-bottom:20px">
-        <p class="lead" style="font-size:17px">Комплект складывается из томов и разделов. Том — физическая единица (том N, шифр), раздел — предметная часть проекта (КЖ, АР, ОВ). Версия живёт внутри документа и меняется с причиной изменения. Замечания и РВИ — то, чем комплект движется к предъявлению: у замечания есть адресат и срок, у РВИ — форма 9/9а и подлинник.</p>
+      <div class="reveal s4-intro">
+        <p class="lead lead-sm">Комплект складывается из томов и разделов. Том — физическая единица (том N, шифр), раздел — предметная часть проекта (КЖ, АР, ОВ). Версия живёт внутри документа и меняется с причиной изменения. Замечания и РВИ — то, чем комплект движется к предъявлению: у замечания есть адресат и срок, у РВИ — форма 9/9а и подлинник.</p>
         <blockquote class="maxim">«Готовность комплекта считают по замечаниям, а не по числу файлов»</blockquote>
       </div>
 
@@ -855,7 +953,7 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
           </ul>
         </div>
         <div class="shot-frame">
-          <img src="screenshots/17_project_participants.png" width="1600" height="900" alt="Участники проекта и структура комплекта: разделы, роли и права доступа" loading="lazy">
+          <img src="screenshots/17_project_participants.webp" width="1600" height="900" alt="Участники проекта и структура комплекта: разделы, роли и права доступа" loading="lazy">
         </div>
       </article>
 
@@ -871,7 +969,7 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
           </ul>
         </div>
         <div class="shot-frame multi">
-          <img src="screenshots/viewer-remarks.png" width="1600" height="900" alt="Просмотр листа с замечанием: маркер на месте, адресат и срок ответа" loading="lazy">
+          <img src="screenshots/viewer-remarks.webp" width="1600" height="900" alt="Просмотр листа с замечанием: маркер на месте, адресат и срок ответа" loading="lazy">
           <div class="shot-thumbs">
             <img src="screenshots/issues-list.webp" width="800" height="450" alt="Реестр замечаний: статусы, ответственные, просрочка и выгрузка в Excel" loading="lazy">
             <img src="screenshots/versions-compare.webp" width="800" height="450" alt="Сравнение версий документа: что изменилось с прошлого выпуска" loading="lazy">
@@ -890,8 +988,8 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
             <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="#3F7D56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Печать комплекта и выгрузка ведомостей</li>
           </ul>
         </div>
-        <div class="shot-frame">
-          <img src="screenshots/print-form.png" width="1600" height="900" alt="Печатная форма по ГОСТ: реквизиты листа, штамп и подписи ответственных" loading="lazy">
+        <div class="shot-frame natural">
+          <img src="screenshots/print-form.png" width="804" height="463" alt="Печатная форма по ГОСТ: реквизиты листа, штамп и подписи ответственных" loading="lazy">
         </div>
       </article>
 
@@ -907,10 +1005,10 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
           </ul>
         </div>
         <div class="shot-frame multi">
-          <img src="screenshots/11_tasks_matrix.png" width="1600" height="900" alt="Матрица заданий между разделами: источник, цель, приоритет и срок" loading="lazy">
+          <img src="screenshots/11_tasks_matrix.webp" width="1600" height="900" alt="Матрица заданий между разделами: источник, цель, приоритет и срок" loading="lazy">
           <div class="shot-thumbs">
-            <img src="screenshots/10_tasks_registry.png" width="800" height="450" alt="Реестр заданий: статусы, приоритеты и просрочка" loading="lazy">
-            <img src="screenshots/12_rfi_card.png" width="800" height="450" alt="Карточка запроса информации: вопрос, срок ответа, эскалация" loading="lazy">
+            <img src="screenshots/10_tasks_registry.webp" width="800" height="450" alt="Реестр заданий: статусы, приоритеты и просрочка" loading="lazy">
+            <img src="screenshots/12_rfi_card.webp" width="800" height="450" alt="Карточка запроса информации: вопрос, срок ответа, эскалация" loading="lazy">
           </div>
         </div>
       </article>
@@ -929,23 +1027,23 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
         <div class="shot-frame multi">
           <img src="screenshots/ai-search.webp" width="1600" height="900" alt="Поиск и справка по документации проекта: ответ, источники, документ и лист" loading="lazy">
           <div class="shot-thumbs">
-            <img src="screenshots/07_roles_dashboard.png" width="800" height="450" alt="Роли и права: состав участников и доступ по разделам" loading="lazy">
-            <img src="screenshots/16_share_link.png" width="800" height="450" alt="Ссылка для внешнего участника: срок действия и ограничение доступа" loading="lazy">
+            <img src="screenshots/07_roles_dashboard.webp" width="800" height="450" alt="Роли и права: состав участников и доступ по разделам" loading="lazy">
+            <img src="screenshots/16_share_link.webp" width="800" height="450" alt="Ссылка для внешнего участника: срок действия и ограничение доступа" loading="lazy">
           </div>
         </div>
       </article>
 
       <div class="doc-actions reveal">
-        <a class="btn btn-line" href="docs/stream-cad-user-guide.pdf" download>Руководство пользователя СОД (PDF)</a>
-        <a class="btn btn-line" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF)</a>
+        <a class="btn btn-line" href="docs/stream-cad-user-guide.pdf" download>Руководство пользователя СОД (PDF, 3,2 МБ)</a>
+        <a class="btn btn-line" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a>
       </div>
     </div>
   </section>
 
   <!-- ================= S5. ГИП-Ассистент — управляющий контур (в разработке) ================= -->
-  <section class="section" id="s5" aria-labelledby="s5-title" style="background:var(--bg)">
+  <section class="section s5-section" id="s5" aria-labelledby="s5-title">
     <div class="container">
-      <div class="section-head reveal" style="max-width:820px">
+      <div class="section-head reveal s5-head">
         <span class="kicker">Стратегический контур</span>
         <h2 id="s5-title">ГИП-Ассистент — управляющий контур: цель → решение → задача → действие <span class="badge badge-dev">В разработке</span></h2>
 <p>Ключевая функция продукта: помощь в том, чтобы вести проект к цели, а не только смотреть на готовность комплекта. При этом действует то же правило, что и в контуре управления: нет интерфейса — нет функции (для ИТ-специалиста: нет UI — нет функции).</p>
@@ -953,7 +1051,7 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
 
       <p class="dev-plate reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="#8A6D2F" stroke-width="1.8"/><path d="M9 5.4v4.2M9 12.4v.8" stroke="#8A6D2F" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ранний доступ: функционал проектируется, публичного приложения нет. О раннем доступе — письмом.</span></p>
 
-      <article class="feature reveal" style="border-top:0;padding-top:0">
+      <article class="feature reveal s5-first">
         <div class="feature-copy">
           <p class="num">БЛОК 1</p>
           <h3>Контур управления</h3>
@@ -968,7 +1066,7 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
         </div>
         <div class="node">
           <h3>Контур: четыре звена и обратная связь</h3>
-          <ul class="flow" style="grid-template-columns:1fr 1fr">
+          <ul class="flow flow-2">
             <li><b>01</b>цель</li>
             <li><b>02</b>решение</li>
             <li><b>03</b>задача</li>
@@ -984,11 +1082,11 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
           <p class="num">БЛОК 2</p>
           <h3>Наблюдение за здоровьем проекта</h3>
           <p>Аналитика показывает движение комплектов, томов и замечаний, отработку заданий, состояние жизненного цикла проектирования. Это наблюдение, а не главная ценность продукта: оно отвечает на вопрос «что происходит», а решение и задача — на вопрос «что делать».</p>
-<p class="muted" style="margin-top:10px">Наблюдение служит основанием для решения ГИПа. Контрольные точки приёмки и экспертизы им не отменяются.</p>
+<p class="muted mt-10">Наблюдение служит основанием для решения ГИПа. Контрольные точки приёмки и экспертизы им не отменяются.</p>
         </div>
         <div class="node card-dev">
           <h3>Что видно в наблюдении</h3>
-          <ul style="margin:12px 0 0;padding-left:18px;color:var(--ink-2);font-size:15px">
+          <ul class="list-tight">
             <li>движение комплектов и томов по стадиям;</li>
             <li>замечания предъявления: открытые, просроченные, блокирующие;</li>
             <li>отработку заданий разделам и запросов информации;</li>
@@ -1002,16 +1100,16 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
           <p class="num">БЛОК 3</p>
           <h3>Нативная интеграция и независимость от СОД</h3>
           <p>Приоритетный канал «как задумано» — нативная интеграция со Стрим-кад по API: двусторонний обмен по спайн-API и контрактам комплекса. Вверх идут статусы комплектов, скорость и burn-up, замечания предъявления, срез производства; вниз — состав работ, календарь и реализационный след решения.</p>
-          <p class="muted" style="margin-top:10px">Исходную информацию Ассистент получает тремя каналами: по API из любой среды общих данных (СОД/CDE), ручным вводом и Excel-таблицами заданий, человеко-часов, состава проекта. Поэтому он независим от другого ПО и встраивается в управляющий контур любой проектной организации — как управляющая надстройка.</p>
-          <p class="muted" style="margin-top:10px">Приём повторного среза не задваивает запись: ключ приёма — источник, общий идентификатор сущности и версия среза. Факт производства в Ассистент только читается.</p>
+          <p class="muted mt-10">Исходную информацию Ассистент получает тремя каналами: по API из любой среды общих данных (СОД/CDE), ручным вводом и Excel-таблицами заданий, человеко-часов, состава проекта. Поэтому он независим от другого ПО и встраивается в управляющий контур любой проектной организации — как управляющая надстройка.</p>
+          <p class="muted mt-10">Приём повторного среза не задваивает запись: ключ приёма — источник, общий идентификатор сущности и версия среза. Факт производства в Ассистент только читается.</p>
         </div>
         <div class="node">
           <h3>Что идёт вверх и что вниз</h3>
-          <ul class="arrows" style="margin-top:12px">
+          <ul class="arrows arrows-tight">
             <li>вверх: статусы комплектов, скорость и burn-up, замечания предъявления, срез производства</li>
             <li>вниз: состав работ, календарь, план-периоды, реализационный след решения</li>
           </ul>
-          <p style="margin-top:12px">Контракты обмена и спайн-API находятся в разработке: действующей интеграцией это не заявляется.</p>
+          <p class="p-tight">Контракты обмена и спайн-API находятся в разработке: действующей интеграцией это не заявляется.</p>
         </div>
       </article>
 
@@ -1038,7 +1136,6 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
 
   <!-- ================= S6. Два независимых продукта и способы связи ================= -->
   <section class="section how-band" id="s6" aria-labelledby="s6-title">
-    <span class="anchor" id="how" aria-hidden="true"></span>
     <div class="container">
       <div class="section-head reveal">
         <span class="kicker">Способы связи</span>
@@ -1069,7 +1166,7 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
 
 <p class="cycle reveal"><b>Цикл:</b> состояние комплекта → готовность → решение → задача → действие → новое состояние комплекта. Связь двусторонняя: решение доходит до производства тем же каналом, каким пришли факты.</p>
 
-<p class="muted reveal" style="margin-top:12px">Где лежат данные. У каждого продукта своя база: в СОД — факт производства, в Ассистенте — решения и их след. Сами файлы лежат один раз в общем объектном хранилище (S3, в разработке), а в базах — ключ объекта и контрольная сумма; поэтому общее хранилище не создаёт общей базы, и каждый продукт можно взять по отдельности.</p>
+<p class="muted reveal mt-12">Где лежат данные. У каждого продукта своя база: в СОД — факт производства, в Ассистенте — решения и их след. Сами файлы лежат один раз в общем объектном хранилище (S3, в разработке), а в базах — ключ объекта и контрольная сумма; поэтому общее хранилище не создаёт общей базы, и каждый продукт можно взять по отдельности.</p>
 
       <div class="table-wrap reveal">
         <table class="cmp">
@@ -1134,7 +1231,6 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
 
   <!-- ================= S7. Роли ================= -->
   <section class="section" id="s7" aria-labelledby="s7-title">
-    <span class="anchor" id="roles" aria-hidden="true"></span>
     <div class="container">
       <div class="section-head reveal">
         <span class="kicker">Роли</span>
@@ -1148,18 +1244,21 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
           <h3>ГИП</h3>
           <p>Ведёт этап: ставит цель, принимает решения, переводит их в задачи и запросы на действие. Видит готовность комплекта в Ассистент и состав работ в Стрим-кад.</p>
           <div class="quote">«владелец продукта этапа: он единственный упорядочивает бэклог этапа и принимает решение на ревью»</div>
+          <p class="result">Видит готовность комплекта и то, что её держит, до предъявления.</p>
         </article>
         <article class="role reveal">
           <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="6" width="26" height="28" rx="4" stroke="currentColor" stroke-width="2"/><path d="M12 14h11M12 20h16M12 26h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="27" r="4" fill="#F0B429"/></svg>
           <h3>Нормоконтроль</h3>
           <p>Проверяет комплектность и оформление до предъявления, а не после: проверка встроена в порядок работы и входит в определение готовности комплекта на каждом шаге, а не стоит воронкой доработок перед контрольными точками приёмки и экспертизы.</p>
           <div class="quote">Комплект выходит на предъявление проверенным</div>
+          <p class="result">Проверяет комплектность и оформление до предъявления: замечание доходит до раздела с адресатом и сроком, блокирующее держит предъявление.</p>
         </article>
         <article class="role reveal">
           <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="7" y="8" width="26" height="24" rx="4" stroke="currentColor" stroke-width="2"/><path d="M12 15h9M12 20h16M12 25h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="14" r="3" fill="#F0B429"/></svg>
           <h3>Глава раздела</h3>
           <p>Ведёт свои разделы: задания, версии с причиной изменения, замечания, запросы информации. Видит, что именно от него ждут и до какого срока.</p>
           <div class="quote">«команды-смежники, выполняющие задания волны»</div>
+          <p class="result">Видит задания, версии с причиной изменения и сроки — с адресатом и сроком по каждому замечанию.</p>
         </article>
       </div>
     </div>
@@ -1188,10 +1287,9 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
 
   <!-- ================= S9. FAQ ================= -->
   <section class="section" id="s9" aria-labelledby="faq-title">
-    <span class="anchor" id="faq" aria-hidden="true"></span>
     <div class="container">
-      <div class="section-head reveal" style="margin-inline:auto;text-align:center;max-width:560px">
-        <span class="kicker" style="justify-content:center">Вопросы и ответы</span>
+      <div class="section-head reveal faq-head">
+        <span class="kicker kicker-center">Вопросы и ответы</span>
         <h2 id="faq-title">Частые вопросы</h2>
       </div>
       <div class="faq-list reveal">
@@ -1250,8 +1348,8 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
       </div>
       <p><span class="status-line">ГИП-Ассистент — в разработке, ранний доступ</span></p>
       <div class="docs">
-        <a class="doc-link" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF)</a>
-        <a class="doc-link" href="docs/gip-assistant-presentation.pdf" download>Презентация продукта ГИП-Ассистент (PDF)</a>
+        <a class="doc-link" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a>
+        <a class="doc-link" href="docs/gip-assistant-presentation.pdf" download>Презентация продукта ГИП-Ассистент (PDF, 3,4 МБ)</a>
       </div>
       <small>Отвечаем в рабочие дни. Форм и регистрации нет: только письмо или файл.</small>
     </div>
@@ -1284,13 +1382,13 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
       <div>
         <h4>Материалы и связь</h4>
         <ul>
-          <li><a href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF)</a></li>
-          <li><a href="docs/stream-cad-user-guide.pdf" download>Руководство пользователя СОД (PDF)</a></li>
-          <li><a href="docs/gip-assistant-presentation.pdf" download>Презентация продукта ГИП-Ассистент (PDF)</a></li>
-          <li><a class="quiet" href="docs/stream-harness-philosophy.pdf" download title="Философия комплекса — PDF, 3 страницы, скачать">Философия комплекса</a></li>
+          <li><a href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a></li>
+          <li><a href="docs/stream-cad-user-guide.pdf" download>Руководство пользователя СОД (PDF, 3,2 МБ)</a></li>
+          <li><a href="docs/gip-assistant-presentation.pdf" download>Презентация продукта ГИП-Ассистент (PDF, 3,4 МБ)</a></li>
+          <li><a class="quiet" href="docs/stream-harness-philosophy.pdf" download title="Философия комплекса — PDF, 3 страницы, скачать">Философия комплекса (PDF, 0,1 МБ)</a></li>
           <li><a href="mailto:info@stream-cad.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%A1%D0%9E%D0%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC-%D0%BA%D0%B0%D0%B4">Поддержка</a></li>
         </ul>
-        <h4 style="margin-top:22px">Реквизиты</h4>
+        <h4 class="mt-22">Реквизиты</h4>
         <p class="req">
           <b>Разработчик: Белов А. В.</b><br>
           E-mail: info@stream-cad.ru
@@ -1323,6 +1421,12 @@ nav.addEventListener('click', (e) => {
     nav.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
   }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !nav.classList.contains('open')) return;
+  nav.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+  burger.focus();
 });
 
 // Появление секций (уважает prefers-reduced-motion через CSS)

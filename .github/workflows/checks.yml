@@ -1,0 +1,54 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  static:
+    name: статика, ссылки, JSON-LD
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Проверить локальные ссылки, якоря и JSON-LD
+        run: python3 scripts/check_links.py --html index.html --root .
+
+  faq-sync:
+    name: FAQ <details> == JSON-LD Question
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Сверить число вопросов в секции s9 и в FAQPage
+        run: python3 scripts/check_faq_sync.py --html index.html --section s9
+
+  no-js:
+    name: страница читаема без JS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Проверить JS-gated скрытие .reveal и класс js в <head>
+        run: python3 scripts/check_no_js.py --html index.html

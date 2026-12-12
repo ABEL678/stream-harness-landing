@@ -19,3 +19,10 @@ GIP-Assistant/
 Thumbs.db
 desktop.ini
 ~$*
+
+# CI и локальные инструменты проверки (скрипты и workflow — в репозиторий)
+node_modules/
+.lighthouseci/
+.pytest_cache/
+__pycache__/
+*.pyc
