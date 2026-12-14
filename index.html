@@ -733,6 +733,12 @@ p.mt-18{margin-top:18px}
 }
 .modal__dialog h2{font-size:22px;padding-right:44px}
 .modal__desc{margin:10px 0 0;color:#B9C4D8;font-size:15px}
+.modal__badge{
+  display:inline-block;margin:0 0 10px;padding:5px 10px;border-radius:999px;
+  background:var(--dev-soft);color:#6B531F;border:1px dashed #D8B96A;
+  font-size:12.5px;font-weight:600;line-height:1;letter-spacing:.02em;
+}
+.modal__badge[hidden]{display:none}
 .modal__close{
   position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:10px;
   border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;
@@ -792,7 +798,7 @@ p.mt-18{margin-top:18px}
       <a href="#s9">Вопросы</a>
     </nav>
     <span class="spacer"></span>
-    <a class="btn btn-primary" href="https://demo.stream-cad.ru">Запросить демонстрацию</a>
+    <a class="btn btn-primary" href="mailto:info@stream-cad.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8" role="button" tabindex="0" aria-haspopup="dialog" data-open-early="demo">Запросить демонстрацию</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
       <span></span><span></span><span></span>
     </button>
@@ -822,7 +828,7 @@ p.mt-18{margin-top:18px}
       </ul>
 
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="https://demo.stream-cad.ru">Запросить демонстрацию комплекта</a>
+        <a class="btn btn-primary btn-lg" href="mailto:info@stream-cad.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8" role="button" tabindex="0" aria-haspopup="dialog" data-open-early="demo">Запросить демонстрацию комплекта</a>
         <a class="btn btn-ghost btn-lg" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a>
       </div>
       <p class="hero-note">Работает в браузере. Отвечаем в рабочие дни.</p>
@@ -974,7 +980,7 @@ p.mt-18{margin-top:18px}
 
       <div class="bridge reveal">
         <p>Узнали свою сцену — покажем, как её закрывает комплект</p>
-        <a class="btn btn-line" href="https://demo.stream-cad.ru">Запросить демонстрацию комплекта</a>
+        <a class="btn btn-line" href="mailto:info@stream-cad.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8" role="button" tabindex="0" aria-haspopup="dialog" data-open-early="demo">Запросить демонстрацию комплекта</a>
       </div>
     </div>
   </section>
@@ -1427,7 +1433,7 @@ p.mt-18{margin-top:18px}
       <h2 id="cta-title">Начните с одного комплекта</h2>
       <p>Покажем, как собирается комплект в Стрим-кад и как выглядит управляющий контур в Ассистент на вашем примере этапа.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="https://demo.stream-cad.ru">Запросить демонстрацию СОД «Стрим-кад»</a>
+        <a class="btn btn-primary btn-lg" href="mailto:info@stream-cad.ru?subject=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8" role="button" tabindex="0" aria-haspopup="dialog" data-open-early="demo">Запросить демонстрацию СОД «Стрим-кад»</a>
         <a class="btn btn-ghost btn-lg" href="mailto:info@stream-cad.ru?subject=%D0%A0%D0%B0%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3A%20%D0%93%D0%98%D0%9F-%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82" role="button" tabindex="0" aria-haspopup="dialog" data-open-early>Запросить ранний доступ: ГИП-Ассистент</a>
       </div>
       <p><span class="status-line">ГИП-Ассистент — в разработке, ранний доступ</span></p>
@@ -1491,6 +1497,7 @@ p.mt-18{margin-top:18px}
   <div class="modal__backdrop" data-modal-close></div>
   <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="early-access-title" aria-describedby="early-access-desc">
     <button type="button" class="modal__close" aria-label="Закрыть форму" data-modal-close>&times;</button>
+    <p class="modal__badge" id="early-access-badge" hidden>Демонстрация</p>
     <h2 id="early-access-title">Ранний доступ: ГИП-Ассистент</h2>
     <p class="modal__desc" id="early-access-desc">Продукт в разработке. Оставьте email — напишем, когда откроем ранний доступ.</p>
     <p class="modal__notice" id="early-access-unavailable" role="status" hidden>Приём заявок пока недоступен: сервис не подключён. Заявка не отправлена — напишите на <a href="mailto:info@stream-cad.ru">info@stream-cad.ru</a>.</p>
@@ -1570,6 +1577,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const emailError = document.getElementById('ea-email-error');
   const statusEl = document.getElementById('early-access-status');
   const unavailableEl = document.getElementById('early-access-unavailable');
+  const modeBadge = document.getElementById('early-access-badge');
   const submitBtn = document.getElementById('early-access-submit');
 
   const API = '/api/early-access/';
@@ -1607,6 +1615,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
   function isValidEmail(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
   }
+
+  // Режим формы: 'early' — ранний доступ (без пометки), 'demo' — заявка на демонстрацию (с пометкой)
+  function setMode(mode) {
+    const demo = mode === 'demo';
+    modal.setAttribute('data-mode', demo ? 'demo' : 'early');
+    if (modeBadge) modeBadge.hidden = !demo;
+  }
+  setMode('early');
 
   // Лимит 1 отправка с email за 5 минут: просроченные метки снимаются
   function pruneRate() {
@@ -1668,6 +1684,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   function openModal(trigger) {
     lastFocused = trigger || document.activeElement;
     openSeq++;
+    setMode(trigger && trigger.getAttribute('data-open-early') === 'demo' ? 'demo' : 'early');
     form.reset();
     clearEmailError();
     setStatus('', '');
@@ -1692,6 +1709,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     form.reset();
     clearEmailError();
     setStatus('', '');
+    setMode('early');
     unavailableEl.hidden = true;
     routeState = 'unknown';
     sending = false;
