@@ -1,0 +1,199 @@
+name: deploy
+
+# Деплой статики лендинга на свой сервер (217.28.221.254).
+# Триггеры: push в main и ручной запуск (workflow_dispatch).
+# Схема: rsync в новый каталог релиза /var/www/releases/stream-harness-landing-<sha>,
+# затем атомарная подмена симлинка /var/www/stream-harness-landing и ротация (последние 5).
+# Подробности, секреты и откат — deploy/README.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Деплой строго последовательный: два одновременных прогона не должны гонять симлинк.
+concurrency:
+  group: deploy-landing
+  cancel-in-progress: false
+
+env:
+  RELEASES_DIR: /var/www/releases
+  LINK_PATH: /var/www/stream-harness-landing
+  RELEASE_PREFIX: stream-harness-landing
+  KEEP_RELEASES: "5"
+  SITE_HOST: landing.stream-cad.ru
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    name: деплой статики на сервер
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Забрать репозиторий
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Подготовить SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST || '217.28.221.254' }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSH_HOSTS: ${{ secrets.SSH_HOSTS }}
+        run: |
+          set -euo pipefail
+
+          missing=""
+          for name in SSH_KEY SSH_USER; do
+            if [ -z "${!name:-}" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Не заданы секреты:$missing (см. deploy/README.md)"
+            exit 1
+          fi
+
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$SSH_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+
+          if [ -n "$SSH_HOSTS" ]; then
+            printf '%s\n' "$SSH_HOSTS" > "$HOME/.ssh/known_hosts"
+            echo "known_hosts: из секрета SSH_HOSTS"
+          else
+            echo "::warning::Секрет SSH_HOSTS не задан — ключ сервера получается через ssh-keyscan без проверки. Задайте SSH_HOSTS (см. deploy/README.md)."
+            ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > "$HOME/.ssh/known_hosts"
+          fi
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          cat >> "$HOME/.ssh/config" <<EOF
+          Host landing-deploy
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            BatchMode yes
+            ServerAliveInterval 30
+          EOF
+          chmod 600 "$HOME/.ssh/config"
+
+          # Проверить, что вход по ключу работает, до начала деплоя.
+          ssh landing-deploy "true"
+          echo "SSH OK: $SSH_USER@$SSH_HOST:$SSH_PORT"
+
+      - name: Загрузить релиз во временный каталог
+        run: |
+          set -euo pipefail
+          release="${RELEASES_DIR}/${RELEASE_PREFIX}-${GITHUB_SHA:0:12}"
+          echo "RELEASE=$release" >> "$GITHUB_ENV"
+          echo "Релиз: $release"
+
+          # Каталоги релизов создаёт владелец публикации (даёт доступ nginx на чтение).
+          ssh landing-deploy "mkdir -p '$RELEASES_DIR'"
+
+          # Публикуется только белый список: страница, статика, 4 PDF из docs/ (на них есть ссылки в index.html).
+          # Всё служебное (.git, .github, .work, .dsh, .expert-routing, node_modules, исходники, отчёты)
+          # в список не входит и дополнительно отсекается --exclude.
+          # --delete чистит каталог релиза при повторной выкладке того же sha;
+          # живую копию он не трогает — симлинк переключится только следующим шагом.
+          rsync -rlpt --delete --chmod=D755,F644 \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.work/' \
+            --exclude='.dsh/' \
+            --exclude='.expert-routing/' \
+            --exclude='node_modules/' \
+            --exclude='.lighthouseci/' \
+            --exclude='*.log' \
+            --exclude='*.tmp' \
+            --exclude='проект/' \
+            --exclude='Онтология продукта/' \
+            --exclude='Stream-cad/' \
+            --exclude='GIP-Assistant/' \
+            --exclude='Презентация/' \
+            --exclude='Руководство пользователя/' \
+            --exclude='ТЗ_*' \
+            --exclude='README.md' \
+            --exclude='DEPLOY.md' \
+            --exclude='deploy/' \
+            --exclude='scripts/' \
+            index.html robots.txt sitemap.xml site.webmanifest og-image.png \
+            icons screenshots docs \
+            "landing-deploy:$release/"
+
+          echo "Файлы релиза загружены"
+
+      - name: Переключить симлинк и почистить старые релизы
+        run: |
+          set -euo pipefail
+          ssh landing-deploy env RELEASE="$RELEASE" LINK="$LINK_PATH" KEEP="$KEEP_RELEASES" \
+            PREFIX="$RELEASE_PREFIX" bash -s <<'REMOTE'
+          set -euo pipefail
+          releases="$(dirname "$RELEASE")"
+
+          test -f "$RELEASE/index.html" || { echo "Нет index.html в $RELEASE" >&2; exit 1; }
+
+          # Цель публикации обязана быть симлинком. Настоящий каталог (ручная выкладка)
+          # не перезаписываем: владелец переносит его сам (deploy/README.md).
+          if [ -e "$LINK" ] && [ ! -L "$LINK" ]; then
+            echo "ОШИБКА: $LINK — не симлинк. Перенесите старый каталог вручную (deploy/README.md)." >&2
+            exit 1
+          fi
+
+          # Атомарная подмена: временный симлинк в том же каталоге + rename(2) через mv -T.
+          tmp_link="${LINK}.new.$$"
+          ln -sfn "$RELEASE" "$tmp_link"
+          mv -Tf "$tmp_link" "$LINK"
+          echo "Симлинк переключён: $LINK -> $(readlink "$LINK")"
+
+          # Ротация: оставить KEEP последних релизов по времени; текущий не удалять никогда.
+          current="$(readlink -f "$LINK")"
+          count=0
+          find "$releases" -mindepth 1 -maxdepth 1 -type d -name "${PREFIX}-*" \
+            -printf '%T@ %p\n' | sort -rn | cut -d' ' -f2- | \
+          while IFS= read -r dir; do
+            count=$((count + 1))
+            if [ "$count" -le "$KEEP" ]; then continue; fi
+            if [ "$dir" = "$current" ]; then continue; fi
+            case "$dir" in
+              "$releases/${PREFIX}-"*) rm -rf -- "$dir"; echo "Удалён старый релиз: $dir" ;;
+            esac
+          done
+
+          echo "Текущий релиз: $current"
+          REMOTE
+
+      - name: Проверить результат
+        run: |
+          set -euo pipefail
+          ssh landing-deploy env LINK="$LINK_PATH" SITE_HOST="$SITE_HOST" bash -s <<'REMOTE'
+          set -euo pipefail
+          echo "Цель симлинка: $(readlink -f "$LINK")"
+          for f in index.html robots.txt sitemap.xml site.webmanifest og-image.png \
+                   icons/favicon.ico screenshots/print-form.png docs/stream-cad-presentation.pdf; do
+            if [ ! -f "$LINK/$f" ]; then echo "НЕТ ФАЙЛА в релизе: $f" >&2; exit 1; fi
+          done
+          echo "Файлы релиза на месте"
+
+          # Проверка nginx до переключения DNS: запрос к 127.0.0.1 с нужным Host.
+          # Если nginx ещё не настроен — предупреждение, деплой не считается упавшим.
+          if command -v curl >/dev/null 2>&1; then
+            code="$(curl -sS -m 10 -o /dev/null -w '%{http_code}' \
+              -H "Host: $SITE_HOST" http://127.0.0.1/ || echo 000)"
+            echo "curl -H \"Host: $SITE_HOST\" http://127.0.0.1/ -> HTTP $code"
+            if [ "$code" != "200" ]; then
+              echo "::warning::nginx не отдаёт $SITE_HOST с этого сервера (HTTP $code). Проверьте походный конфиг по deploy/README.md."
+            fi
+          else
+            echo "curl не установлен — HTTP-проверка пропущена"
+          fi
+          REMOTE
