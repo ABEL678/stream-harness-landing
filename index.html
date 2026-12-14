@@ -747,6 +747,7 @@ p.mt-18{margin-top:18px}
 }
 .modal__close:hover{border-color:rgba(255,255,255,.6)}
 .field{margin-top:18px}
+.field[hidden]{display:none}
 .field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
 .field__opt{font-weight:400;color:#9AA7BD;font-size:13px}
 .field__req{color:var(--gold)}
@@ -1511,6 +1512,11 @@ p.mt-18{margin-top:18px}
         <input id="ea-email" name="email" type="email" required autocomplete="email" inputmode="email" aria-describedby="ea-email-error">
         <p class="field__error" id="ea-email-error" hidden></p>
       </div>
+      <div class="field" id="early-access-company-field" hidden>
+        <label for="early-access-company">Компания <span class="field__req">*</span></label>
+        <input id="early-access-company" name="company" type="text" maxlength="255" autocomplete="organization" aria-describedby="early-access-company-error">
+        <p class="field__error" id="early-access-company-error" hidden></p>
+      </div>
       <div class="field">
         <label for="ea-comment">Комментарий <span class="field__opt">— необязательно</span></label>
         <textarea id="ea-comment" name="comment" rows="3" maxlength="2000"></textarea>
@@ -1575,6 +1581,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const commentInput = document.getElementById('ea-comment');
   const hpInput = document.getElementById('ea-hp');
   const emailError = document.getElementById('ea-email-error');
+  const companyField = document.getElementById('early-access-company-field');
+  const companyInput = document.getElementById('early-access-company');
+  const companyError = document.getElementById('early-access-company-error');
   const statusEl = document.getElementById('early-access-status');
   const unavailableEl = document.getElementById('early-access-unavailable');
   const modeBadge = document.getElementById('early-access-badge');
@@ -1590,6 +1599,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   let routeState = 'unknown';                 // unknown | checking | ok | down
   let checkAbort = null;
   let openSeq = 0;
+  let currentMode = 'early';                  // early | demo
 
   function setStatus(text, kind) {
     statusEl.textContent = text || '';
@@ -1612,6 +1622,18 @@ document.getElementById('year').textContent = new Date().getFullYear();
     emailInput.setAttribute('aria-invalid', 'true');
   }
 
+  function clearCompanyError() {
+    companyError.textContent = '';
+    companyError.hidden = true;
+    companyInput.removeAttribute('aria-invalid');
+  }
+
+  function showCompanyError(text) {
+    companyError.textContent = text;
+    companyError.hidden = false;
+    companyInput.setAttribute('aria-invalid', 'true');
+  }
+
   function isValidEmail(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
   }
@@ -1619,8 +1641,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
   // Режим формы: 'early' — ранний доступ (без пометки), 'demo' — заявка на демонстрацию (с пометкой)
   function setMode(mode) {
     const demo = mode === 'demo';
+    currentMode = demo ? 'demo' : 'early';
     modal.setAttribute('data-mode', demo ? 'demo' : 'early');
     if (modeBadge) modeBadge.hidden = !demo;
+    if (companyField) companyField.hidden = !demo;
+    if (companyInput) {
+      companyInput.required = demo;
+      companyInput.value = '';
+    }
+    clearCompanyError();
   }
   setMode('early');
 
@@ -1761,10 +1790,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (emailInput.getAttribute('aria-invalid') === 'true') clearEmailError();
   });
 
+  companyInput.addEventListener('input', function () {
+    if (companyInput.getAttribute('aria-invalid') === 'true') clearCompanyError();
+  });
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (sending || routeState !== 'ok') return;
     clearEmailError();
+    clearCompanyError();
 
     const email = emailInput.value.trim();
     if (!email) {
@@ -1775,6 +1809,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (!isValidEmail(email)) {
       showEmailError('Проверьте формат email: например, name@example.ru.');
       emailInput.focus();
+      return;
+    }
+
+    const mode = currentMode;
+    const company = companyInput.value.trim();
+    if (mode === 'demo' && !company) {
+      showCompanyError('Укажите название компании — на него отправим доступ.');
+      companyInput.focus();
       return;
     }
 
@@ -1791,6 +1833,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
       comment: commentInput.value.trim(),
       hp: hpInput.value
     };
+    if (mode === 'demo') payload.company = company;
+    payload.kind = mode;
 
     sending = true;
     setStatus('Отправляем заявку…', '');
@@ -1804,7 +1848,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
       });
       if (res.ok) {
         try { localStorage.setItem(rateKey, String(Date.now())); } catch (err) { /* без localStorage */ }
-        setStatus('Заявка принята. Ответим на указанный email', 'success');
+        setStatus(mode === 'demo'
+          ? 'Доступ создан. Логин и пароль отправлены на указанный email'
+          : 'Заявка принята. Ответим на указанный email', 'success');
+      } else if (res.status === 409) {
+        let data = null;
+        try { data = await res.json(); } catch (err) { data = null; }
+        if (data && data.code === 'email_exists') {
+          setStatus('Этот email уже зарегистрирован. Войдите или напишите на info@stream-cad.ru', 'error');
+        } else {
+          setStatus('Не удалось отправить заявку (код ' + res.status + '). Попробуйте позже — введённые данные сохранены.', 'error');
+        }
       } else if (res.status === 429) {
         setStatus('Слишком много заявок подряд. Подождите пару минут и попробуйте снова — введённые данные сохранены.', 'error');
       } else {
