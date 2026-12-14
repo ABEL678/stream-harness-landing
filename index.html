@@ -1587,6 +1587,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const statusEl = document.getElementById('early-access-status');
   const unavailableEl = document.getElementById('early-access-unavailable');
   const modeBadge = document.getElementById('early-access-badge');
+  const titleEl = document.getElementById('early-access-title');
+  const descEl = document.getElementById('early-access-desc');
   const submitBtn = document.getElementById('early-access-submit');
 
   const API = '/api/early-access/';
@@ -1644,6 +1646,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
     currentMode = demo ? 'demo' : 'early';
     modal.setAttribute('data-mode', demo ? 'demo' : 'early');
     if (modeBadge) modeBadge.hidden = !demo;
+    if (titleEl) titleEl.textContent = demo ? 'Демонстрация СОД «Стрим-кад»' : 'Ранний доступ: ГИП-Ассистент';
+    if (descEl) descEl.textContent = demo
+      ? 'Оставьте email и название компании — пришлём логин и пароль для входа в демо-версию. Доступ — 30 дней.'
+      : 'Продукт в разработке. Оставьте email — напишем, когда откроем ранний доступ.';
     if (companyField) companyField.hidden = !demo;
     if (companyInput) {
       companyInput.required = demo;
