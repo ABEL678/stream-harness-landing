@@ -720,6 +720,57 @@ footer h4.mt-22{margin-top:22px}
 p.mt-10{margin-top:10px}
 p.mt-12{margin-top:12px}
 p.mt-18{margin-top:18px}
+
+/* ===== Модальная форма «Ранний доступ» (один экземпляр на страницу) ===== */
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal[hidden]{display:none}
+.modal__backdrop{position:absolute;inset:0;background:rgba(9,16,29,.72);backdrop-filter:blur(3px)}
+.modal__dialog{
+  position:relative;width:100%;max-width:520px;max-height:calc(100vh - 48px);overflow-y:auto;
+  background:var(--header);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:16px;
+  box-shadow:0 24px 70px rgba(3,10,25,.6);padding:30px 30px 28px;
+  scrollbar-color:rgba(255,255,255,.35) transparent;scrollbar-width:thin;
+}
+.modal__dialog h2{font-size:22px;padding-right:44px}
+.modal__desc{margin:10px 0 0;color:#B9C4D8;font-size:15px}
+.modal__close{
+  position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;
+  font-size:22px;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.modal__close:hover{border-color:rgba(255,255,255,.6)}
+.field{margin-top:18px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.field__opt{font-weight:400;color:#9AA7BD;font-size:13px}
+.field__req{color:var(--gold)}
+.field input,.field textarea{
+  width:100%;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);color:#fff;
+  font:15px/1.45 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.field textarea{resize:vertical;min-height:88px}
+.field input[aria-invalid="true"]{border-color:#F08A7A}
+.field__error{margin:7px 0 0;color:#FFB3A7;font-size:13.5px}
+.modal__notice{
+  margin:16px 0 0;padding:11px 14px;border-radius:10px;
+  background:var(--dev-soft);color:#5A4718;font-size:14px;
+}
+.modal__notice a{color:#24408F;text-decoration:underline}
+.modal__status{margin:14px 0 0;font-size:14px;color:#B9C4D8}
+.modal__status.is-error{color:#FFB3A7}
+.modal__status.is-success{color:#A8DDB5}
+.modal__submit{margin-top:16px;width:100%}
+.modal__submit[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+/* Honeypot: вне видимой области и вне порядка табуляции */
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+@media (max-width:560px){
+  .modal{padding:12px}
+  .modal__dialog{padding:24px 20px 20px;max-height:calc(100vh - 24px);border-radius:14px}
+  .modal__dialog h2{font-size:20px}
+  .modal__close{top:10px;right:10px}
+}
 </style>
 </head>
 <body>
@@ -741,7 +792,7 @@ p.mt-18{margin-top:18px}
       <a href="#s9">Вопросы</a>
     </nav>
     <span class="spacer"></span>
-    <a class="btn btn-primary" href="mailto:info@stream-cad.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0">Запросить демонстрацию</a>
+    <a class="btn btn-primary" href="https://demo.stream-cad.ru">Запросить демонстрацию</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню">
       <span></span><span></span><span></span>
     </button>
@@ -771,7 +822,7 @@ p.mt-18{margin-top:18px}
       </ul>
 
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="mailto:info@stream-cad.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0">Запросить демонстрацию комплекта</a>
+        <a class="btn btn-primary btn-lg" href="https://demo.stream-cad.ru">Запросить демонстрацию комплекта</a>
         <a class="btn btn-ghost btn-lg" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a>
       </div>
       <p class="hero-note">Работает в браузере. Отвечаем в рабочие дни.</p>
@@ -923,7 +974,7 @@ p.mt-18{margin-top:18px}
 
       <div class="bridge reveal">
         <p>Узнали свою сцену — покажем, как её закрывает комплект</p>
-        <a class="btn btn-line" href="mailto:info@stream-cad.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0">Запросить демонстрацию комплекта</a>
+        <a class="btn btn-line" href="https://demo.stream-cad.ru">Запросить демонстрацию комплекта</a>
       </div>
     </div>
   </section>
@@ -1162,7 +1213,7 @@ p.mt-18{margin-top:18px}
       </article>
 
       <div class="doc-actions reveal">
-        <a class="btn btn-primary" href="mailto:info@stream-cad.ru?subject=%D0%A0%D0%B0%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3A%20%D0%93%D0%98%D0%9F-%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82">Запросить ранний доступ</a>
+        <a class="btn btn-primary" role="button" tabindex="0" aria-haspopup="dialog" data-open-early>Запросить ранний доступ</a>
       </div>
     </div>
   </section>
@@ -1376,15 +1427,15 @@ p.mt-18{margin-top:18px}
       <h2 id="cta-title">Начните с одного комплекта</h2>
       <p>Покажем, как собирается комплект в Стрим-кад и как выглядит управляющий контур в Ассистент на вашем примере этапа.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="mailto:info@stream-cad.ru?subject=%D0%94%D0%B5%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0">Запросить демонстрацию СОД «Стрим-кад»</a>
-        <a class="btn btn-ghost btn-lg" href="mailto:info@stream-cad.ru?subject=%D0%A0%D0%B0%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3A%20%D0%93%D0%98%D0%9F-%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82">Запросить ранний доступ: ГИП-Ассистент</a>
+        <a class="btn btn-primary btn-lg" href="https://demo.stream-cad.ru">Запросить демонстрацию СОД «Стрим-кад»</a>
+        <a class="btn btn-ghost btn-lg" role="button" tabindex="0" aria-haspopup="dialog" data-open-early>Запросить ранний доступ: ГИП-Ассистент</a>
       </div>
       <p><span class="status-line">ГИП-Ассистент — в разработке, ранний доступ</span></p>
       <div class="docs">
         <a class="doc-link" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a>
         <a class="doc-link" href="docs/gip-assistant-presentation.pdf" download>Презентация продукта ГИП-Ассистент (PDF, 3,4 МБ)</a>
       </div>
-      <small>Отвечаем в рабочие дни. Форм и регистрации нет: только письмо или файл.</small>
+      <small>Отвечаем в рабочие дни. Демо Стрим-када — онлайн, без установки. По ГИП-Ассистенту — заявка через форму.</small>
     </div>
   </section>
 </main>
@@ -1435,6 +1486,38 @@ p.mt-18{margin-top:18px}
   </div>
 </footer>
 
+<!-- ================= Модальная форма раннего доступа (один экземпляр) ================= -->
+<div class="modal" id="early-access-modal" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="early-access-title" aria-describedby="early-access-desc">
+    <button type="button" class="modal__close" aria-label="Закрыть форму" data-modal-close>&times;</button>
+    <h2 id="early-access-title">Ранний доступ: ГИП-Ассистент</h2>
+    <p class="modal__desc" id="early-access-desc">Продукт в разработке. Оставьте email — напишем, когда откроем ранний доступ.</p>
+    <p class="modal__notice" id="early-access-unavailable" role="status" hidden>Приём заявок пока недоступен: сервис не подключён. Заявка не отправлена — напишите на <a href="mailto:info@stream-cad.ru">info@stream-cad.ru</a>.</p>
+    <form id="early-access-form" novalidate>
+      <div class="field">
+        <label for="ea-name">Имя <span class="field__opt">— необязательно</span></label>
+        <input id="ea-name" name="name" type="text" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="ea-email">Email <span class="field__req">*</span></label>
+        <input id="ea-email" name="email" type="email" required autocomplete="email" inputmode="email" aria-describedby="ea-email-error">
+        <p class="field__error" id="ea-email-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="ea-comment">Комментарий <span class="field__opt">— необязательно</span></label>
+        <textarea id="ea-comment" name="comment" rows="3" maxlength="2000"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="ea-hp">Не заполняйте это поле</label>
+        <input id="ea-hp" name="hp" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="modal__status" id="early-access-status" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn btn-primary modal__submit" id="early-access-submit">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
 <script>
 // Хедер: тень при скролле
 const topbar = document.getElementById('topbar');
@@ -1472,6 +1555,251 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
 // Год в футере
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// ===== Модальная форма раннего доступа (один экземпляр на страницу) =====
+(function () {
+  const modal = document.getElementById('early-access-modal');
+  if (!modal) return;
+
+  const dialog = modal.querySelector('.modal__dialog');
+  const form = document.getElementById('early-access-form');
+  const nameInput = document.getElementById('ea-name');
+  const emailInput = document.getElementById('ea-email');
+  const commentInput = document.getElementById('ea-comment');
+  const hpInput = document.getElementById('ea-hp');
+  const emailError = document.getElementById('ea-email-error');
+  const statusEl = document.getElementById('early-access-status');
+  const unavailableEl = document.getElementById('early-access-unavailable');
+  const submitBtn = document.getElementById('early-access-submit');
+
+  const API = '/api/early-access/';
+  const RATE_PREFIX = 'early-access-sent:';   // ключ: early-access-sent:<email>, значение: метка времени (мс)
+  const RATE_WINDOW = 5 * 60 * 1000;          // не более 1 успешной отправки с email за 5 минут
+
+  let lastFocused = null;
+  let scrollPrev = null;
+  let sending = false;
+  let routeState = 'unknown';                 // unknown | checking | ok | down
+  let checkAbort = null;
+  let openSeq = 0;
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text || '';
+    statusEl.className = 'modal__status' + (kind ? ' is-' + kind : '');
+  }
+
+  function setSubmitEnabled() {
+    submitBtn.disabled = sending || routeState !== 'ok';
+  }
+
+  function clearEmailError() {
+    emailError.textContent = '';
+    emailError.hidden = true;
+    emailInput.removeAttribute('aria-invalid');
+  }
+
+  function showEmailError(text) {
+    emailError.textContent = text;
+    emailError.hidden = false;
+    emailInput.setAttribute('aria-invalid', 'true');
+  }
+
+  function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  }
+
+  // Лимит 1 отправка с email за 5 минут: просроченные метки снимаются
+  function pruneRate() {
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const key = localStorage.key(i);
+        if (key && key.indexOf(RATE_PREFIX) === 0) {
+          const ts = Number(localStorage.getItem(key));
+          if (!ts || Date.now() - ts >= RATE_WINDOW) localStorage.removeItem(key);
+        }
+      }
+    } catch (err) { /* localStorage недоступен — работаем без лимита */ }
+  }
+
+  function rateRemaining(emailKey) {
+    try {
+      const ts = Number(localStorage.getItem(emailKey));
+      if (!ts) return 0;
+      const left = RATE_WINDOW - (Date.now() - ts);
+      if (left <= 0) { localStorage.removeItem(emailKey); return 0; }
+      return left;
+    } catch (err) { return 0; }
+  }
+
+  function applyRouteState() {
+    if (routeState === 'down') {
+      unavailableEl.hidden = false;
+      setStatus('', '');
+    } else if (routeState === 'ok') {
+      unavailableEl.hidden = true;
+      setStatus('', '');
+    } else {
+      unavailableEl.hidden = true;
+    }
+    setSubmitEnabled();
+  }
+
+  // Лёгкая проверка маршрута при открытии: 200/405 = маршрут есть; 404/сеть/5xx = недоступен
+  function checkRoute(seq) {
+    if (checkAbort) checkAbort.abort();
+    checkAbort = new AbortController();
+    routeState = 'checking';
+    unavailableEl.hidden = true;
+    setSubmitEnabled();
+    setStatus('Проверяем доступность приёма заявок…', '');
+    fetch(API, { method: 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store', signal: checkAbort.signal })
+      .then(function (res) {
+        if (seq !== openSeq || modal.hidden) return;
+        routeState = (res.status === 404 || res.status >= 500) ? 'down' : 'ok';
+        applyRouteState();
+      })
+      .catch(function () {
+        if (seq !== openSeq || modal.hidden) return;
+        routeState = 'down';
+        applyRouteState();
+      });
+  }
+
+  function openModal(trigger) {
+    lastFocused = trigger || document.activeElement;
+    openSeq++;
+    form.reset();
+    clearEmailError();
+    setStatus('', '');
+    pruneRate();
+    unavailableEl.hidden = true;
+    routeState = 'unknown';
+    modal.hidden = false;
+    // Остановка прокрутки фона без классов-хуков
+    scrollPrev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    emailInput.focus();
+    checkRoute(openSeq);
+  }
+
+  function closeModal() {
+    if (modal.hidden) return;
+    openSeq++;
+    if (checkAbort) { checkAbort.abort(); checkAbort = null; }
+    modal.hidden = true;
+    document.body.style.overflow = scrollPrev || '';
+    scrollPrev = null;
+    form.reset();
+    clearEmailError();
+    setStatus('', '');
+    unavailableEl.hidden = true;
+    routeState = 'unknown';
+    sending = false;
+    setSubmitEnabled();
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  document.querySelectorAll('[data-open-early]').forEach(function (trigger) {
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      openModal(trigger);
+    });
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(trigger);
+      }
+    });
+  });
+
+  modal.addEventListener('click', function (e) {
+    if (e.target.closest('[data-modal-close]')) closeModal();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') {
+      closeModal();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const items = dialog.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]');
+    const list = Array.prototype.filter.call(items, function (el) {
+      return el.getAttribute('tabindex') !== '-1' && el.offsetParent !== null;
+    });
+    if (!list.length) return;
+    const first = list[0];
+    const last = list[list.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  emailInput.addEventListener('input', function () {
+    if (emailInput.getAttribute('aria-invalid') === 'true') clearEmailError();
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (sending || routeState !== 'ok') return;
+    clearEmailError();
+
+    const email = emailInput.value.trim();
+    if (!email) {
+      showEmailError('Укажите email — на него придёт ответ.');
+      emailInput.focus();
+      return;
+    }
+    if (!isValidEmail(email)) {
+      showEmailError('Проверьте формат email: например, name@example.ru.');
+      emailInput.focus();
+      return;
+    }
+
+    const rateKey = RATE_PREFIX + email.toLowerCase();
+    const left = rateRemaining(rateKey);
+    if (left > 0) {
+      setStatus('Заявка с этого email уже отправлена. Отправить её повторно можно через ' + Math.ceil(left / 60000) + ' мин.', 'error');
+      return;
+    }
+
+    const payload = {
+      name: nameInput.value.trim(),
+      email: email,
+      comment: commentInput.value.trim(),
+      hp: hpInput.value
+    };
+
+    sending = true;
+    setStatus('Отправляем заявку…', '');
+    setSubmitEnabled();
+
+    try {
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        try { localStorage.setItem(rateKey, String(Date.now())); } catch (err) { /* без localStorage */ }
+        setStatus('Заявка принята. Ответим на указанный email', 'success');
+      } else if (res.status === 429) {
+        setStatus('Слишком много заявок подряд. Подождите пару минут и попробуйте снова — введённые данные сохранены.', 'error');
+      } else {
+        setStatus('Не удалось отправить заявку (код ' + res.status + '). Попробуйте позже — введённые данные сохранены.', 'error');
+      }
+    } catch (err) {
+      setStatus('Не удалось отправить заявку: проверьте соединение и попробуйте ещё раз. Введённые данные сохранены.', 'error');
+    } finally {
+      sending = false;
+      setSubmitEnabled();
+    }
+  });
+})();
 </script>
 </body>
 </html>
