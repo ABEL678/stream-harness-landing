@@ -889,6 +889,44 @@ p.mt-18{margin-top:18px}
   .inst-traffic li{padding:9px 12px}
   .inst-card{padding:16px}
 }
+/* ===== R03: ИИ-контур среды в S4 и целевое звено в S7 ===== */
+.ai-contour{margin-top:36px;padding:clamp(20px,3vw,32px);border:1px solid #C6D2F5;border-radius:var(--r);background:#F3F7FF}
+.ai-contour-head{margin-bottom:18px}
+.ai-contour .num{
+  margin:0;font:600 12.5px/1.3 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.14em;color:#24408F;
+}
+.ai-contour h3{margin:10px 0 0;font-size:clamp(20px,2.4vw,25px)}
+.ai-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ai-card{
+  min-width:0;padding:20px 22px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);box-shadow:var(--shadow-2);
+}
+.ai-card-ok{border-top:3px solid var(--ok)}
+.ai-card-dev{border:1px dashed #D8B96A;border-top:3px solid #D8B96A;background:#FFFCF6}
+.ai-card h4{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.ai-card p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.ai-card .ai-state{margin:0 0 10px}
+.ai-contour .ai-note{
+  margin:16px 0 0;padding:12px 16px;border-radius:10px;border:1px solid #C6D2F5;
+  background:var(--surface);color:#1E356F;font-size:14.5px;line-height:1.55;
+}
+.ai-contour .ai-note b{color:var(--ink)}
+.role-link{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:24px 0 0;
+  padding:16px 20px;border:1px dashed #D8B96A;border-radius:12px;background:#FFFCF6;
+  color:#4A3A12;font-size:15.5px;line-height:1.55;
+}
+.role-link b{color:var(--ink);font-weight:600}
+.role-link .badge{flex:none}
+@media (max-width:760px){
+  .ai-cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .ai-contour{padding:18px 14px}
+  .ai-card{padding:16px}
+  .role-link{padding:14px 16px;align-items:flex-start}
+}
 .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 @media (max-width:560px){
   .modal{padding:12px}
@@ -1224,6 +1262,26 @@ p.mt-18{margin-top:18px}
         </div>
       </article>
 
+      <article class="ai-contour reveal" aria-labelledby="s4-ai-title">
+        <div class="ai-contour-head">
+          <p class="num">ИИ-КОНТУР СРЕДЫ</p>
+          <h3 id="s4-ai-title">ИИ в СОД: что уже работает, а что в разработке</h3>
+        </div>
+        <div class="ai-cols">
+          <div class="ai-card ai-card-ok">
+            <p class="ai-state"><span class="badge badge-ok">Реализовано</span></p>
+            <h4>ИИ-поиск и справки с источниками</h4>
+            <p>ИИ-поиск по документации проекта и базе знаний — реализован: ответ с указанием документа и листа, история запросов, отчёты ГИПу. Это факт сегодняшнего СОД «Стрим-кад».</p>
+          </div>
+          <div class="ai-card ai-card-dev">
+            <p class="ai-state"><span class="badge badge-dev">В разработке</span></p>
+            <h4>Сверка замечаний</h4>
+            <p>Первое публично заявляемое умение института ИИ-агентов. Целевой процесс: реестр замечаний и исправленная версия → кандидат машинного статуса с дословной цитатой → независимый пересмотр → решение человека. Проект ТЗ-МИ.1 §8; в коде и интерфейсе отсутствует.</p>
+          </div>
+        </div>
+        <p class="ai-note"><b>Не путать с автоматическим нормоконтролем.</b> Сверка замечаний не выносит вердикт «норма соблюдена» и не заменяет нормоконтроль организации. Автоматический нормоконтроль не выполняется.</p>
+      </article>
+
       <div class="doc-actions reveal">
         <a class="btn btn-line" href="docs/stream-cad-user-guide.pdf" download>Руководство пользователя СОД (PDF, 3,2 МБ)</a>
         <a class="btn btn-line" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a>
@@ -1240,7 +1298,7 @@ p.mt-18{margin-top:18px}
 <p>Ключевая функция продукта: помощь в том, чтобы вести проект к цели, а не только смотреть на готовность комплекта. При этом действует то же правило, что и в контуре управления: нет интерфейса — нет функции (для ИТ-специалиста: нет UI — нет функции).</p>
       </div>
 
-      <p class="dev-plate reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="#8A6D2F" stroke-width="1.8"/><path d="M9 5.4v4.2M9 12.4v.8" stroke="#8A6D2F" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ранний доступ: функционал проектируется, публичного приложения нет. О раннем доступе — письмом.</span></p>
+      <p class="dev-plate reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="#8A6D2F" stroke-width="1.8"/><path d="M9 5.4v4.2M9 12.4v.8" stroke="#8A6D2F" stroke-width="1.8" stroke-linecap="round"/></svg><span>ГИП-Ассистент — в разработке: функционал проектируется, публичного приложения нет; сроки не объявляются.</span></p>
 
       <article class="feature reveal s5-first">
         <div class="feature-copy">
@@ -1290,7 +1348,7 @@ p.mt-18{margin-top:18px}
             <!-- recon: Ж2 -->
             <li>загрузку исполнителей и дисциплин — где люди перегружены;</li>
             <!-- recon: Г2 -->
-            <li>риски проекта: просрочки запросов информации, отставание от плана, перегрузка исполнителей, блокирующие замечания — по каждому ИИ-помощник может предложить черновик решения;</li>
+            <li>риски проекта: просрочки запросов информации, отставание от плана, перегрузка исполнителей, блокирующие замечания — по каждому в целевом звене профильный ИИ-агент готовит черновик решения, цитаты и след; утверждает ГИП. Это целевое звено, в разработке;</li>
             <li>скорость и burn-up этапа как основание для решения.</li>
           </ul>
           <!-- recon: Ж2 -->
@@ -1326,8 +1384,9 @@ p.mt-18{margin-top:18px}
           <h3>Контур ИИ</h3>
           <p><b>Как готовится контекст и зачем.</b> Данные проекта приводятся к общему виду, проверяются, отбираются по проекту и превращаются в подготовленный контекст — поэтому предложение опирается на конкретный документ и лист, а не на общие представления модели.</p>
           <p><b>Какая модель.</b> По умолчанию — локальная модель на своём сервере: данные проекта не покидают сервер. Внешняя модель — только при разрешённом уровне безопасности данных проекта.</p>
-          <p><b>Светофор данных.</b> Чем чувствительнее проект, тем уже круг моделей; для самого чувствительного уровня внешняя модель не используется.</p>
-          <p><b>Человек в контуре.</b> ИИ предлагает — ГИП утверждает. Проверки с точным ответом считаются правилами, а не моделью, поэтому результат одинаков при повторе. Ни одно замечание не попадает в реестр без подтверждения человеком. Помощник читает документы проекта через инструменты анализа и находит логические связи — например, радиатор в разделе ОВ означает, что разделу ЭОМ нужно задание; результат — черновики, которые утверждает ГИП.</p><!-- recon: Л1 -->
+          <p><b>Светофор данных.</b> Зелёный — локальная модель всегда, внешняя допустима; жёлтый — внешняя только после обезличивания; красный — только локальная. Чем чувствительнее проект, тем уже круг моделей; для самого чувствительного уровня внешняя модель не используется.</p>
+          <p><b>Человек в контуре.</b> ИИ предлагает — ГИП утверждает. Предложение — не действие: черновик, который готовит агент, становится действием только после решения человека. Проверки с точным ответом считаются правилами, а не моделью, поэтому результат одинаков при повторе. Ни одно замечание не попадает в реестр без подтверждения человеком.</p><!-- recon: Л1 -->
+          <p><b>Целевые звенья ГИПа (в разработке).</b> В целевой архитектуре у ГИПа есть профильные ИИ-агенты — звенья: агент готовит черновик, цитаты и след, ГИП утверждает. Это целевое положение проекта ТЗ-МИ.1; в продукте — в разработке. Публичного приложения нет, агентские помощники сегодня не заявляются доступными.</p>
         </div>
       </article>
 
@@ -1627,6 +1686,7 @@ p.mt-18{margin-top:18px}
           <p class="result">Видит задания, версии с причиной изменения и сроки — с адресатом и сроком по каждому замечанию.</p>
         </article>
       </div>
+      <p class="role-link reveal"><span class="badge badge-dev">Целевая модель · в разработке</span><span><b>В звене (целевая модель):</b> человек видит черновик и цитаты агента и утверждает итог. Институт ИИ-агентов — в разработке (проект ТЗ-МИ.1).</span></p>
     </div>
   </section>
 
