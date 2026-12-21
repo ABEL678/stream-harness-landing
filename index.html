@@ -122,6 +122,21 @@
           "@type": "Question",
           "name": "Как получить доступ?",
           "acceptedAnswer": { "@type": "Answer", "text": "Напишите на info@stream-cad.ru — покажем работу на демонстрационном комплекте и ответим на вопросы по вашему процессу." }
+        },
+        {
+          "@type": "Question",
+          "name": "ИИ заменит инженеров?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Нет. Звено — это человек-специалист и профильный ИИ-агент: агент готовит черновик, цитаты и след, а решение и подпись остаются за человеком. Институт ИИ-агентов — в разработке." }
+        },
+        {
+          "@type": "Question",
+          "name": "Где работают модели?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Только облачные провайдеры РФ и локальные открытые модели на оборудовании организации. Режим выбирает светофор данных: зелёный — локальная модель всегда, внешняя допустима; жёлтый — внешняя только после обезличивания; красный — только локальная. Институт ИИ-агентов — в разработке." }
+        },
+        {
+          "@type": "Question",
+          "name": "Что такое звено и бригада?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Звено — человек-специалист и профильный ИИ-агент одного раздела; человек решает, утверждает и подписывает. Бригада — несколько людей и ИИ-агентов одной задачи; её координатор — диспетчер: маршрут, стыки, сроки и свод статусов. Институт ИИ-агентов — в разработке." }
         }
       ]
     }
@@ -927,6 +942,8 @@ p.mt-18{margin-top:18px}
   .ai-card{padding:16px}
   .role-link{padding:14px 16px;align-items:flex-start}
 }
+/* ===== R04: примечание к антиобъёму S8 ===== */
+.scope-note{margin:18px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink-3)}
 .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 @media (max-width:560px){
   .modal{padding:12px}
@@ -1696,18 +1713,25 @@ p.mt-18{margin-top:18px}
       <div class="section-head reveal">
         <span class="kicker">Границы</span>
         <h2 id="s8-title">Что комплекс не делает</h2>
-        <p>Честные границы объёма: их полезно знать до внедрения, а не после.</p>
+        <p>Честные границы объёма — для обоих продуктов и для целевого института ИИ-агентов. Их полезно знать до внедрения, а не после.</p>
       </div>
 
       <ul class="scope">
-        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не подписывает документы электронной подписью.</b> Подписи остаются вне системы.</span></li>
-        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не открывает DWG, DXF, IFC и RVT.</b> Просмотр и сравнение — PDF.</span></li>
-        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не выполняет нормоконтроль автоматически.</b> Проверка остаётся за нормоконтролем организации.</span></li>
-        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не принимает инженерных решений за человека.</b> Система предлагает — ГИП решает.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не заменяет ГИПа и инженера и не принимает инженерных решений за человека.</b> Система предлагает — человек решает; решение и подпись остаются за человеком. Институт ИИ-агентов работает только в звене «человек и агент» и не является заменой специалисту.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не выпускает документацию автоматически и не подписывает её за человека.</b> Электронная подпись остаётся вне системы; автоматический выпуск, автоматическая подпись и автоматические ответы заказчику не выполняются.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не подменяет нормоконтроль и не выносит вердикт «норма соблюдена».</b> Автоматический нормоконтроль не выполняется: проверка остаётся за нормоконтролем организации.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не ведёт автономное проектирование и расчёты.</b> «ИИ, который проектирует сам», без человека в звене, — не про этот комплекс: инженерные расчёты и проектное суждение остаются за специалистом.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не «одна кнопка» и не автономный отдел ИИ.</b> Рутина берётся по скиллам, но комплекс не проектирует и не выпускает комплект полностью автоматически: содержание решения и подпись остаются за человеком.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не открывает DWG, DXF, IFC и RVT и не пишет в продуктивные CAD/BIM.</b> Просмотр и сравнение — PDF. Запись в продуктивные DWG, Revit или IFC без dry-run не входит; работа с CAD/BIM в перспективе — только dry-run на копии файла, чертежи остаются кандидатами на проверку.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не работает без следа решений.</b> Решения без реализационного следа не поддерживаются; BI — только на данных слоя приёма; дубли событийных уведомлений не создаются.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Агенты не утверждают статусы и вердикты.</b> Машинный статус — не вердикт: статусы замечаний и вердикт А/В/С/И меняет человек или детерминированный сервис. Агент не меняет их за человека и не подменяет.</span></li>
         <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не заменяет приёмку и экспертизу.</b> Контрольные точки (вехи) проекта не отменяются.</span></li>
-        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не ведёт общую базу данных двух продуктов.</b> Стрим-кад и Ассистент имеют свои базы, связь — каналами обмена. Общее объектное хранилище (S3) файлов общей базой не становится: файл лежит там один раз, а ссылки на него в каждой базе свои.</span></li>
-        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не платформа и не экосистема.</b> Это два продукта одной проектной организации, а не конструктор из блоков, из которых собирают что угодно.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не ведёт общую базу данных двух продуктов и не является файловым хранилищем общего назначения, бюджетной или календарной системой заказчика.</b> У Стрим-кад и Ассистент свои базы, связь — каналами обмена. Общее объектное хранилище (S3) — целевой контур, в разработке; файловым хранилищем общего назначения оно не становится.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не третий продукт, не платформа и не экосистема.</b> Это два продукта одной проектной организации, а не конструктор из блоков. Институт ИИ-агентов — штат внутри двух контуров, а не отдельная платформа.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Не предназначен для материалов с грифом «гостайна» и не выполняет RAG по ГОСТ/СП в SaaS-контуре.</b> В MVP — только внутренние документы организации; RAG по нормативной базе ГОСТ/СП — on-premise-опция.</span></li>
+        <li class="reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>MCP — не точка входа внешних агентов в СОД.</b> Это внутренний инструментальный контур института с allowlist, в разработке. Для CAD/BIM — сначала dry-run на копии файла, без записи в продуктивный проект.</span></li>
       </ul>
+      <p class="scope-note reveal">Границы института ИИ-агентов относятся к целевой архитектуре (проект ТЗ-МИ.1; в разработке): сегодня институт в коде и интерфейсе не реализован.</p>
     </div>
   </section>
 
@@ -1758,6 +1782,18 @@ p.mt-18{margin-top:18px}
         <details>
           <summary>Как получить доступ?<span class="plus" aria-hidden="true"></span></summary>
           <p class="answer">Напишите на <a href="mailto:info@stream-cad.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%A1%D0%9E%D0%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC-%D0%BA%D0%B0%D0%B4">info@stream-cad.ru</a> — покажем работу на демонстрационном комплекте и ответим на вопросы по вашему процессу.</p>
+        </details>
+        <details>
+          <summary>ИИ заменит инженеров?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Нет. Звено — это человек-специалист и профильный ИИ-агент: агент готовит черновик, цитаты и след, а решение и подпись остаются за человеком. Институт ИИ-агентов — в разработке.</p>
+        </details>
+        <details>
+          <summary>Где работают модели?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Только облачные провайдеры РФ и локальные открытые модели на оборудовании организации. Режим выбирает светофор данных: зелёный — локальная модель всегда, внешняя допустима; жёлтый — внешняя только после обезличивания; красный — только локальная. Институт ИИ-агентов — в разработке.</p>
+        </details>
+        <details>
+          <summary>Что такое звено и бригада?<span class="plus" aria-hidden="true"></span></summary>
+          <p class="answer">Звено — человек-специалист и профильный ИИ-агент одного раздела; человек решает, утверждает и подписывает. Бригада — несколько людей и ИИ-агентов одной задачи; её координатор — диспетчер: маршрут, стыки, сроки и свод статусов. Институт ИИ-агентов — в разработке.</p>
         </details>
       </div>
     </div>
