@@ -771,6 +771,25 @@ p.mt-18{margin-top:18px}
 .modal__submit{margin-top:16px;width:100%}
 .modal__submit[disabled]{opacity:.55;cursor:not-allowed;transform:none}
 /* Honeypot: вне видимой области и вне порядка табуляции */
+/* ===== R01: институт в схеме S2 и пятая сцена S3 ===== */
+.inst-roof{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  margin:0 0 18px;padding:14px 18px;border-radius:12px;
+  border:1px dashed #D8B96A;background:#FFFCF6;color:#4A3A12;
+  font-size:15px;line-height:1.55;
+}
+.inst-roof .mark{
+  display:inline-flex;align-items:center;white-space:nowrap;
+  font:600 12px/1 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.02em;padding:6px 10px;border-radius:999px;
+  background:var(--dev-soft);color:#6B531F;border:1px dashed #D8B96A;
+}
+.inst-roof b{font-weight:600;color:var(--ink)}
+.scene-dev{border-style:dashed;border-color:#D8B96A;background:#FFFCF6}
+.scene-dev .scene-src{margin-top:12px;font-size:13.5px;color:var(--ink-3)}
+@media (max-width:560px){
+  .inst-roof{padding:12px 14px;font-size:14.5px;align-items:flex-start}
+}
 .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 @media (max-width:560px){
   .modal{padding:12px}
@@ -812,8 +831,8 @@ p.mt-18{margin-top:18px}
   <section class="hero" id="s1" aria-labelledby="hero-title">
     <div class="container">
       <p class="eyebrow">КОМПЛЕКТ И ГОТОВНОСТЬ</p>
-      <h1 id="hero-title">Комплект собирается в <span class="nb">Стрим-кад</span>. Проект ведётся к цели в <span class="nb">ГИП-Ассистент</span>.</h1>
-      <p class="lead"><span class="nb">Стрим-кад</span> собирает предъявляемый комплект: разделы, версии, замечания, контроль готовности. <span class="nb">ГИП-Ассистент</span> показывает, где комплект стоит и когда выйдет.</p>
+      <h1 id="hero-title">Проектный институт, где у каждого инженера есть свой ИИ-агент</h1>
+      <p class="lead"><span class="nb">СОД «Стрим-кад»</span> собирает комплект. <span class="nb">ГИП-Ассистент</span> ведёт проект к цели. Институт ИИ-агентов берёт рутину по скиллам — с цитатами и следом; решение и подпись остаются за человеком. Институт — не третий продукт, а штат внутри двух контуров: <span class="nb">Стрим-кад</span> и <span class="nb">ГИП-Ассистент</span>.</p>
 
       <ul class="levels">
         <li class="level">
@@ -822,8 +841,13 @@ p.mt-18{margin-top:18px}
           <span class="badge badge-ok">Доступен</span>
         </li>
         <li class="level dev">
-          <b>ГИП-Ассистент — готовность комплекта.</b>
-          <span>Показывает, где комплект стоит, что его держит и когда он выйдет.</span>
+          <b>ГИП-Ассистент — путь к цели.</b>
+          <span>Ведёт проект к цели: цель → решение → задача → действие. Продукт в разработке.</span>
+          <span class="badge badge-dev">В разработке</span>
+        </li>
+        <li class="level dev">
+          <b>Институт ИИ-агентов — рутина по скиллам.</b>
+          <span>Берёт рутину по скиллам — с цитатами и следом; решение остаётся за человеком. Не третий продукт, а штат внутри двух контуров. Целевая модель, в разработке.</span>
           <span class="badge badge-dev">В разработке</span>
         </li>
       </ul>
@@ -856,10 +880,11 @@ p.mt-18{margin-top:18px}
       <div class="section-head reveal">
         <span class="kicker">Схема контуров</span>
         <h2 id="s2-title">Как устроен комплекс: два продукта, три канала данных, общее хранилище</h2>
-        <p>Комплект живёт в Стрим-кад. Управление проектом — в ГИП-Ассистент. Продукты независимы: каждый можно взять отдельно, а связь идёт каналами обмена.</p>
+        <p>Комплект живёт в Стрим-кад. Управление проектом — в ГИП-Ассистент. Продукты независимы: каждый можно взять отдельно, а связь идёт каналами обмена. Институт ИИ-агентов — не третий продукт: его должности работают внутри Стрим-кад и ГИП-Ассистент. Это целевой штат, в разработке.</p>
       </div>
 
       <div class="schema reveal">
+        <p class="inst-roof"><span class="mark">В разработке · целевое</span><b>Институт ИИ-агентов — штат внутри двух контуров, не третий продукт.</b> Его должности работают внутри СОД «Стрим-кад» и ГИП-Ассистент; отдельного продукта-надстройки нет.</p>
         <div class="schema-top">
           <div class="node node-plan">
             <span class="tag">В разработке</span>
@@ -945,7 +970,7 @@ p.mt-18{margin-top:18px}
     <div class="container">
       <div class="section-head reveal">
         <span class="kicker">Что мешает</span>
-        <h2 id="s3-title">Четыре сцены, которые ГИП узнаёт как свои</h2>
+        <h2 id="s3-title">Пять сцен: четыре из практики отдела и одна — о рутине</h2>
         <p>Не про папки и архивы, а про то, где комплект теряет время. Сцены описывают классы болей по итогам 12 интервью с ГИПами.</p>
       </div>
 
@@ -969,6 +994,12 @@ p.mt-18{margin-top:18px}
           <p class="num">СЦЕНА 4</p>
           <h3>Сколько стоит «а можно вот так»</h3>
           <p>Мелкая правка заказчика тянет шесть томов и три чужих задания: стоимость видна только после того, как её посчитали вручную.</p>
+        </article>
+        <article class="scene scene-dev reveal">
+          <p class="num">СЦЕНА 5</p>
+          <h3>Рутина, которую никто не любит</h3>
+          <p>Инженер тратит дни на сверку замечаний с текстовой частью, проверку комплектности по ПП РФ № 87 и обход нормативных пунктов. Эту рутинную работу в целевом институте ИИ-агентов берёт на себя агент — по скиллам, с цитатой и следом; решение остаётся за человеком. <span class="badge badge-dev">В разработке</span></p>
+          <p class="scene-src">Институт ИИ-агентов — в разработке (проект ТЗ-МИ.1 §8). Автономное суждение за инженера не заявляется.</p>
         </article>
       </div>
 
