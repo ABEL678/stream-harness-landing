@@ -790,6 +790,105 @@ p.mt-18{margin-top:18px}
 @media (max-width:560px){
   .inst-roof{padding:12px 14px;font-size:14.5px;align-items:flex-start}
 }
+/* ===== R02: S6′ «Институт ИИ-агентов» (целевое; в разработке) ===== */
+.institute-band{background:linear-gradient(180deg,#F1F5FC 0%,var(--bg) 62%);border-top:1px solid var(--line)}
+.section-head.inst-head{max-width:880px}
+.inst-blocks{display:grid;gap:22px}
+.inst-block{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(20px,3.4vw,36px);box-shadow:var(--shadow-2);min-width:0;
+}
+.inst-block p{margin:12px 0 0;color:var(--ink-2);font-size:16px;line-height:1.62}
+.inst-block p b{color:var(--ink);font-weight:600}
+.inst-block p.inst-num{
+  margin:0;font:600 12.5px/1.3 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.14em;color:var(--ink-3);
+}
+.inst-block p.inst-meta{
+  display:inline-flex;align-items:center;margin:12px 0 0;padding:6px 11px;border-radius:999px;
+  background:var(--dev-soft);border:1px dashed #D8B96A;color:#6B531F;
+  font:600 12.5px/1.2 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;
+}
+.inst-block h3{margin:10px 0 0;font-size:clamp(21px,2.5vw,27px);overflow-wrap:anywhere}
+.inst-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,44px);align-items:center}
+.inst-figure{margin:0;min-width:0}
+.inst-svg{display:block;width:100%;height:auto;border-radius:16px;box-shadow:var(--shadow-2);background:#0F1A2B}
+.inst-svg text{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.inst-figure figcaption{margin-top:12px;font-size:13.5px;line-height:1.55;color:var(--ink-3)}
+.inst-figure figcaption b{color:var(--ink-2);font-weight:600}
+.inst-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.inst-card{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:18px 20px;min-width:0}
+.inst-card h4{font-size:17px;color:var(--ink);margin:0}
+.inst-block .inst-card p{margin-top:8px;font-size:15.5px}
+.inst-block p.inst-note{
+  margin-top:16px;padding:12px 16px;border-left:3px solid #D8B96A;background:#FFFCF6;
+  border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.55;color:#5A4718;
+}
+.inst-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.inst-tags li{
+  font:600 14px/1.2 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding:9px 13px;border-radius:9px;background:var(--accent-soft);color:#1E356F;border:1px solid #C6D2F5;
+}
+.inst-tags.inst-tags-plain li{font-weight:500;background:var(--bg);color:var(--ink);border-color:var(--line)}
+.inst-block p.inst-sub{margin-top:18px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.inst-block-key{border-color:#D8B96A;background:linear-gradient(180deg,#FFFCF6 0%,var(--surface) 30%)}
+.inst-block p.inst-lead{font-size:17px;color:var(--ink)}
+.inst-flow{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px;counter-reset:inst}
+.inst-flow>li{
+  counter-increment:inst;position:relative;min-width:0;
+  padding:18px 20px 18px 60px;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+}
+.inst-flow>li::before{
+  content:counter(inst,decimal-leading-zero);position:absolute;left:16px;top:17px;
+  padding:7px 6px;border-radius:8px;background:var(--accent-soft);border:1px solid #C6D2F5;
+  font:700 12px/1 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.03em;color:#24408F;
+}
+.inst-flow h4{margin:0;font-size:17px;color:var(--ink)}
+.inst-block .inst-flow p{margin-top:8px;font-size:15.5px}
+.inst-block .inst-flow p.inst-detail{font-size:14.5px;color:var(--ink-3)}
+.inst-statuses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.inst-status{
+  display:flex;flex-direction:column;gap:6px;min-width:0;
+  padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
+}
+.inst-status b{font:700 15px/1.3 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.inst-status span{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.inst-status.st-ok{border-left:4px solid #3F7D56}
+.inst-status.st-no{border-left:4px solid #B5453A}
+.inst-status.st-na{border-left:4px solid #B8860B}
+.inst-block h4.inst-sub-h{margin:20px 0 0;font-size:16px;color:var(--ink)}
+.inst-traffic{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.inst-traffic li{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+  padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);
+  font-size:15px;line-height:1.5;color:var(--ink-2);
+}
+.inst-traffic b{color:var(--ink);font-weight:600}
+.lamp{flex:none;width:12px;height:12px;border-radius:50%;border:1px solid rgba(15,26,43,.3)}
+.tr-green .lamp{background:#3F7D56}
+.tr-yellow .lamp{background:#E0A526}
+.tr-red .lamp{background:#C0503F}
+.inst-block p.inst-mcp{
+  margin-top:18px;padding:13px 16px;border:1px dashed #C6D2F5;border-radius:12px;
+  background:#F3F7FF;color:var(--ink);font-size:15.5px;
+}
+.inst-block p.inst-mcp b{color:#24408F}
+@media (max-width:900px){
+  .inst-split{grid-template-columns:1fr}
+  .inst-statuses{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .inst-two{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .inst-block{padding:20px 16px}
+  .inst-block p.inst-lead{font-size:16px}
+  .inst-flow>li{padding:16px 14px}
+  .inst-flow>li::before{position:static;display:inline-flex;margin-bottom:8px}
+  .inst-status{padding:12px 14px}
+  .inst-traffic li{padding:9px 12px}
+  .inst-card{padding:16px}
+}
 .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 @media (max-width:560px){
   .modal{padding:12px}
@@ -1252,6 +1351,151 @@ p.mt-18{margin-top:18px}
 
       <div class="doc-actions reveal">
         <a class="btn btn-primary" href="mailto:info@stream-cad.ru?subject=%D0%A0%D0%B0%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%3A%20%D0%93%D0%98%D0%9F-%D0%90%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82" role="button" tabindex="0" aria-haspopup="dialog" data-open-early>Запросить ранний доступ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= S6′. Институт ИИ-агентов (целевое; в разработке) ================= -->
+  <section class="section institute-band" id="s-institute" aria-labelledby="s-institute-title">
+    <div class="container">
+      <div class="section-head inst-head reveal">
+        <span class="kicker">Третий столп — целевое</span>
+        <h2 id="s-institute-title">Институт ИИ-агентов <span class="badge badge-dev">В разработке</span></h2>
+        <p>Институт ИИ-агентов — штат должностей с выдачей скиллов внутри двух контуров комплекса, а не третий продукт. Целевая архитектура, в разработке (проект ТЗ-МИ.1).</p>
+      </div>
+
+      <p class="dev-plate reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="#8A6D2F" stroke-width="1.8"/><path d="M9 5.4v4.2M9 12.4v.8" stroke="#8A6D2F" stroke-width="1.8" stroke-linecap="round"/></svg><span>Все пять блоков ниже — целевая архитектура, в разработке (проект ТЗ-МИ.1): сегодня в коде и интерфейсе института нет. Описан замысел, а не готовый продукт; сроки и экономия не обещаются.</span></p>
+
+      <div class="inst-blocks">
+
+        <!-- Блок 1. Агент-должность и скилл -->
+        <article class="inst-block reveal" aria-labelledby="inst-b1-title">
+          <div class="inst-split">
+            <div class="inst-copy">
+              <p class="inst-num">БЛОК 1</p>
+              <h3 id="inst-b1-title">Агент-должность и скилл</h3>
+              <p class="inst-meta">в разработке (проект ТЗ-МИ.1)</p>
+              <p><b>ИИ-агент в институте — это должность:</b> код, отдел, полномочия, инструменты, лимиты, память. Он исполняет выданный скилл.</p>
+              <p><b>Скилл — версионируемая должностная инструкция:</b> вход, шаги, выход, правила цитирования и отказа, критерии, эталон. Новая функция — новый скилл, а не новая организация.</p>
+            </div>
+            <figure class="inst-figure">
+              <svg class="inst-svg" viewBox="0 0 400 300" role="img" aria-label="Схема «должностная инструкция с версией»: карточка скилла с меткой версии 1.0; поля идут по порядку: вход, шаги, выход, цитата или отказ, критерии и эталон." xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="398" height="298" rx="18" fill="#0F1A2B"/>
+                <text x="24" y="35" fill="#9FB6DF" font-size="13" font-weight="600" letter-spacing="1.2">ДОЛЖНОСТНАЯ ИНСТРУКЦИЯ</text>
+                <rect x="280" y="18" width="96" height="26" rx="13" fill="#FBF3E2" stroke="#D8B96A" stroke-dasharray="4 3"/>
+                <text x="328" y="35" text-anchor="middle" fill="#6B531F" font-size="13" font-weight="600">версия 1.0</text>
+                <rect x="60" y="62" width="280" height="34" rx="9" fill="#1E293B" stroke="#33415A"/>
+                <text x="76" y="84" fill="#9FB6DF" font-size="13" font-weight="700">01</text>
+                <text x="104" y="84" fill="#E6ECF7" font-size="16">Вход</text>
+                <path d="M196 100l4 4 4-4" fill="none" stroke="#7C93C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="60" y="109" width="280" height="34" rx="9" fill="#1E293B" stroke="#33415A"/>
+                <text x="76" y="131" fill="#9FB6DF" font-size="13" font-weight="700">02</text>
+                <text x="104" y="131" fill="#E6ECF7" font-size="16">Шаги</text>
+                <path d="M196 147l4 4 4-4" fill="none" stroke="#7C93C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="60" y="156" width="280" height="34" rx="9" fill="#1E293B" stroke="#33415A"/>
+                <text x="76" y="178" fill="#9FB6DF" font-size="13" font-weight="700">03</text>
+                <text x="104" y="178" fill="#E6ECF7" font-size="16">Выход</text>
+                <path d="M196 194l4 4 4-4" fill="none" stroke="#7C93C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="60" y="203" width="280" height="34" rx="9" fill="#1E293B" stroke="#33415A"/>
+                <text x="76" y="225" fill="#9FB6DF" font-size="13" font-weight="700">04</text>
+                <text x="104" y="225" fill="#E6ECF7" font-size="16">Цитата или отказ</text>
+                <path d="M196 241l4 4 4-4" fill="none" stroke="#7C93C8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="60" y="250" width="280" height="34" rx="9" fill="#1E293B" stroke="#33415A"/>
+                <text x="76" y="272" fill="#9FB6DF" font-size="13" font-weight="700">05</text>
+                <text x="104" y="272" fill="#E6ECF7" font-size="16">Критерии и эталон</text>
+              </svg>
+              <figcaption><b>Текстовая альтернатива схемы.</b> Карточка «должностная инструкция с версией 1.0»: поля идут по порядку — вход → шаги → выход → цитата или отказ → критерии и эталон. Это условная схема скилла, а не снимок интерфейса.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Блок 2. Звено и бригада -->
+        <article class="inst-block reveal" aria-labelledby="inst-b2-title">
+          <p class="inst-num">БЛОК 2</p>
+          <h3 id="inst-b2-title">Звено и бригада: человек решает</h3>
+          <p class="inst-meta">в разработке (проект ТЗ-МИ.1)</p>
+          <div class="inst-two">
+            <div class="inst-card">
+              <h4>Звено</h4>
+              <p>Звено — человек-специалист и профильный ИИ-агент одного раздела. Человек решает, утверждает, подписывает; агент готовит черновик, цитаты и след.</p>
+            </div>
+            <div class="inst-card">
+              <h4>Бригада</h4>
+              <p>Бригада — несколько людей и ИИ-агентов одной задачи. Координатор бригады — диспетчер: он сводит маршрут, стыки, сроки и свод статусов; содержанием он не управляет. Координатор — это не руководитель проекта и не замена ГИПу.</p>
+            </div>
+          </div>
+          <p class="inst-note">Координатор бригады только диспетчер: содержание работы, утверждение и подпись остаются за человеком.</p>
+        </article>
+
+        <!-- Блок 3. Функциональное покрытие -->
+        <article class="inst-block reveal" aria-labelledby="inst-b3-title">
+          <p class="inst-num">БЛОК 3</p>
+          <h3 id="inst-b3-title">Функциональное покрытие разделов</h3>
+          <p class="inst-meta">в разработке (проект ТЗ-МИ.1)</p>
+          <p>Функционал агентов в целевой архитектуре закрывает все разделы строительного проекта и сквозные функции. Перечень разделов — целевой; он не означает готовности каждого раздела сегодня.</p>
+          <ul class="inst-tags" aria-label="Целевые разделы проекта">
+            <li>АР</li><li>КР/КЖ</li><li>ОВиК</li><li>ВК</li><li>ЭОМ</li><li>СС</li><li>ТХ</li><li>ГП</li><li>сметы</li>
+          </ul>
+          <p class="inst-sub">Сквозные функции</p>
+          <ul class="inst-tags inst-tags-plain" aria-label="Целевые сквозные функции">
+            <li>комплектность</li><li>версии</li><li>замечания</li><li>задания</li><li>РВИ</li><li>контрольные точки</li>
+          </ul>
+          <p class="inst-note">Состав должностей и скиллов ведётся реестрами и не фиксируется числом. Целевое; в разработке.</p>
+        </article>
+
+        <!-- Блок 4. Сверка замечаний — в разработке -->
+        <article class="inst-block inst-block-key reveal" aria-labelledby="inst-b4-title">
+          <p class="inst-num">БЛОК 4 · ПЕРВОЕ ПУБЛИЧНО ЗАЯВЛЯЕМОЕ УМЕНИЕ</p>
+          <h3 id="inst-b4-title">Сверка замечаний — в разработке</h3>
+          <p class="inst-meta">в разработке (проект ТЗ-МИ.1 §8)</p>
+          <p class="inst-lead">Целевой MVP-процесс: реестр замечаний и исправленная версия документа → кандидат машинного статуса с цитатой → независимый пересмотр → решение человека. В коде и интерфейсе сегодня отсутствует; скриншотов и нарисованных панелей результатов нет.</p>
+          <ol class="inst-flow">
+            <li>
+              <h4>Вход</h4>
+              <p>На входе — реестр замечаний и исправленная версия документа.</p>
+              <p class="inst-detail">Реестр замечаний СОД по документу: текст замечания, автор и роль, категория, признак блокирующего, страница или координаты, срок, ответ разработчика при наличии. Исправленная версия документа: редакция, дата, хэш — или текстовая часть. При необходимости — разрешённый внутренний корпус проекта.</p>
+            </li>
+            <li>
+              <h4>Три машинных статуса-кандидата</h4>
+              <p>Статус — кандидат, а не вердикт. Значений ровно три:</p>
+              <div class="inst-statuses">
+                <div class="inst-status st-ok"><b>«подтверждено»</b><span>в разрешённой редакции найден фрагмент, относящийся к замечанию и показывающий устранение;</span></div>
+                <div class="inst-status st-no"><b>«не подтверждено»</b><span>релевантный текст найден, но устранения не показывает;</span></div>
+                <div class="inst-status st-na"><b>«недостаточно данных»</b><span>фрагмента нет, он нечитаем или неоднозначен, качество OCR ниже порога либо сборщик и проверяющий разошлись.</span></div>
+              </div>
+            </li>
+            <li>
+              <h4>Дословная цитата и место в документе</h4>
+              <p>У каждого положительного ответа — дословная цитата и место в документе: страница или раздел. Если данных не хватает — так и написано: «недостаточно данных»; при отказе перечисляется состав недостающих данных.</p>
+            </li>
+            <li>
+              <h4>Независимый пересмотр с чистым контекстом</h4>
+              <p>Независимый проверяющий не видит черновик и перепроверяет вывод по источнику с чистого контекста: заново извлекает основание в отдельной сессии модели — с другим правилом или другой моделью. Расхождение передаётся человеку и даёт кандидата «недостаточно данных».</p>
+            </li>
+            <li>
+              <h4>Человеческие ворота</h4>
+              <p>Решение принимает человек: принять, отклонить или отправить на доработку. Агент не меняет статусы замечаний и вердикт документа. Машинный статус — не инженерное одобрение и не вердикт: рядом с ним — поле человеческого решения с комментарием. Статусы замечаний меняет человек через матрицу ролей или детерминированный сервис; вердикт А/В/С/И агенты не меняют и не подменяют.</p>
+            </li>
+          </ol>
+          <p class="inst-note">Сверка замечаний не является автоматическим нормоконтролем и не заменяет проверку нормоконтроля организации. Автоматический нормоконтроль не выполняется; «ИИ подтвердил — значит исправлено» — не про этот процесс.</p>
+        </article>
+
+        <!-- Блок 5. Модели и данные -->
+        <article class="inst-block reveal" aria-labelledby="inst-b5-title">
+          <p class="inst-num">БЛОК 5</p>
+          <h3 id="inst-b5-title">Модели и данные</h3>
+          <p class="inst-meta">в разработке (проект ТЗ-МИ.1)</p>
+          <p><b>Модели.</b> Только облачные провайдеры РФ и локальные открытые модели на оборудовании организации. Зарубежные сервисы, недоступные в РФ, как часть продукта не называются и не используются; конкретные вендоры и версии моделей на публичной странице не указываются.</p>
+          <h4 class="inst-sub-h">Светофор данных</h4>
+          <ul class="inst-traffic">
+            <li class="tr-green"><span class="lamp" aria-hidden="true"></span><b>Зелёный</b><span>— локальная модель всегда, внешняя допустима;</span></li>
+            <li class="tr-yellow"><span class="lamp" aria-hidden="true"></span><b>Жёлтый</b><span>— внешняя только после обезличивания;</span></li>
+            <li class="tr-red"><span class="lamp" aria-hidden="true"></span><b>Красный</b><span>— только локальная.</span></li>
+          </ul>
+          <p class="inst-mcp"><b>MCP.</b> Доступ агентов к инженерному ПО (AutoCAD, Revit, ЛИРА) через MCP-серверы — в разработке; для CAD/BIM сначала dry-run на копии файла, без записи в продуктивный проект.</p>
+          <p class="inst-note">Данные проекта не заявляются как соответствующие 152-ФЗ. MCP — внутренний инструментальный контур института с allowlist, а не точка входа внешних агентов в СОД.</p>
+        </article>
+
       </div>
     </div>
   </section>
