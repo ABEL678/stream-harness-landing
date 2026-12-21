@@ -90,7 +90,7 @@ location ~* \.(png|webp|ico|js|css|xml|txt|webmanifest)$ {
 3. **Ссылки и CTA**
    - [ ] `mailto:` на странице — **9 ссылок**: 4 демо-кнопки (`data-open-early="demo"`, тема «Запрос демонстрации») — это `mailto`-ссылки, которые JS перехватывает и открывает модалку в демо-режиме; 2 кнопки запроса раннего доступа (открывают модалку); 3 ссылки в футере (e-mail, «Поддержка» с темой «Вопрос по СОД», адрес поддержки). Без JS демо-кнопки остаются обычными `mailto`.
    - [ ] PDF-ссылки открывают файлы из `docs/`: `stream-cad-presentation.pdf`, `stream-cad-user-guide.pdf`, `gip-assistant-presentation.pdf`, `stream-harness-philosophy.pdf`.
-   - [ ] Кроме demo/early-access/PDF/mailto и внутренних якорей — внешних ссылок и других кнопок нет; ссылок на stream-cad.ru нет.
+   - [ ] Кроме demo/early-access/PDF/mailto и внутренних якорей — внешних ссылок нет; ссылок на stream-cad.ru нет.
 4. **Картинки**
    - [ ] Все 16 `<img>` имеют непустой `alt` (Lighthouse → Accessibility).
    - [ ] `og-image.png` (1200×630) открывается напрямую и даёт превью в Telegram/WhatsApp.
