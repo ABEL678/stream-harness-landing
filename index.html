@@ -132,7 +132,7 @@
         {
           "@type": "Question",
           "name": "Где работают модели?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Только облачные провайдеры РФ и локальные открытые модели на оборудовании организации. Режим выбирает светофор данных: зелёный — локальная модель всегда, внешняя допустима; жёлтый — внешняя только после обезличивания; красный — только локальная. Для агентов Института приоритетная модель — GigaChat-4-708B-A41 (политика, Cloud.ru); на проде пилот работает на GigaChat-2-Max." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Только облачные провайдеры РФ и локальные открытые модели на оборудовании организации. Режим выбирает светофор данных: зелёный — локальная модель всегда, внешняя допустима; жёлтый — внешняя только после обезличивания; красный — только локальная. У агентов Института модель для всех ИИ и графов берётся из настроек компании (/ai/settings/): в компании 1 — openai_compatible → Cloud.ru, GigaChat/GigaChat-4-708B-A41, резервная — GigaChat-2-Max; тарифы пилотные нулевые." }
         },
         {
           "@type": "Question",
@@ -1279,6 +1279,8 @@ p.mt-18{margin-top:18px}
 
       <div class="doc-actions reveal">
         <a class="btn btn-line" href="docs/stream-cad-user-guide.pdf" download>Руководство пользователя СОД (PDF, 3,2 МБ)</a>
+        <a class="btn btn-line" href="docs/ai-agents-sod-user-guide_2026-12-27.html">ИИ-агенты СОД: руководство пользователя (HTML)</a>
+        <a class="btn btn-line" href="docs/ai-institute-sod-admin-guide_2026-12-27.html">ИИ-Институт СОД: администрирование и настройка (HTML)</a>
         <a class="btn btn-line" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a>
       </div>
     </div>
@@ -1418,7 +1420,7 @@ p.mt-18{margin-top:18px}
         <p>Институт ИИ-агентов — штат должностей-агентов внутри СОД «Стрим-кад», а не третий продукт: 28 должностей, 258 навыков, конструктор графов из 27 шаблонов. С 27.12.2026 агенты включены в СОД в режиме пилотной активации; решение и подпись остаются за человеком.</p>
       </div>
 
-      <p class="dev-plate reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="#8A6D2F" stroke-width="1.8"/><path d="M9 5.4v4.2M9 12.4v.8" stroke="#8A6D2F" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Пилотная активация — не экспертная аттестация.</b> По решению владельца 27.12.2026 все 258 навыков переведены в <code class="inst-code">approved</code> в пилотном режиме (владелец — «Владелец (пилотная активация…)», <code class="inst-code">eval_ref</code> — <code class="inst-code">pilot://v2/&lt;код&gt;</code>), выдано 260 активных выдач. Впереди валидация владельцами и проверка 1223 нормативных ориентиров; старые 6 навыков и 43 выдачи сохранены.</span></p>
+      <p class="dev-plate reveal"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="#8A6D2F" stroke-width="1.8"/><path d="M9 5.4v4.2M9 12.4v.8" stroke="#8A6D2F" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Пилотная активация — не экспертная аттестация.</b> По решению владельца 27.12.2026 все 258 навыков переведены в <code class="inst-code">approved</code> в пилотном режиме (владелец — «Владелец (пилотная активация…)», <code class="inst-code">eval_ref</code> — <code class="inst-code">pilot://v2/&lt;код&gt;</code>), выдано 260 активных выдач. Впереди валидация владельцами и проверка 1223 нормативных ориентиров; старые 6 навыков и 44 выдачи сохранены (40 active + 4 pending).</span></p>
 
       <div class="inst-blocks">
 
@@ -1491,7 +1493,7 @@ p.mt-18{margin-top:18px}
                 <tr><td>Графы агентов</td><td>Конструктор: графы компании, создание из шаблона, редактор и версии. <code class="inst-code">/agent-builder/graphs/</code></td></tr>
                 <tr><td>Запуски</td><td>История запусков, статусы, трасса шагов, токены и стоимость, решения HITL. <code class="inst-code">/agent-builder/runs/</code></td></tr>
                 <tr><td>Агенты института</td><td>Витрина 28 должностей, фильтры «стадия × дисциплина»; карточка должности: профиль, навыки, выдачи и аттестация, кнопка «Запустить агента должности» с выбором проекта, стадии и раздела. <code class="inst-code">/institute/agents/</code></td></tr>
-                <tr><td>Выдачи навыков</td><td>303 выдачи (300 active + 3 pending), фильтры и действия approve / issue / attest / suspend / revoke в нативном интерфейсе. Аттестация требует обязательного <code class="inst-code">attestation_ref</code> и пишет журнал аттестации. <code class="inst-code">/institute/grants/</code></td></tr>
+                <tr><td>Выдачи навыков</td><td>304 выдачи (300 active + 4 pending), фильтры и действия approve / issue / attest / suspend / revoke в нативном интерфейсе. Аттестация требует обязательного <code class="inst-code">attestation_ref</code> и пишет журнал аттестации. <code class="inst-code">/institute/grants/</code></td></tr>
                 <tr><td>Навыки</td><td>264 записи = 258 новых навыков матрицы + 6 старых; фильтры по каталогу, дисциплине, стадии, функции, должности; карточка навыка с содержимым исследовательской карточки. <code class="inst-code">/institute/skills/</code></td></tr>
                 <tr><td>Находки</td><td>Находки ИИ-проверок: список и карточка находки.</td></tr>
                 <tr><td>Наблюдаемость</td><td>«Покрытие навыков» (<code class="inst-code">/institute/observability/skill-coverage/</code>) и «Запуски агентов должности» (<code class="inst-code">/institute/observability/position-runs/</code>): фильтры, токены, стоимость, трасса «должность → навык → промпт → инструмент», экспорт CSV.</td></tr>
@@ -1523,17 +1525,19 @@ p.mt-18{margin-top:18px}
         <article class="inst-block inst-block-key reveal" aria-labelledby="inst-b7-title">
           <p class="inst-num">БЛОК 7 · ЧЕСТНЫЙ СТАТУС</p>
           <h3 id="inst-b7-title">Пилотная активация — не экспертная аттестация</h3>
-          <p><b>Что сделано 27.12.2026.</b> По решению владельца 258 навыков переведены в <code class="inst-code">approved</code> в режиме пилотной активации: владелец — «Владелец (пилотная активация…)», <code class="inst-code">eval_ref</code> — <code class="inst-code">pilot://v2/&lt;код&gt;</code>, выдано 260 активных выдач. Старые 6 навыков и 43 выдачи сохранены. Всего в реестре 264 навыка и 303 выдачи (300 active + 3 pending).</p>
+          <p><b>Что сделано 27.12.2026.</b> По решению владельца 258 навыков переведены в <code class="inst-code">approved</code> в режиме пилотной активации: владелец — «Владелец (пилотная активация…)», <code class="inst-code">eval_ref</code> — <code class="inst-code">pilot://v2/&lt;код&gt;</code>, выдано 260 активных выдач. Старые 6 навыков и 44 выдачи сохранены (40 active + 4 pending). Всего в реестре 264 навыка и 304 выдачи (300 active + 4 pending).</p>
           <p><b>Чего это не значит.</b> Это не экспертная аттестация методик: валидация владельцами и проверка 1223 нормативных ориентиров впереди. Промпты навыков — черновики по открытым источникам, нормативные ориентиры помечены «НЕ подтверждён».</p>
-          <p><b>Модели.</b> Политика: приоритетная модель — GigaChat-4-708B-A41 (Cloud.ru, тестовый бесплатный режим), резервная — GigaChat-2-Max. Фактически пилот на проде идёт на GigaChat-2-Max: ключа Cloud.ru на проде нет. Тарифы пилотные нулевые; лимиты должности — стоимость 150, время 1800 с, параллельных задач 3.</p>
+          <p><b>Модели.</b> Модель для всех ИИ и графов берётся из настроек компании (<code class="inst-code">/ai/settings/</code>): в компании 1 — <code class="inst-code">openai_compatible</code> → Cloud.ru, <code class="inst-code">GigaChat/GigaChat-4-708B-A41</code>, резервная — GigaChat-2-Max. Поле модели в LLM-узле графа и политике должности игнорируется; автоматического переключения на резервную модель нет. Тарифы пилотные нулевые; лимиты должности — стоимость 150, время 1800 с, параллельных задач 3.</p>
           <p><b>Что впереди.</b> Валидация владельцами, проверка нормативных ориентиров, адаптеры нормативных баз, CAD и Office. Отдельный процесс «сверка замечаний» (реестр замечаний и исправленная версия → кандидат машинного статуса с цитатой → независимый пересмотр → решение человека) остаётся в разработке.</p>
         </article>
 
       </div>
 
       <div class="inst-cta reveal">
-        <p><b>Как посмотреть.</b> Раздел «ИИ-агенты» в СОД «Стрим-кад». Полная инструкция — «Помощь → ИИ-агенты» на stream-cad.ru.</p>
+        <p><b>Как посмотреть.</b> Раздел «ИИ-агенты» в СОД «Стрим-кад». Полная инструкция — «Помощь → ИИ-агенты» на stream-cad.ru; два руководства — «ИИ-агенты СОД: руководство пользователя» и «ИИ-Институт СОД: администрирование и настройка».</p>
         <a class="btn btn-primary" href="https://stream-cad.ru/help/ai-agents/">Инструкция «ИИ-агенты СОД»</a>
+        <a class="btn btn-line" href="docs/ai-agents-sod-user-guide_2026-12-27.html">Руководство пользователя (HTML)</a>
+        <a class="btn btn-line" href="docs/ai-institute-sod-admin-guide_2026-12-27.html">Администрирование и настройка (HTML)</a>
         <a class="btn btn-line" href="mailto:info@stream-cad.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%98%D0%98-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%B0%D0%BC%20%D0%A1%D0%9E%D0%94">Задать вопрос по ИИ-агентам</a>
       </div>
     </div>
@@ -1752,7 +1756,7 @@ p.mt-18{margin-top:18px}
         </details>
         <details>
           <summary>Где работают модели?<span class="plus" aria-hidden="true"></span></summary>
-          <p class="answer">Только облачные провайдеры РФ и локальные открытые модели на оборудовании организации. Режим выбирает светофор данных: зелёный — локальная модель всегда, внешняя допустима; жёлтый — внешняя только после обезличивания; красный — только локальная. Для агентов Института приоритетная модель — GigaChat-4-708B-A41 (политика, Cloud.ru); на проде пилот работает на GigaChat-2-Max.</p>
+          <p class="answer">Только облачные провайдеры РФ и локальные открытые модели на оборудовании организации. Режим выбирает светофор данных: зелёный — локальная модель всегда, внешняя допустима; жёлтый — внешняя только после обезличивания; красный — только локальная. У агентов Института модель для всех ИИ и графов берётся из настроек компании (/ai/settings/): в компании 1 — openai_compatible → Cloud.ru, GigaChat/GigaChat-4-708B-A41, резервная — GigaChat-2-Max; тарифы пилотные нулевые.</p>
         </details>
         <details>
           <summary>Что такое звено и бригада?<span class="plus" aria-hidden="true"></span></summary>
@@ -1779,6 +1783,8 @@ p.mt-18{margin-top:18px}
       <div class="docs">
         <a class="doc-link" href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a>
         <a class="doc-link" href="docs/gip-assistant-presentation.pdf" download>Презентация продукта ГИП-Ассистент (PDF, 3,4 МБ)</a>
+        <a class="doc-link" href="docs/ai-agents-sod-user-guide_2026-12-27.html">ИИ-агенты СОД: руководство пользователя (HTML)</a>
+        <a class="doc-link" href="docs/ai-institute-sod-admin-guide_2026-12-27.html">ИИ-Институт СОД: администрирование и настройка (HTML)</a>
         <a class="doc-link" href="https://stream-cad.ru/help/ai-agents/">Инструкция «ИИ-агенты СОД»: Помощь → ИИ-агенты</a>
       </div>
       <small>Отвечаем в рабочие дни. Демо Стрим-када — онлайн, без установки. По ГИП-Ассистенту — напишите на info@stream-cad.ru.</small>
@@ -1815,6 +1821,8 @@ p.mt-18{margin-top:18px}
         <ul>
           <li><a href="docs/stream-cad-presentation.pdf" download>Презентация СОД (PDF, 3,2 МБ)</a></li>
           <li><a href="docs/stream-cad-user-guide.pdf" download>Руководство пользователя СОД (PDF, 3,2 МБ)</a></li>
+          <li><a href="docs/ai-agents-sod-user-guide_2026-12-27.html">ИИ-агенты СОД: руководство пользователя (HTML)</a> · <a href="docs/ai-agents-sod-user-guide_2026-12-27.pdf" download>PDF</a></li>
+          <li><a href="docs/ai-institute-sod-admin-guide_2026-12-27.html">ИИ-Институт СОД: администрирование и настройка (HTML)</a> · <a href="docs/ai-institute-sod-admin-guide_2026-12-27.pdf" download>PDF</a></li>
           <li><a href="docs/gip-assistant-presentation.pdf" download>Презентация продукта ГИП-Ассистент (PDF, 3,4 МБ)</a></li>
           <li><a class="quiet" href="docs/stream-harness-philosophy.pdf" download title="Философия комплекса — PDF, 3 страницы, скачать">Философия комплекса (PDF, 0,1 МБ)</a></li>
           <li><a href="mailto:info@stream-cad.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%A1%D0%9E%D0%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC-%D0%BA%D0%B0%D0%B4">Поддержка</a></li>

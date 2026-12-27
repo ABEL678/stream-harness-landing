@@ -11,7 +11,7 @@
 | `og-image.png` | 33 КБ, 1200×630, превью ссылки |
 | `icons/` | 3 файла: `favicon.ico`, `icon-192.png`, `icon-512.png` |
 | `screenshots/` | 13 файлов (PNG 1600×900, WebP, `print-form.png`) |
-| `docs/` | 4 PDF, 9,6 МБ: `stream-cad-presentation`, `gip-assistant-presentation`, `stream-cad-user-guide`, `stream-harness-philosophy` |
+| `docs/` | 6 PDF, ~12,4 МБ: `stream-cad-presentation`, `gip-assistant-presentation`, `stream-cad-user-guide`, `stream-harness-philosophy`, `ai-agents-sod-user-guide_2026-12-27`, `ai-institute-sod-admin-guide_2026-12-27`; 2 HTML-руководства (`ai-agents-sod-user-guide_2026-12-27.html`, `ai-institute-sod-admin-guide_2026-12-27.html`); `fonts/` (2 woff2) |
 
 ## Не копировать
 
@@ -52,7 +52,8 @@ server {
 ## Проверка после деплоя
 
 - `/` открывается, в DevTools нет 404 по `icons/` и `screenshots/`.
-- `/docs/stream-cad-presentation.pdf`, `/docs/gip-assistant-presentation.pdf`, `/docs/stream-harness-philosophy.pdf` — 200.
+- `/docs/stream-cad-presentation.pdf`, `/docs/gip-assistant-presentation.pdf`, `/docs/stream-harness-philosophy.pdf`, `/docs/stream-cad-user-guide.pdf`, `/docs/ai-agents-sod-user-guide_2026-12-27.pdf`, `/docs/ai-institute-sod-admin-guide_2026-12-27.pdf` — 200.
+- `/docs/ai-agents-sod-user-guide_2026-12-27.html`, `/docs/ai-institute-sod-admin-guide_2026-12-27.html` — 200; шрифты `/docs/fonts/golos-text-*.woff2` — 200.
 - `/sitemap.xml` — 200; `/site.webmanifest` — 200 с типом `application/manifest+json`.
 - `https://landing.stream-cad.ru/проект/` — **404** (служебные каталоги на сервер не попали).
 - `og-image.png` открывается напрямую — превью в Telegram/WhatsApp.

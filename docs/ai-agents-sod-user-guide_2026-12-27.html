@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-агенты СОД: руководство пользователя</title>
+<style>
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{--navy:#12233f;--navy2:#1b355d;--ink:#17263b;--muted:#5d708a;--line:#d8e1ee;--soft:#f4f7fb;--gold:#c88a12;--red:#b42318;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;}
+body{font-family:'Golos Text','Segoe UI',Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.47;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+@page{size:A4;margin:0;}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;page-break-after:always;break-after:page;padding:19mm 17mm 16mm;display:flex;flex-direction:column;}
+.page:last-child{page-break-after:auto;break-after:auto;}
+.ph{display:flex;justify-content:space-between;align-items:baseline;height:7mm;border-bottom:1px solid var(--line);font-size:7.4pt;color:#72839a;letter-spacing:.2px;flex:0 0 auto;}
+.ph b{color:var(--navy);font-weight:600;}
+.body{flex:1;min-height:0;padding-top:5mm;overflow:hidden;}
+.pf{display:flex;justify-content:space-between;align-items:baseline;height:6mm;border-top:1px solid var(--line);font-size:7.2pt;color:#7c8da3;flex:0 0 auto;}
+.pf .pno{font-size:8pt;color:var(--navy);font-weight:600;}
+h2{font-size:20pt;line-height:1.12;letter-spacing:-.35px;color:var(--navy);margin:0 0 4mm;font-weight:700;}
+h3{font-size:12pt;line-height:1.25;color:var(--navy2);margin:5mm 0 2mm;font-weight:600;}
+h4{font-size:10pt;color:var(--navy);margin:4mm 0 1.5mm;}
+p{margin:0 0 2.8mm;}
+ul,ol{margin:0 0 3mm 5mm;padding:0;}
+li{margin:0 0 1.2mm;}
+b{font-weight:600;color:#10213a;}
+.note{background:var(--soft);border-left:3px solid var(--gold);padding:3mm 4mm;margin:3mm 0 3.5mm;font-size:8.9pt;color:#33475f;border-radius:0 2px 2px 0;}
+.warn{background:#fff5f3;border-left:3px solid var(--red);padding:3mm 4mm;margin:3mm 0 3.5mm;font-size:8.9pt;color:#5e2a25;border-radius:0 2px 2px 0;}
+.placeholder{background:#fff9e8;border:1px dashed #d9a83a;padding:2.5mm 3mm;font-size:8.4pt;color:#6b4c0d;margin:2.5mm 0;}
+.steps{counter-reset:step;list-style:none;margin-left:0;}
+.steps li{counter-increment:step;position:relative;padding-left:9mm;margin-bottom:2mm;}
+.steps li::before{content:counter(step);position:absolute;left:0;top:.1mm;width:5.6mm;height:5.6mm;border-radius:50%;background:var(--navy);color:#fff;font-size:7.4pt;display:flex;align-items:center;justify-content:center;font-weight:600;}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:8.3pt;line-height:1.35;}
+th{background:#eaf0f8;color:var(--navy);text-align:left;font-weight:600;padding:2mm 2.2mm;border:1px solid var(--line);}
+td{padding:1.8mm 2.2mm;border:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#fafcff;}
+.fig{margin:2mm 0 3.5mm;border:1px solid #cfdae8;border-radius:2px;overflow:hidden;background:#f7f9fc;box-shadow:0 2px 7px rgba(18,35,63,.08);}
+.fig img{display:block;width:100%;height:auto;}
+.fig figcaption{font-size:7.6pt;line-height:1.35;color:#5d708a;padding:2mm 2.5mm;border-top:1px solid #e0e8f2;background:#fbfdff;}
+.fig-wide{width:100%;}
+.fig-half{width:calc(50% - 2mm);display:inline-block;vertical-align:top;margin-right:3mm;}
+.fig-half:nth-of-type(2n){margin-right:0;}
+.fig-row{display:flex;gap:3mm;align-items:flex-start;}
+.fig-row .fig{margin-top:0;}
+.fig-row .fig-half{width:calc(50% - 1.5mm);margin-right:0;}
+.small{font-size:7.8pt;color:var(--muted);}
+.kicker{font-size:7.4pt;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:2mm;}
+/* cover */
+.cover{width:210mm;height:297mm;position:relative;overflow:hidden;background:#08111f;color:#fff;page-break-after:always;break-after:page;padding:24mm 22mm 18mm;display:flex;flex-direction:column;}
+.cover-grid{position:absolute;inset:0;background:radial-gradient(620px 420px at 90% 6%,rgba(59,107,240,.28),transparent 62%),radial-gradient(560px 420px at 0% 100%,rgba(200,138,18,.16),transparent 60%),linear-gradient(140deg,#08111f,#0d1d36 70%,#10233f);}
+.cover-grid::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(154,167,189,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(154,167,189,.06) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 75%);}
+.cover-brand{position:relative;z-index:1;display:flex;gap:3mm;align-items:center;font-size:9pt;letter-spacing:2px;color:#dbe8fb;}
+.cover-mark{width:10mm;height:10mm;border:1px solid rgba(240,180,41,.6);border-radius:2.5mm;display:flex;align-items:center;justify-content:center;color:#f0b429;font-size:7.5pt;font-weight:700;background:rgba(240,180,41,.1);}
+.cover-kicker{position:relative;z-index:1;margin-top:32mm;color:#f0b429;font-size:8pt;letter-spacing:2.4px;font-weight:600;}
+.cover h1{position:relative;z-index:1;margin:5mm 0 0;font-size:37pt;line-height:1.06;letter-spacing:-1.2px;font-weight:700;color:#fff;}
+.cover h1 span{color:#f0b429;}
+.cover-sub{position:relative;z-index:1;margin-top:8mm;font-size:12pt;line-height:1.45;color:#b9c8de;max-width:145mm;}
+.cover-meta{position:relative;z-index:1;display:flex;flex-direction:column;gap:2.2mm;margin-top:22mm;font-size:8.4pt;color:#9fb1c9;}
+.cover-meta b{color:#e8f0fc;font-weight:500;}
+.cover-bottom{position:relative;z-index:1;margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid rgba(154,167,189,.28);padding-top:4mm;font-size:7.8pt;color:#8195b0;}
+/* toc */
+.toc-page-wrap{padding-top:6mm;}
+.toc-kicker{font-size:7.4pt;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:600;}
+.toc-title{font-size:24pt;margin:2mm 0 7mm;color:var(--navy);}
+.toc-row{display:flex;align-items:baseline;gap:2mm;font-size:8.9pt;line-height:1.25;padding:1.15mm 0;border-bottom:1px solid #eef2f7;}
+.toc-row.toc-sub{padding-left:8mm;font-size:8.2pt;color:#40536b;border-bottom:none;}
+.toc-label{flex:0 0 auto;max-width:150mm;}
+.toc-dots{flex:1;border-bottom:1px dotted #c4cfdd;transform:translateY(-1px);min-width:8mm;}
+.toc-page{flex:0 0 10mm;text-align:right;color:var(--navy);font-weight:600;}
+.toc-sub .toc-page{color:#40536b;font-weight:500;}
+/* final */
+.ending{border-top:2px solid var(--gold);padding-top:4mm;margin-top:7mm;font-size:8.4pt;color:var(--muted);}
+.ai-section a{color:#1b355d;text-decoration:underline;text-underline-offset:1.5px;}.ai-section code{font-family:Consolas,'Courier New',monospace;font-size:8.3pt;color:#1b355d;background:#eef3fa;padding:0 .8mm;border-radius:1.5px;}
+a{color:#1b355d;text-decoration:underline;text-underline-offset:1.5px;}
+code{font-family:Consolas,'Courier New',monospace;font-size:8.3pt;color:#1b355d;background:#eef3fa;padding:0 .8mm;border-radius:1.5px;}
+.note b,.warn b{color:inherit;}
+ul.links{margin-left:5mm;}
+ul.links li{margin-bottom:1.4mm;}
+.small code{font-size:7.6pt;}
+</style></head><body>
+
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-brand"><span class="cover-mark">SC</span><span>STREAM-CAD</span></div>
+  <div class="cover-kicker">СРЕДА ОБЩИХ ДАННЫХ · ИИ-АГЕНТЫ</div>
+  <h1>ИИ-агенты СОД:<br><span>руководство<br>пользователя</span></h1>
+  <p class="cover-sub">Институт ИИ-агентов в СОД «Стрим-кад»: 28 должностей-агентов, 258 навыков, конструктор графов и наблюдаемость. Пилотная активация с 27.12.2026 — не экспертная аттестация; решение остаётся за человеком.</p>
+  <div class="cover-meta">
+    <span>Должностей-агентов: <b>28</b></span>
+    <span>Навыков: <b>258</b> · Дисциплин: <b>37</b> · Функций: <b>5</b></span>
+    <span>Шаблонов графов: <b>27</b> = 3 встроенных + 24 должностей</span>
+  </div>
+  <div class="cover-bottom"><span>© Белов А. В., 2026</span><span>Версия 1.0 · 27 декабря 2026</span></div>
+</div>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>Содержание</span></div><div class="body"><div class="toc-page-wrap"><div class="toc-kicker">Содержание</div><h2 class="toc-title">Оглавление</h2><div class="toc-row"><span class="toc-label">1. Введение</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row toc-sub"><span class="toc-label">1.1. Что такое ИИ-агенты института</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row toc-sub"><span class="toc-label">1.2. Границы: агент предлагает — человек решает</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row toc-sub"><span class="toc-label">1.3. Пилотный статус на 27.12.2026</span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row toc-sub"><span class="toc-label">1.4. Как открыть раздел «ИИ-агенты»</span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row"><span class="toc-label">2. Два представления агента</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row toc-sub"><span class="toc-label">2.1. Агент должности и общий граф</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row toc-sub"><span class="toc-label">2.2. Привязка графа к должности</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row"><span class="toc-label">3. Институт в цифрах</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label">3.1. Двадцать восемь должностей</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label">3.2. Навыки: функция × дисциплина × стадия</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label">3.3. Пример: ПЖ-RD-development</span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row"><span class="toc-label">4. Семь вкладок раздела «ИИ-агенты»</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row toc-sub"><span class="toc-label">4.1. Обзор вкладок</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row toc-sub"><span class="toc-label">4.2. Кнопка «Как создать агента?»</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row"><span class="toc-label">5. Агенты института: витрина и карточка</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row toc-sub"><span class="toc-label">5.1. Витрина и фильтры</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row toc-sub"><span class="toc-label">5.2. Карточка должности</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row"><span class="toc-label">6. Запуск агента должности</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row toc-sub"><span class="toc-label">6.1. Форма запуска</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row toc-sub"><span class="toc-label">6.2. Как подбираются навыки</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row toc-sub"><span class="toc-label">6.3. Результат и границы полномочий</span><span class="toc-dots"></span><span class="toc-page">12</span></div><div class="toc-row toc-sub"><span class="toc-label">6.4. Отказ запуска и диагностика</span><span class="toc-dots"></span><span class="toc-page">12</span></div><div class="toc-row"><span class="toc-label">7. Запуски, трасса и решения человека</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label">7.1. История запусков</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label">7.2. Статусы и отмена</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label">7.3. HITL: одобрить, отклонить, отредактировать</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row"><span class="toc-label">8. Конструктор графов и шаблоны</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row toc-sub"><span class="toc-label">8.1. Узлы и режимы графа</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row toc-sub"><span class="toc-label">8.2. Шаблоны: 27 = 3 + 24</span><span class="toc-dots"></span><span class="toc-page">15</span></div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">2</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>Содержание</span></div><div class="body"><div class="toc-page-wrap"><div class="toc-kicker">Содержание</div><h2 class="toc-title">Оглавление · продолжение</h2><div class="toc-row toc-sub"><span class="toc-label">8.3. Граф должности и блок «Навыки должности»</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row toc-sub"><span class="toc-label">8.4. Как собрать агента за 5 минут</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row"><span class="toc-label">9. Навыки: каталог и карточка</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row toc-sub"><span class="toc-label">9.1. Каталог навыков</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row toc-sub"><span class="toc-label">9.2. Карточка навыка</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row toc-sub"><span class="toc-label">9.3. Нормативные ориентиры — не норма</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row"><span class="toc-label">10. Наблюдаемость</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row toc-sub"><span class="toc-label">10.1. Покрытие навыков</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row toc-sub"><span class="toc-label">10.2. Запуски агентов должностей</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row toc-sub"><span class="toc-label">10.3. Трасса запуска</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row"><span class="toc-label">11. Модель, лимиты и стоимость</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row toc-sub"><span class="toc-label">11.1. Модель компании</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row toc-sub"><span class="toc-label">11.2. Лимиты должности и графа</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row toc-sub"><span class="toc-label">11.3. Стоимость и тарифы</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row"><span class="toc-label">12. Права и изоляция компаний</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row"><span class="toc-label">13. ГИП-Ассистент: вкладка «Агенты»</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row toc-sub"><span class="toc-label">13.1. Необязательный клиент</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row toc-sub"><span class="toc-label">13.2. Что доступно в ГИП</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row"><span class="toc-label">14. Ограничения пилота</span><span class="toc-dots"></span><span class="toc-page">22</span></div><div class="toc-row"><span class="toc-label">15. Ошибки и диагностика</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row toc-sub"><span class="toc-label">15.1. Таблица ошибок</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row toc-sub"><span class="toc-label">15.2. Частые вопросы</span><span class="toc-dots"></span><span class="toc-page">24</span></div><div class="toc-row"><span class="toc-label">16. Куда смотреть дальше</span><span class="toc-dots"></span><span class="toc-page">25</span></div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">3</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>1. Введение</span></div><div class="body"><h2>1. Введение</h2>
+<h3>1.1. Что такое ИИ-агенты института</h3>
+<p><b>Институт ИИ-агентов</b> — штат должностей-агентов внутри СОД «Стрим-кад», а не отдельный продукт. Агент должности — это ИИ, который работает от имени должности проектного института: «Архитектор», «Расчётчик», «Нормоконтроль» и других. Один агент — одна должность.</p>
+<p>Работа с агентами, графами и запусками не требует ГИП-Ассистента: институт живёт в СОД. ГИП-Ассистент — необязательный клиент того же хранилища через К7 API.</p>
+<p>На 27.12.2026 в институте:</p>
+<ul>
+<li><b>28 должностей-агентов</b> (12 сохранены, 1 переименована, 3 объединены, 12 новых);</li>
+<li><b>258 навыков v2</b> и 6 старых навыков — всего 264 записи; 37 дисциплин, 53 пары «дисциплина × стадия», 5 функций;</li>
+<li><b>27 шаблонов</b> конструктора графов: 3 встроенных и 24 шаблона должностей;</li>
+<li><b>24 графа должностей</b> созданы и привязаны к должностям.</li>
+</ul>
+<h3>1.2. Границы: агент предлагает — человек решает</h3>
+<p>Агент готовит результат или отчёт: проектное решение, расчёт, состав чертежей, перечень замечаний, справку. Он <b>не меняет</b> статусы документов, замечаний и задач, не утверждает навыки, не выдаёт и не отзывает выдачи, не подписывает и не выпускает документацию.</p>
+<ul>
+<li>Опасные действия выполняются только через подтверждение человеком (HITL).</li>
+<li>Пилотная активация навыков — не экспертная аттестация; нормативные ориентиры не подтверждены построчно.</li>
+<li>Автоматический нормоконтроль не выполняется; «сверка замечаний» остаётся в разработке.</li>
+</ul>
+<div class="note"><b>Звено — это человек плюс агент, а не агент вместо человека.</b> Решение и подпись остаются за специалистом.</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">4</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>1. Введение</span></div><div class="body"><h3>1.3. Пилотный статус на 27.12.2026</h3>
+<p>По решению владельца 27.12.2026 все 258 навыков v2 переведены в <code>approved</code> в режиме пилотной активации: владелец в реестре — «Владелец (пилотная активация)», <code>eval_ref</code> — <code>pilot://v2/&lt;код&gt;</code>. По ним выдано <b>260 активных выдач</b>.</p>
+<table>
+<thead><tr><th>Показатель</th><th>Фактическое состояние на 27.12.2026</th></tr></thead>
+<tbody>
+<tr><td>Должности</td><td>28 канонических; в БД 34 записи <code>Position</code> (28 матрицы v2 + 6 legacy)</td></tr>
+<tr><td>Навыки</td><td>258 навыков v2 + 6 старых = 264 записи, все <code>approved</code></td></tr>
+<tr><td>Выдачи навыков</td><td>304 = 300 <code>active</code> + 4 <code>pending</code>: 260 пилотных активных v2 + 40 старых активных + 4 старых pending</td></tr>
+<tr><td>Закрепление должностей</td><td>34 записи <code>PositionEmployment</code> (компания 1)</td></tr>
+<tr><td>Графы должностей</td><td>24 графа созданы и привязаны</td></tr>
+<tr><td>Нормативные ориентиры</td><td>1223 пункта помечены «НЕ подтверждён — TODO проверить»</td></tr>
+<tr><td>Модель</td><td>из настроек компании (<code>/ai/settings/</code>); тарифы пилотные нулевые</td></tr>
+</tbody>
+</table>
+<p>Старые 6 навыков и их выдачи сохранены. Это <b>не</b> экспертная аттестация: валидация владельцами и проверка 1223 нормативных ориентиров впереди; промпты навыков — черновики по открытым источникам.</p>
+<h3>1.4. Как открыть раздел «ИИ-агенты»</h3>
+<p>В интерфейсе СОД откройте раздел <b>«ИИ-агенты»</b> — он ведёт в конструктор (<code>/agent-builder/graphs/</code>). Сверху — под-навигация из семи вкладок:</p>
+<p><b>Графы агентов → Запуски → Агенты института → Выдачи навыков → Навыки → Находки → Наблюдаемость.</b></p>
+<p>Вкладки «Агенты института», «Выдачи навыков» и «Навыки» видны при включённом флаге <code>AI_CHECKS_ENABLED</code> и доступе к панели института; «Находки» и «Наблюдаемость» — при <code>AI_CHECKS_ENABLED</code>. Справа — кнопка <b>«Как создать агента?»</b>, она ведёт на статью справки «Помощь → ИИ-агенты»: <a href="https://stream-cad.ru/help/ai-agents/">stream-cad.ru/help/ai-agents/</a>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">5</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>2. Два представления агента</span></div><div class="body"><h2>2. Два представления агента</h2>
+<h3>2.1. Агент должности и общий граф</h3>
+<p>В СОД два разных представления ИИ-агента, и их легко перепутать.</p>
+<table>
+<thead><tr><th>Признак</th><th>Агент должности института</th><th>Общий граф конструктора</th></tr></thead>
+<tbody>
+<tr><td>Что это</td><td>ИИ от имени должности института: «Архитектор», «Расчётчик», «Нормоконтроль» и др. Один агент — одна должность</td><td>Произвольная оркестрация узлов: LLM, инструменты, роутеры, ограничители, HITL, память</td></tr>
+<tr><td>Навыки</td><td>Не узлы графа: рантайм подгружает применимые активные навыки (матрица v2 ∩ активные выдачи) по стадии проекта и его активным разделам</td><td>Не подключаются; инструменты берутся из <code>data.tools</code> узлов</td></tr>
+<tr><td>Запуск</td><td>С карточки должности: <code>/institute/agents/&lt;code&gt;/run/</code>; проект обязателен</td><td>Из «Запусков» или редактора; проект не нужен</td></tr>
+<tr><td>Лимиты и аудит</td><td>Лимиты должности, суженный allowlist инструментов, аудит <code>position.*</code></td><td>Лимиты графа, allowlist по <code>data.tools</code></td></tr>
+</tbody>
+</table>
+<p>Граф, привязанный к должности, но запущенный обычным способом без проекта, завершится ошибкой <code>project_required</code> — это правило, а не сбой. Общий запуск графа и запуск агента должности — не одно и то же.</p>
+<h3>2.2. Привязка графа к должности</h3>
+<p>Связь — необязательное поле <b>«Должность института»</b> у графа (<code>AgentGraph.position</code>). Граф, созданный из шаблона должности <code>institute:&lt;code&gt;</code>, привязывается к должности автоматически во всех путях создания: веб-форма, внутренний API конструктора и К7 API.</p>
+<ul>
+<li>Привязка ставится только новому графу или новой версии без привязки; уже существующая привязка не перетирается.</li>
+<li>Изменённый документ, не совпадающий с шаблоном, не привязывается; должность должна быть в реестре БД.</li>
+<li>У должности в компании может быть несколько графов — запуск с её карточки идёт по последнему изменённому.</li>
+<li>Привязанный граф при запуске с карточки должности получает блок «Навыки должности» в системный промпт LLM-узлов (роль-промпт узла сохраняется), суженный allowlist, лимиты должности и аудит.</li>
+</ul></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">6</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>3. Институт в цифрах</span></div><div class="body"><h2>3. Институт в цифрах</h2>
+<h3>3.1. Двадцать восемь должностей</h3>
+<p>Матрица v2 на 27.12.2026: <b>28 должностей</b>. Группы:</p>
+<ul>
+<li><b>Дисциплинарные ведущие (19):</b> Архитектор, Инженер ВК, Инженер генплана, Конструктор КР/КЖ/КМ, Инженер ОВ, Инженер СС, Инженер ЭОМ, Технолог, Инженер автоматизации и диспетчеризации, Инженер СПА, Инженер ПОС, Инженер ООС, Инженер ПБ, Инженер ТБЭ, Инженер ОДИ, Инженер-сметчик, Инженер ГС, Инженер автомобильных дорог, Инженер железнодорожных путей.</li>
+<li><b>Сквозные ролевые (4):</b> Расчётчик, Чертёжник, Нормоконтроль, Проверяющий — у них соответственно 51, 48, 53 и 53 навыка.</li>
+<li><b>Управление и экспертиза (5):</b> Ассистент ГИП, Диспетчер бригады, Контроль лимитов и квот, Экспертиза чужих проектов, Независимый верификатор.</li>
+</ul>
+<p>Четыре должности без навыков — Диспетчер бригады, Контроль лимитов и квот, Экспертиза чужих проектов, Независимый верификатор — шаблона и запуска не получают. Остальные <b>24 должности</b> с навыками дают 24 шаблона.</p>
+<p>Происхождение штата: 12 должностей сохранены, 1 переименована («Конструктор КР/КЖ/КМ»), 3 объединены (Чертёжник, Расчётчик, Проверяющий), 12 новых.</p>
+<h3>3.2. Навыки: функция × дисциплина × стадия</h3>
+<p>Навык — это что агент умеет делать, для какого раздела и на какой стадии. Код навыка — <code>{дисциплина}-{стадия}-{функция}</code>, например <code>ПЖ-RD-development</code>.</p>
+<p><b>258 навыков = 37 дисциплин × 53 пары «дисциплина × стадия» × 5 функций.</b> По стадиям: ПП — 54, ПД — 99, РД — 105. По функциям: разработка — 53, расчёт — 51, чертёж — 48, нормоконтроль — 53, проверка — 53.</p>
+<p><b>Функций пять:</b> разработка (<code>development</code>), расчёт (<code>calculation</code>), чертёж (<code>drawing</code>), нормоконтроль (<code>normcontrol</code>), проверка (<code>review</code>).</p>
+<p>Применимость функций: разработка, нормоконтроль и проверка есть у всех 53 пар; расчёта нет у ОДИ-ПД и ИД-ПД; чертежа нет у ПЗ-ПП, ПЗ-ПД, СМ-ПД, ОДИ-ПД, ИД-ПД.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">7</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>3. Институт в цифрах</span></div><div class="body"><p><b>Дисциплины по стадиям:</b></p>
+<table>
+<thead><tr><th>Стадия</th><th>Дисциплины</th></tr></thead>
+<tbody>
+<tr><td>ПП (11)</td><td>ПЗ, ПЗУ, АР, КР, ЭС, ВС, ВО, ОВ, СС, ГС, ТХ</td></tr>
+<tr><td>ПД (21)</td><td>те же + ПОС, ООС, ПБ, ТБЭ, ОДИ, СМ, ИД, ПО, ТКР, ЗС</td></tr>
+<tr><td>РД (21)</td><td>АР, КР, КЖ, КМ, ОВ, ВК, ЭОМ, СПА, СС, АК, ТХ, АД, ПЖ, ЭВ, ЭК, НВ, НК, ГСН, ГСВ, ТС, ЭН</td></tr>
+</tbody>
+</table>
+<h3>3.3. Пример: ПЖ-RD-development</h3>
+<p>У должности <b>«Инженер железнодорожных путей»</b> (<code>rail-engineer</code>) матрица назначает один навык — <code>ПЖ-RD-development</code>. Остальные четыре навыка ПЖ-РД — расчёт, чертёж, нормоконтроль, проверка — закреплены за сквозными должностями:</p>
+<ul>
+<li>расчёт — <b>Расчётчик</b> (<code>calculator</code>);</li>
+<li>чертёж — <b>Чертёжник</b> (<code>drafter</code>);</li>
+<li>нормоконтроль — <b>Нормоконтроль</b> (<code>normcontrol</code>);</li>
+<li>проверка — <b>Проверяющий</b> (<code>reviewer</code>).</li>
+</ul>
+<p>Так устроена вся матрица: разработку по дисциплине ведёт её ведущая должность (у ТКР и ЗС — со-ведущие), расчёт — Расчётчик, чертёж — Чертёжник, нормоконтроль — Нормоконтроль, проверку — Проверяющий.</p>
+<div class="note"><b>Что внутри навыка.</b> Навык — не «промпт», а должностная инструкция: назначение, границы, входы и выходы, метод (шаги), чек-лист, критерии приёмки, правила цитирования и воздержания, нормативные ориентиры, примеры и источники. Содержимое — в карточке навыка (раздел 9).</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">8</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>4. Семь вкладок раздела «ИИ-агенты»</span></div><div class="body"><h2>4. Семь вкладок раздела «ИИ-агенты»</h2>
+<h3>4.1. Обзор вкладок</h3>
+<table>
+<thead><tr><th>Вкладка</th><th>Адрес</th><th>Что там</th></tr></thead>
+<tbody>
+<tr><td>Графы агентов</td><td><code>/agent-builder/graphs/</code></td><td>Графы компании, создание пустого графа или графа из шаблона, переход в редактор, версии</td></tr>
+<tr><td>Запуски</td><td><code>/agent-builder/runs/</code></td><td>История запусков: статус, граф, токены, стоимость, ошибка; монитор запуска, события, спаны, HITL, отмена, трасса</td></tr>
+<tr><td>Агенты института</td><td><code>/institute/agents/</code></td><td>Витрина 28 должностей, фильтры «стадия × дисциплина»; карточка должности: профиль, навыки, выдачи и аттестация, кнопка «Запустить агента должности»</td></tr>
+<tr><td>Выдачи навыков</td><td><code>/institute/grants/</code></td><td>Выдачи навыков компании, фильтры и действия approve / issue / attest / suspend / revoke в нативном интерфейсе (что можно делать — в руководстве по администрированию)</td></tr>
+<tr><td>Навыки</td><td><code>/institute/skills/</code></td><td>Каталог 264 записей (258 v2 + 6 старых), фильтры, карточка навыка с исследовательской карточкой</td></tr>
+<tr><td>Находки</td><td><code>/institute/reviews/</code>, <code>/institute/findings/</code></td><td>Панель ИИ-проверок документов: задачи сверки и находки. К навыкам и запускам агентов должностей отношения не имеет</td></tr>
+<tr><td>Наблюдаемость</td><td><code>/institute/observability/</code></td><td>Покрытие навыков, запуски агентов должностей, общие трассы прогонов</td></tr>
+</tbody>
+</table>
+<p class="small">Видимость вкладок: «Агенты института», «Выдачи навыков», «Навыки» — при <code>AI_CHECKS_ENABLED</code> и доступе к панели института; «Находки» и «Наблюдаемость» — при <code>AI_CHECKS_ENABLED</code>. «Графы агентов» и «Запуски» видны ролям с доступом на запись в конструктор (admin / ГИП).</p>
+<h3>4.2. Кнопка «Как создать агента?»</h3>
+<p>Справа в под-навигации — одна кнопка <b>«Как создать агента?»</b>. Она ведёт на статью справки «Помощь → ИИ-агенты» (<a href="https://stream-cad.ru/help/ai-agents/">stream-cad.ru/help/ai-agents/</a>); в редакторе графа её дубля нет. Под навигацией — сворачиваемый блок <b>«Что означают вкладки»</b> с краткой расшифровкой каждой вкладки.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">9</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>5. Агенты института: витрина и карточка</span></div><div class="body"><h2>5. Агенты института: витрина и карточка</h2>
+<h3>5.1. Витрина и фильтры</h3>
+<p>Вкладка <b>«Агенты института»</b> (<code>/institute/agents/</code>) — витрина 28 должностей. В таблице: <b>Должность, Код, Отдел, Происхождение</b> (сохранена / переименована / объединена / новая), <b>Навыков, Статус в реестре</b>.</p>
+<p>Фильтры: <b>Стадия</b>, <b>Дисциплина</b>, <b>Поиск по названию</b>, кнопка <b>«Показать»</b>. Витрина показывает 28/28 канонических должностей матрицы v2 (в БД могут быть и legacy-должности — они в витрину не входят).</p>
+<h3>5.2. Карточка должности</h3>
+<p>Карточка открывается по коду: <code>/institute/agents/&lt;code&gt;/</code>. Разделы карточки:</p>
+<ul>
+<li><b>Профиль:</b> функции, дисциплины, стадии, роль должности.</li>
+<li><b>Политика:</b> модели, лимиты, allowlist инструментов, полномочия.</li>
+<li><b>Навыки:</b> таблица навыков должности с применимостью и статусом версии; коды и названия ведут на карточку навыка.</li>
+<li><b>Выдачи и аттестация:</b> активные выдачи и история аттестации (кто, когда, протокол), отзывы.</li>
+<li><b>Граф компании:</b> привязанный к должности граф.</li>
+</ul>
+<p>В карточке — кнопка <b>«Запустить агента должности»</b>, она открывает форму <code>/institute/agents/&lt;code&gt;/run/</code> (раздел 6).</p>
+<div class="note"><b>Если должность не открывается.</b> Код не из канонической матрицы v2 — <code>position_unknown</code> (прод-коды kept-должностей сопоставляются с каноническими slug-ами слоем алиасов). Должности нет в реестре БД — <code>position_not_registered</code>; её выдачи и панель не видны, действия вернут 403, если нет <code>PositionEmployment</code> вашей компании.</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">10</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>6. Запуск агента должности</span></div><div class="body"><h2>6. Запуск агента должности</h2>
+<h3>6.1. Форма запуска</h3>
+<p>Откройте карточку должности и нажмите <b>«Запустить агента должности»</b> — откроется форма <code>/institute/agents/&lt;code&gt;/run/</code>.</p>
+<ol class="steps">
+<li><b>Проект</b> — обязателен. Стадия берётся из проекта (<code>Project.stage</code>); по ней и активным разделам подбираются навыки должности.</li>
+<li><b>Раздел (необязательно)</b> — можно сузить запуск до одного раздела; пусто — все активные разделы проекта.</li>
+<li><b>Поручение (входные данные)</b> — что именно должен сделать агент; текст до 4000 знаков.</li>
+<li>Нажмите <b>«Запустить агента должности»</b>. Успешный запуск открывает страницу запуска; повтор отправки с тем же скрытым ключом формы возвращает тот же запуск.</li>
+</ol>
+<p class="small">Прямой запуск из редактора графа кнопкой «Запустить» не передаёт проект и для графа должности завершится ошибкой <code>project_required</code> — это правило, а не сбой. В редакторе рядом с предупреждением есть переход «Запустить агента должности».</p>
+<h3>6.2. Как подбираются навыки</h3>
+<p>Рантайм работает по цепочке: <b>проект → стадия → активные разделы → дисциплины → навыки должности</b>.</p>
+<ul>
+<li>Навыки должности = матрица v2 <b>∩</b> активные выдачи на утверждённые версии (<code>SkillGrant.status='active'</code> и <code>Skill.status='approved'</code>).</li>
+<li>Активные разделы проекта дают дисциплины; архивные и <code>COMMON</code> игнорируются; необязательное сужение <code>section_code</code> ограничивает набор.</li>
+<li>Навыки не перечисляются в графе: рантайм подгружает только применимые активные навыки в системный промпт LLM-узлов.</li>
+<li>Нет доступных навыков — отказ <code>no_available_skills</code> с диагностикой: стадия, дисциплины, какие коды допускает матрица, сколько у должности активных выдач.</li>
+</ul></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">11</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>6. Запуск агента должности</span></div><div class="body"><h3>6.3. Результат и границы полномочий</h3>
+<p>Агент должности выдаёт <b>предложение или отчёт</b>: проектное решение, расчёт, состав чертежей, перечень замечаний, справку. Границы (И1):</p>
+<ul>
+<li>не меняет статусы документов, замечаний и задач;</li>
+<li>не утверждает навыки, не выдаёт и не отзывает выдачи;</li>
+<li>не подписывает и не выпускает документацию;</li>
+<li>опасные действия — только через подтверждение человеком (HITL).</li>
+</ul>
+<p>Решение принимает и подпись ставит человек. Результат и ход выполнения смотрите в запуске и трассе (разделы 7 и 10).</p>
+<h3>6.4. Отказ запуска и диагностика</h3>
+<p>На форме запуска отказ показывается красным блоком «Запуск отклонён (код ошибки)» с текстом диагностики.</p>
+<table>
+<thead><tr><th>Код</th><th>Что означает и что сделать</th></tr></thead>
+<tbody>
+<tr><td><code>no_available_skills</code></td><td>Нет ни одного доступного навыка для этого проекта: проверьте стадию и активные разделы проекта, наличие выдачи <code>active</code> на <code>approved</code>-версию в «Выдачах навыков»</td></tr>
+<tr><td><code>graph_not_bound</code></td><td>К должности в компании не привязан граф: создайте граф из шаблона должности (привяжется сам) или привяжите существующий в «Графах агентов» полем «Должность института»</td></tr>
+<tr><td><code>project_required</code></td><td>Запуск графа должности без проекта: запускайте с карточки должности, а не из редактора</td></tr>
+<tr><td><code>stage_invalid</code>, <code>no_active_sections</code></td><td>У проекта не распознана стадия или нет активных разделов (в том числе после сужения разделом) — задайте стадию ПП/ПД/РД и активные разделы</td></tr>
+<tr><td><code>position_unknown</code>, <code>position_not_registered</code></td><td>Код должности не из канонической матрицы v2 или должности нет в реестре БД — проверьте код/алиас и импорт реестра v2</td></tr>
+</tbody>
+</table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">12</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>7. Запуски, трасса и решения человека</span></div><div class="body"><h2>7. Запуски, трасса и решения человека</h2>
+<h3>7.1. История запусков</h3>
+<p>Вкладка <b>«Запуски»</b> (<code>/agent-builder/runs/</code>) — история запусков компании: статус, граф, время, токены, стоимость, ошибка. Фильтры по статусу и графу. Клик по строке открывает монитор запуска: события, спаны, HITL, отмена и трасса.</p>
+<p>Запуски агентов должностей дополнительно видны в «Наблюдаемости» — панель «Запуски агентов должностей» (раздел 10.2) с фильтрами по должности, статусу и периоду, экспортом CSV и трассой «должность → навык → <code>prompt_ref</code> → инструмент».</p>
+<h3>7.2. Статусы и отмена</h3>
+<p>Терминальные статусы запуска: <code>succeeded</code>, <code>failed</code>, <code>cancelled</code>, <code>budget_exceeded</code>, <code>guardrail_blocked</code>. Превышение лимита фиксируется в <code>budget_exceeded</code> с указанием лимита.</p>
+<ul>
+<li><b>Отмена:</b> кнопка «Остановить» → <code>cancelled</code>.</li>
+<li><b>HITL-таймаут:</b> истёк <code>approval_timeout_ms</code> → <code>human_timeout</code>; потерян воркер → <code>worker_lost</code>.</li>
+<li><b>Перезапуск:</b> панели наблюдаемости только читают; перезапуск — из карточки должности или конструктора.</li>
+</ul>
+<h3>7.3. HITL: одобрить, отклонить, отредактировать</h3>
+<p>Узел <code>human-in-the-loop</code> ставит запуск на паузу с сообщением и набором вариантов. На паузе доступны три решения:</p>
+<ul>
+<li><b>«Одобрить»</b> (<code>approve</code>) — запуск продолжается;</li>
+<li><b>«Отклонить»</b> (<code>reject</code>) — запуск получает статус <code>failed</code>, код <code>human_rejected</code>;</li>
+<li><b>«Отредактировать»</b> (<code>edit</code>) — исправленные данные передаются дальше (JSON в поле «Данные»).</li>
+</ul>
+<p>Для общих графов опасный инструмент, доступный от <code>start</code> без ограничителя или HITL, не проходит валидацию — <code>missing_guardrail</code>. Для агента должности опасные действия идут через тот же контур подтверждения человеком.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">13</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>8. Конструктор графов и шаблоны</span></div><div class="body"><h2>8. Конструктор графов и шаблоны</h2>
+<h3>8.1. Узлы и режимы графа</h3>
+<p>Где работать: «Графы агентов» → «Создать граф» (пустой) или «Создать из шаблона» → редактор. <b>Восемь типов узлов:</b></p>
+<ul>
+<li><code>start</code>, <code>end</code> — вход и выход;</li>
+<li><code>llm</code> — модель, <code>prompt</code>, <code>system_prompt</code>, <code>tools</code>, <code>max_steps</code>, <code>handoffs</code>, <code>temperature</code>, <code>output_schema</code>;</li>
+<li><code>tool</code> — <code>tool_name</code>, <code>input_schema</code>, <code>dangerous</code>, <code>requires_approval</code>, <code>idempotent</code>, <code>timeout_ms</code>, <code>retries</code>;</li>
+<li><code>router</code> — условия на рёбрах; <code>default</code> всегда истинно; ошибки <code>no_matching_edge</code> / <code>invalid_condition</code>;</li>
+<li><code>guardrail</code> — <code>injection_defense</code>, <code>max_length</code>, <code>forbidden_patterns</code>, <code>allowed_tools</code>, regex; стадии <code>input</code> / <code>output</code> / <code>tool</code>; действие <code>block</code>;</li>
+<li><code>human-in-the-loop</code> — <code>message</code>, <code>approval_timeout_ms</code>, <code>options</code>;</li>
+<li><code>memory</code> — <code>key</code>, режимы <code>read</code> / <code>write</code> / <code>append</code>.</li>
+</ul>
+<p>Режимы графа: <b>workflow</b> (последовательные шаги), <b>agent</b> (LLM сама выбирает инструмент или завершение, ограничено <code>max_steps</code>), <b>multi-agent</b> (плюс передачи <code>handoff</code>, ограничено <code>max_handoffs</code>).</p>
+<p class="small">Лимиты графа по умолчанию: <code>max_steps</code> = 20, <code>max_tokens</code> = 100000, <code>timeout_ms</code> = 60000, <code>retries</code> = 1, <code>max_handoffs</code> = 5; <code>max_cost</code> и <code>stop_rule</code> не заданы.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">14</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>8. Конструктор графов и шаблоны</span></div><div class="body"><h3>Сохранение, версии и перенос</h3>
+<ul>
+<li>Граф сохраняется как новая неизменяемая версия; конфликт версий — 409 <code>version_conflict</code>.</li>
+<li>Валидация при сохранении возвращает 422 с перечнем замечаний по узлам и связям.</li>
+<li>Несохранённый черновик живёт локально в браузере — при открытии можно «Восстановить черновик» или «Отбросить».</li>
+<li>Импорт/экспорт JSON — кнопки в редакторе; импорт применяет документ как новую версию, ошибочный импорт открытый граф не меняет.</li>
+<li>Секреты в графе запрещены (<code>secret_in_graph</code>): допустимы только ссылки на переменные <code>$VAR</code> / <code>${VAR}</code> / <code>env:VAR</code>; ключи провайдеров хранятся в настройках ИИ компании.</li>
+</ul>
+<h3>8.2. Шаблоны: 27 = 3 + 24</h3>
+<ul>
+<li><b>3 встроенных:</b> «Чат-бот поддержки», «RAG-агент», «Подтверждение человеком».</li>
+<li><b>24 шаблона должностей</b> <code>institute:&lt;code&gt;</code> — по одному на каждую должность с навыками; название «Агент должности: …».</li>
+</ul>
+<p>Граф должности — валидный workflow <code>start → LLM (роль-промпт должности) → end</code>, без инструментов, guardrail и HITL. Шаблон подставляет приоритетную модель политики (<code>GigaChat-4-708B-A41</code>); фактические 24 графа должностей на проде созданы на <code>GigaChat-2-Max</code>. Список шаблонов един для СОД и К7 API.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">15</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>8. Конструктор графов и шаблоны</span></div><div class="body"><h3>8.3. Граф должности и блок «Навыки должности»</h3>
+<p>В редакторе графа должности есть блок <b>«Навыки должности»</b>: таблица навыков, назначенных этой должности (код, название, применимость, число активных выдач). Коды и названия кликабельны и ведут на карточку навыка; ссылка «Все навыки (258) →» ведёт в каталог. У графа без должности блока нет.</p>
+<p>Текст блока прямо говорит: при запуске агента должности (с карточки должности, с выбором проекта и стадии) рантайм подгружает применимые активные навыки из реестра по стадии и фактическим разделам проекта; при обычном графическом запуске вне должности навыки не подключаются.</p>
+<div class="note"><b>Это граф должности «…».</b> Агент должности запускается с выбором проекта и стадии — нажмите «Запустить агента должности». Кнопка «Запустить» в этом редакторе не передаёт проект и для графа должности завершится ошибкой <code>project_required</code>.</div>
+<h3>8.4. Как собрать агента за 5 минут</h3>
+<ol class="steps">
+<li>«Графы агентов» → «Создать граф» (или возьмите «RAG-агент» / «Подтверждение человеком»).</li>
+<li>Сохраните версию.</li>
+<li>Запустите с входом-объектом, например <code>{"query": "Проверь RFI"}</code>.</li>
+<li>Для агента с инструментом включите режим <code>agent</code>, задайте <code>tools</code> (например, <code>search_project_documents</code>), а опасный инструмент отрежьте от <code>start</code> ограничителем или узлом <code>human-in-the-loop</code> — иначе валидация вернёт <code>missing_guardrail</code>.</li>
+<li>На паузе HITL примите «Одобрить», «Отклонить» или «Отредактировать» (JSON в поле «Данные»); затем смотрите статус, трассу и спаны.</li>
+</ol>
+<p>Для агента должности вместо шага 4 достаточно создать граф из шаблона должности и запустить его с карточки должности.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">16</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>9. Навыки: каталог и карточка</span></div><div class="body"><h2>9. Навыки: каталог и карточка</h2>
+<h3>9.1. Каталог навыков</h3>
+<p>Вкладка <b>«Навыки»</b> (<code>/institute/skills/</code>) — каталог: <b>264 записи = 258 навыков v2 + 6 старых</b>. В строке — код, название, дисциплина / стадия / функция, должность-держатель, статус, версия, число активных выдач своей компании.</p>
+<p>Фильтры: поиск (<code>q</code>), статус версии, каталог («новые v2» / «старые»), дисциплина, стадия, функция, должность-держатель; счётчики; пагинация по 25. Вверху — сворачиваемый блок «Что такое навык и как работают фильтры».</p>
+<h3>9.2. Карточка навыка</h3>
+<p>Карточка открывается по коду (<code>/institute/skills/&lt;code&gt;/</code>). Сначала — <b>паспорт</b>: дисциплина, стадия, функция, применимость, должности-держатели, версия, статус, владелец, <code>eval_ref</code>. Затем — <b>исследовательская карточка v2</b>:</p>
+<ul>
+<li>назначение (<code>purpose</code>), границы (<code>scope</code>);</li>
+<li>входы и выходы, метод (шаги), чек-лист, критерии приёмки (<code>acceptance_criteria</code>);</li>
+<li>правила цитирования и воздержания, нормы, примеры (черновые eval-кейсы), пробелы, источники.</li>
+</ul>
+<p>Внизу — фактические выдачи своей компании. Для старых навыков без карточки показано то, что есть в реестре СОД. Карточка навыка — <b>только чтение</b>; действия с версиями и выдачами — в «Выдачах навыков» и «Навыках» (см. руководство по администрированию).</p>
+<h3>9.3. Нормативные ориентиры — не норма</h3>
+<div class="warn"><b>Нормы — ориентир, НЕ подтверждён.</b> Все 1223 пункта помечены «TODO: проверить», карточка — черновик (<code>needs_owner_review</code>). Ссылаться на нормативный ориентир как на подтверждённую норму агент не вправе; проверка норм владельцами впереди.</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">17</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>10. Наблюдаемость</span></div><div class="body"><h2>10. Наблюдаемость</h2>
+<h3>10.1. Покрытие навыков</h3>
+<p><code>/institute/observability/skill-coverage/</code> — таблица «должность × дисциплина × стадия × функция» со статусами:</p>
+<ul>
+<li><code>active</code> — есть активная выдача; <code>approved</code> — версия утверждена, выдачи нет;</li>
+<li><code>draft</code>, <code>retired</code>, <code>missing</code> — навыка нет в реестре БД.</li>
+</ul>
+<p>Фильтры: должность, дисциплина, стадия, функция, статус (+ <code>not_attested</code> — любой не active), итоги и счётчик неаттестованных пар. Панель только читает и ничего не аттестует.</p>
+<h3>10.2. Запуски агентов должностей</h3>
+<p><code>/institute/observability/position-runs/</code> — запуски привязанных к должности графов своей компании: статус, ошибка, токены, стоимость (или «неизвестно»), латентность, навыки, allowlist инструментов.</p>
+<p>Фильтры: должность, статус, период (даты или 7/30 дней), пагинация. Экспорт CSV по тем же фильтрам: <code>/institute/observability/position-runs/export.csv</code>. Панели только чтение (POST → 405); чужой запуск по id → 404; при выключенном <code>AI_CHECKS_ENABLED</code> → 404.</p>
+<h3>10.3. Трасса запуска</h3>
+<p><code>/institute/observability/position-runs/&lt;id&gt;/</code> — цепочка «должность → навык → <code>prompt_ref</code> → инструмент» из события <code>position.context</code>, спаны <code>node</code> / <code>llm</code> / <code>tool</code> / <code>guardrail</code> / <code>human</code> (модель, длительность, токены) и whitelisted-записи журнала аудита. Сырые промпты, ответы LLM и секреты не показываются. Общие трассы прогонов — <code>/institute/observability/traces/</code>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">18</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>11. Модель, лимиты и стоимость</span></div><div class="body"><h2>11. Модель, лимиты и стоимость</h2>
+<h3>11.1. Модель компании</h3>
+<p><b>Единый выбор модели:</b> модель для всех ИИ и графов выбирается в настройках компании (<code>/ai/settings/</code>). Поле модели в LLM-узле графа и <code>primary_model</code> / <code>fallback_model</code> должности игнорируются. Если у компании включены системные настройки (<code>llm_use_system=True</code>), используется системная модель.</p>
+<p>Приоритетная модель компании 1 — <code>GigaChat/GigaChat-4-708B-A41</code> (Cloud.ru, тестовый бесплатный режим); резервная — <code>GigaChat-2-Max</code>. Фактические 24 графа должностей на проде созданы с моделью <code>GigaChat-2-Max</code>. Автоматического переключения на резервную модель при ошибке нет.</p>
+<p class="small">Настройка модели — задача администратора; пошагово — в «ИИ-Институт СОД: администрирование и настройка», раздел 6.</p>
+<h3>11.2. Лимиты должности и графа</h3>
+<ul>
+<li><b>Лимиты должности:</b> стоимость 150.00, время 1800 с, параллельных задач 3.</li>
+<li>Действует более строгий из лимитов графа и должности; <code>max_steps</code> и <code>max_tokens</code> политика должности не меняет.</li>
+<li><code>Position.parallel_tasks</code> рантаймом не применяется — он однопоточный, узлы исполняются последовательно.</li>
+<li>У шаблона графа <code>timeout_ms</code> = 60000, поэтому фактический потолок времени — минимальный из лимитов.</li>
+</ul>
+<h3>11.3. Стоимость и тарифы</h3>
+<p><b>Тарифы пилотные нулевые:</b> в <code>AI_LLM_PRICE_TABLE</code> записи с <code>input_per_1k</code> = <code>output_per_1k</code> = 0 (GigaChat-2-Max, GigaChat-2 и версии, GigaChat-4-708B-A41 и др.). Пока тариф не задан, <code>cost_status = unknown</code>, в панелях — «неизвестно (тариф не задан)», а не ноль.</p>
+<p>В рантайме графов должности лимит <code>max_cost</code> сравнивается с накопленной известной стоимостью; неизвестная цена в неё не входит. Код <code>cost_unknown</code> действует в контуре координатора навыков (<code>SkillRun</code>, <code>llm_limits</code>), а не в рантайме <code>agent_builder</code>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">19</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>12. Права и изоляция компаний</span></div><div class="body"><h2>12. Права и изоляция компаний</h2>
+<ul>
+<li><b>Панели института</b> закрыты гейтом <code>AI_CHECKS_ENABLED</code> (иначе 404), <code>login_required</code> (аноним → 302 на вход) и <code>ensure_panel_access</code> (пользователь привязан к компании или superuser; иначе 403).</li>
+<li><b>Действия</b> (утвердить, выдать, аттестовать, приостановить, отозвать) — только staff ∧ право управления аттестацией (<code>can_manage_attestation</code>, роли администратора института); иначе POST → 403.</li>
+<li><b>Company scope по <code>PositionEmployment</code>:</b> должность закреплена за компанией и владельцем-человеком. Пользователь видит и меняет выдачи, запуски и должности только своей компании; staff чужой компании не видит и не может менять чужие данные; superuser видит все компании.</li>
+<li>Чужой запуск по id → 404, чужое действие → 403.</li>
+<li>Если у должности нет <code>PositionEmployment</code> — её выдачи и должности в панели не видны, а действия возвращают 403. Для пилота 34 записи заведены на компанию 1.</li>
+</ul>
+<div class="note"><b>Пользователю</b> для работы с агентом должности достаточно доступа к панели института своей компании. Если при запуске или просмотре вы получили 403 или пустой список — обратитесь к администратору компании: проверьте привязку пользователя к компании и <code>PositionEmployment</code> должности.</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">20</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>13. ГИП-Ассистент: вкладка «Агенты»</span></div><div class="body"><h2>13. ГИП-Ассистент: вкладка «Агенты»</h2>
+<h3>13.1. Необязательный клиент</h3>
+<p>СОД самодостаточен: конструктор, графы, запуски, HITL, история и трасса работают в нём без ГИП. <b>ГИП-Ассистент — необязательный клиент</b> того же хранилища по К7 API (<code>/api/v1/agent-builder/…</code>). Графы со всеми версиями, шаблоны (тот же список 27 = 3 + 24), запуски и трассы хранятся в СОД; ГИП не держит копий и ничего не синхронизирует очередями. Созданное в СОД сразу видно в ГИП (при включённой интеграции) и наоборот. Если ГИП выключен или недоступен, СОД работает.</p>
+<p class="small">ГИП-Ассистент — отдельный продукт в разработке; публичного доступа нет. Раздел приведён для среды ГИП, где вкладка «Агенты» включена.</p>
+<h3>13.2. Что доступно в ГИП</h3>
+<p>В ГИП откройте проект → «Агенты». В разделе две вкладки:</p>
+<ul>
+<li><b>«Конструктор графов»</b> (<code>/projects/:projectId/agents</code>) — создать или отредактировать граф агента;</li>
+<li><b>«Запуски и история»</b> (<code>/projects/:projectId/agents/runs</code>) — запустить граф или шаблон, следить за выполнением, принимать HITL-решения, смотреть трассу и replay.</li>
+</ul>
+<p>Шаблоны сгруппированы: «Встроенные шаблоны СОД» (метка «СОД») и «Агенты института (шаблоны должностей)» (метка «Институт»). Шаблон должности можно открыть в конструкторе или запустить — ГИП создаёт из него граф и запускает версию. Полноценный запуск агента должности с подгрузкой навыков по проекту, стадии и разделам — с карточки должности в СОД.</p>
+<p>Вкладка «Агенты» видна только при включённой интеграции с СОД (<code>SOD_AGENT_BUILDER_ENABLED=true</code> и настроены <code>SOD_BASE_URL</code>, <code>SOD_AGENT_BUILDER_TOKEN</code>, <code>SOD_AGENT_BUILDER_PROJECT_MAP</code>). Если интеграция выключена, вкладка скрывается, а остальные разделы проекта работают как обычно.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">21</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>14. Ограничения пилота</span></div><div class="body"><h2>14. Ограничения пилота</h2>
+<ul>
+<li><b>Однопоточность:</b> узлы графа исполняются последовательно; <code>parallel_tasks</code> политики должности рантаймом не применяется.</li>
+<li><b>Промпты — черновики по открытым источникам:</b> 258 промптов навыков наполнены из исследовательских карточек (роль, границы, входы/выходы, метод, чек-лист, критерии приёмки, цитирование, воздержание, эскалация человеку). Нормативные ориентиры помечены «TODO: проверить» (1223 пункта) и подтверждёнными нормами не являются. Навыки активированы как пилот, а не аттестованы экспертами.</li>
+<li><b>Нет адаптеров</b> нормативных баз, CAD и Office — соответствующие инструменты не выдаются.</li>
+<li><b>Модели:</b> используется модель, выбранная в настройках компании (или системная); модель LLM-узла и политики должности игнорируется. Автоматического переключения на резервную модель нет.</li>
+<li><b>HITL-таймауты:</b> истёк <code>approval_timeout_ms</code> — <code>human_timeout</code>; потерян воркер — <code>worker_lost</code>. Панели наблюдаемости только читают: перезапуск — из карточки должности или конструктора.</li>
+<li><b>Отмена</b> — «Остановить» → <code>cancelled</code>; терминальные статусы: <code>succeeded</code>, <code>failed</code>, <code>cancelled</code>, <code>budget_exceeded</code>, <code>guardrail_blocked</code>.</li>
+</ul>
+<div class="warn"><b>Честная граница пилота.</b> Автономное суждение за инженера не заявляется; автоматический нормоконтроль не выполняется; «сверка замечаний» остаётся в разработке. Решение и подпись — за человеком.</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">22</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>15. Ошибки и диагностика</span></div><div class="body"><h2>15. Ошибки и диагностика</h2>
+<h3>15.1. Таблица ошибок</h3>
+<table>
+<thead><tr><th>Что видите</th><th>Что значит и что сделать</th></tr></thead>
+<tbody>
+<tr><td><code>no_available_skills</code></td><td>У должности нет ни одного доступного навыка для этого проекта: проверьте стадию и активные разделы (архивные и <code>COMMON</code> игнорируются), наличие выдачи <code>active</code> на <code>approved</code>-версию (журнал «Выдачи навыков»)</td></tr>
+<tr><td><code>position_unknown</code></td><td>Код должности не входит в каноническую матрицу v2: проверьте код или алиас (прод-коды kept-должностей сопоставляются с каноническими slug-ами)</td></tr>
+<tr><td><code>position_not_registered</code></td><td>Должности нет в реестре БД: сначала импортировать реестр v2; автоматически должности не заводятся</td></tr>
+<tr><td><code>stage_invalid</code>, <code>no_active_sections</code></td><td>У проекта не распознана стадия или нет активных разделов (в том числе после сужения разделом): задайте стадию ПП/ПД/РД и активные разделы</td></tr>
+<tr><td><code>graph_not_bound</code></td><td>К должности не привязан граф: создайте граф из шаблона должности или привяжите существующий полем «Должность института»</td></tr>
+<tr><td><code>project_required</code></td><td>Граф должности запущен без проекта (обычным способом из редактора): запускайте с карточки должности</td></tr>
+<tr><td>403</td><td>Нет доступа к панели, нет права на действие или у должности нет <code>PositionEmployment</code> вашей компании: сверьте компанию, роль (staff ∧ <code>can_manage_attestation</code>) и закрепление</td></tr>
+<tr><td>404 или пустой список</td><td>Выключен <code>AI_CHECKS_ENABLED</code>; неизвестный код; фильтр ничего не нашёл; чужой запуск; у компании нет закреплённых должностей</td></tr>
+<tr><td><code>cost_status=unknown</code></td><td>Для модели нет тарифа в <code>AI_LLM_PRICE_TABLE</code>: отображается «неизвестно (тариф не задан)», а не ноль</td></tr>
+<tr><td><code>tool_not_allowed</code></td><td>Попытка вызвать инструмент вне allowlist должности: вызов заблокирован и записан в аудит <code>position.tool_denied</code></td></tr>
+<tr><td><code>missing_guardrail</code></td><td>Опасный инструмент доступен от <code>start</code> без ограничителя или HITL: добавьте <code>guardrail</code> или <code>human-in-the-loop</code></td></tr>
+</tbody>
+</table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">23</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>15. Ошибки и диагностика</span></div><div class="body"><h3>15.2. Частые вопросы</h3>
+<p><b>Почему кнопка «Запустить» в редакторе не работает для графа должности?</b><br>Она не передаёт проект: для графа должности обычный запуск завершится <code>project_required</code>. Запускайте с карточки должности — «Запустить агента должности».</p>
+<p><b>Где посмотреть, какие навыки подгружены и с какими инструментами?</b><br>В трассе запуска (<code>/institute/observability/position-runs/&lt;id&gt;/</code>): цепочка «должность → навык → <code>prompt_ref</code> → инструмент», спаны и записи аудита.</p>
+<p><b>Можно ли изменить навык или профиль должности из карточки?</b><br>Нет: карточка навыка и карточка должности — только чтение. Выдачи и версии меняются в «Выдачах навыков» и «Навыках»; изменение состава должностей, матрицы и карточек — через реестр (см. руководство по администрированию).</p>
+<p><b>Агент поменяет статусы документов или замечаний?</b><br>Нет. Агент только предлагает результат или отчёт; статусы, утверждение, выдача и подпись остаются за человеком.</p>
+<p><b>Почему у должности нет доступных навыков?</b><br>Проверьте стадию и активные разделы проекта, а также наличие активной выдачи на утверждённую версию. В диагностике отказа — допустимые дисциплины, коды матрицы и число выдач.</p>
+<p><b>Где история и трасса?</b><br>История запусков — <code>/agent-builder/runs/</code>; запуски должностей и трассы — <code>/institute/observability/position-runs/</code>; общие трассы — <code>/institute/observability/traces/</code>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">24</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-агенты СОД · руководство пользователя</span><span>16. Куда смотреть дальше</span></div><div class="body"><h2>16. Куда смотреть дальше</h2>
+<ul class="links">
+<li><b>Справка СОД «Помощь → ИИ-агенты»:</b> <a href="https://stream-cad.ru/help/ai-agents/">https://stream-cad.ru/help/ai-agents/</a> — статья «ИИ-агенты СОД: должности института, навыки и конструктор графов» (актуальна на 27.12.2026).</li>
+<li><b>«ИИ-Институт СОД: администрирование и настройка»</b> — роли и доступы, выдачи и аттестация, реестр, модель компании: <a href="ai-institute-sod-admin-guide_2026-12-27.html">HTML</a> · <a href="ai-institute-sod-admin-guide_2026-12-27.pdf">PDF</a>.</li>
+<li><b>Разделы СОД:</b> «Графы агентов» (<code>/agent-builder/graphs/</code>), «Запуски» (<code>/agent-builder/runs/</code>), «Агенты института» (<code>/institute/agents/</code>), «Навыки» (<code>/institute/skills/</code>), «Наблюдаемость» (<code>/institute/observability/</code>).</li>
+<li><b>ГИП-Ассистент:</b> практическая инструкция по агенту — в разделе «Агенты» ГИП и в документе <code>docs/AGENT_BUILDER_GUIDE.md</code> репозитория ГИП.</li>
+</ul>
+<div class="ending"><b>Конец руководства.</b> Версия 1.0 · 27 декабря 2026 · © Белов А. В., 2026.<br>Сведения сверены с кодом и справкой СОД на 27.12.2026. Пилотная активация навыков — не экспертная аттестация.</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">25</span></div></section>
+</body></html>

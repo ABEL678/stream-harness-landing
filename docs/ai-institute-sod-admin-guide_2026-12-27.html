@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-Институт СОД: администрирование и настройка</title>
+<style>
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{--navy:#12233f;--navy2:#1b355d;--ink:#17263b;--muted:#5d708a;--line:#d8e1ee;--soft:#f4f7fb;--gold:#c88a12;--red:#b42318;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;}
+body{font-family:'Golos Text','Segoe UI',Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.47;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+@page{size:A4;margin:0;}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;page-break-after:always;break-after:page;padding:19mm 17mm 16mm;display:flex;flex-direction:column;}
+.page:last-child{page-break-after:auto;break-after:auto;}
+.ph{display:flex;justify-content:space-between;align-items:baseline;height:7mm;border-bottom:1px solid var(--line);font-size:7.4pt;color:#72839a;letter-spacing:.2px;flex:0 0 auto;}
+.ph b{color:var(--navy);font-weight:600;}
+.body{flex:1;min-height:0;padding-top:5mm;overflow:hidden;}
+.pf{display:flex;justify-content:space-between;align-items:baseline;height:6mm;border-top:1px solid var(--line);font-size:7.2pt;color:#7c8da3;flex:0 0 auto;}
+.pf .pno{font-size:8pt;color:var(--navy);font-weight:600;}
+h2{font-size:20pt;line-height:1.12;letter-spacing:-.35px;color:var(--navy);margin:0 0 4mm;font-weight:700;}
+h3{font-size:12pt;line-height:1.25;color:var(--navy2);margin:5mm 0 2mm;font-weight:600;}
+h4{font-size:10pt;color:var(--navy);margin:4mm 0 1.5mm;}
+p{margin:0 0 2.8mm;}
+ul,ol{margin:0 0 3mm 5mm;padding:0;}
+li{margin:0 0 1.2mm;}
+b{font-weight:600;color:#10213a;}
+.note{background:var(--soft);border-left:3px solid var(--gold);padding:3mm 4mm;margin:3mm 0 3.5mm;font-size:8.9pt;color:#33475f;border-radius:0 2px 2px 0;}
+.warn{background:#fff5f3;border-left:3px solid var(--red);padding:3mm 4mm;margin:3mm 0 3.5mm;font-size:8.9pt;color:#5e2a25;border-radius:0 2px 2px 0;}
+.placeholder{background:#fff9e8;border:1px dashed #d9a83a;padding:2.5mm 3mm;font-size:8.4pt;color:#6b4c0d;margin:2.5mm 0;}
+.steps{counter-reset:step;list-style:none;margin-left:0;}
+.steps li{counter-increment:step;position:relative;padding-left:9mm;margin-bottom:2mm;}
+.steps li::before{content:counter(step);position:absolute;left:0;top:.1mm;width:5.6mm;height:5.6mm;border-radius:50%;background:var(--navy);color:#fff;font-size:7.4pt;display:flex;align-items:center;justify-content:center;font-weight:600;}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:8.3pt;line-height:1.35;}
+th{background:#eaf0f8;color:var(--navy);text-align:left;font-weight:600;padding:2mm 2.2mm;border:1px solid var(--line);}
+td{padding:1.8mm 2.2mm;border:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#fafcff;}
+.fig{margin:2mm 0 3.5mm;border:1px solid #cfdae8;border-radius:2px;overflow:hidden;background:#f7f9fc;box-shadow:0 2px 7px rgba(18,35,63,.08);}
+.fig img{display:block;width:100%;height:auto;}
+.fig figcaption{font-size:7.6pt;line-height:1.35;color:#5d708a;padding:2mm 2.5mm;border-top:1px solid #e0e8f2;background:#fbfdff;}
+.fig-wide{width:100%;}
+.fig-half{width:calc(50% - 2mm);display:inline-block;vertical-align:top;margin-right:3mm;}
+.fig-half:nth-of-type(2n){margin-right:0;}
+.fig-row{display:flex;gap:3mm;align-items:flex-start;}
+.fig-row .fig{margin-top:0;}
+.fig-row .fig-half{width:calc(50% - 1.5mm);margin-right:0;}
+.small{font-size:7.8pt;color:var(--muted);}
+.kicker{font-size:7.4pt;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:2mm;}
+/* cover */
+.cover{width:210mm;height:297mm;position:relative;overflow:hidden;background:#08111f;color:#fff;page-break-after:always;break-after:page;padding:24mm 22mm 18mm;display:flex;flex-direction:column;}
+.cover-grid{position:absolute;inset:0;background:radial-gradient(620px 420px at 90% 6%,rgba(59,107,240,.28),transparent 62%),radial-gradient(560px 420px at 0% 100%,rgba(200,138,18,.16),transparent 60%),linear-gradient(140deg,#08111f,#0d1d36 70%,#10233f);}
+.cover-grid::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(154,167,189,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(154,167,189,.06) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 75%);}
+.cover-brand{position:relative;z-index:1;display:flex;gap:3mm;align-items:center;font-size:9pt;letter-spacing:2px;color:#dbe8fb;}
+.cover-mark{width:10mm;height:10mm;border:1px solid rgba(240,180,41,.6);border-radius:2.5mm;display:flex;align-items:center;justify-content:center;color:#f0b429;font-size:7.5pt;font-weight:700;background:rgba(240,180,41,.1);}
+.cover-kicker{position:relative;z-index:1;margin-top:32mm;color:#f0b429;font-size:8pt;letter-spacing:2.4px;font-weight:600;}
+.cover h1{position:relative;z-index:1;margin:5mm 0 0;font-size:37pt;line-height:1.06;letter-spacing:-1.2px;font-weight:700;color:#fff;}
+.cover h1 span{color:#f0b429;}
+.cover-sub{position:relative;z-index:1;margin-top:8mm;font-size:12pt;line-height:1.45;color:#b9c8de;max-width:145mm;}
+.cover-meta{position:relative;z-index:1;display:flex;flex-direction:column;gap:2.2mm;margin-top:22mm;font-size:8.4pt;color:#9fb1c9;}
+.cover-meta b{color:#e8f0fc;font-weight:500;}
+.cover-bottom{position:relative;z-index:1;margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid rgba(154,167,189,.28);padding-top:4mm;font-size:7.8pt;color:#8195b0;}
+/* toc */
+.toc-page-wrap{padding-top:6mm;}
+.toc-kicker{font-size:7.4pt;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:600;}
+.toc-title{font-size:24pt;margin:2mm 0 7mm;color:var(--navy);}
+.toc-row{display:flex;align-items:baseline;gap:2mm;font-size:8.9pt;line-height:1.25;padding:1.15mm 0;border-bottom:1px solid #eef2f7;}
+.toc-row.toc-sub{padding-left:8mm;font-size:8.2pt;color:#40536b;border-bottom:none;}
+.toc-label{flex:0 0 auto;max-width:150mm;}
+.toc-dots{flex:1;border-bottom:1px dotted #c4cfdd;transform:translateY(-1px);min-width:8mm;}
+.toc-page{flex:0 0 10mm;text-align:right;color:var(--navy);font-weight:600;}
+.toc-sub .toc-page{color:#40536b;font-weight:500;}
+/* final */
+.ending{border-top:2px solid var(--gold);padding-top:4mm;margin-top:7mm;font-size:8.4pt;color:var(--muted);}
+.ai-section a{color:#1b355d;text-decoration:underline;text-underline-offset:1.5px;}.ai-section code{font-family:Consolas,'Courier New',monospace;font-size:8.3pt;color:#1b355d;background:#eef3fa;padding:0 .8mm;border-radius:1.5px;}
+a{color:#1b355d;text-decoration:underline;text-underline-offset:1.5px;}
+code{font-family:Consolas,'Courier New',monospace;font-size:8.3pt;color:#1b355d;background:#eef3fa;padding:0 .8mm;border-radius:1.5px;}
+.note b,.warn b{color:inherit;}
+ul.links{margin-left:5mm;}
+ul.links li{margin-bottom:1.4mm;}
+.small code{font-size:7.6pt;}
+</style></head><body>
+
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-brand"><span class="cover-mark">SC</span><span>STREAM-CAD</span></div>
+  <div class="cover-kicker">СРЕДА ОБЩИХ ДАННЫХ · ИИ-ИНСТИТУТ</div>
+  <h1>ИИ-Институт СОД:<br><span>администрирование<br>и настройка</span></h1>
+  <p class="cover-sub">Роли и доступы, выдачи и аттестация навыков, должности и матрица, модель компании, наблюдаемость и провижининг через реестр. Пилотная активация с 27.12.2026 — не экспертная аттестация.</p>
+  <div class="cover-meta">
+    <span>28 должностей · 258 навыков v2 · 5 функций</span>
+    <span>Выдачи: 304 = 300 active + 4 pending</span>
+    <span>Два контура: интерфейс администратора и реестр</span>
+  </div>
+  <div class="cover-bottom"><span>© Белов А. В., 2026</span><span>Версия 1.0 · 27 декабря 2026</span></div>
+</div>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>Содержание</span></div><div class="body"><div class="toc-page-wrap"><div class="toc-kicker">Содержание</div><h2 class="toc-title">Оглавление</h2><div class="toc-row"><span class="toc-label">1. Введение</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row toc-sub"><span class="toc-label">1.1. Кому нужно это руководство</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row toc-sub"><span class="toc-label">1.2. Два контура настройки</span><span class="toc-dots"></span><span class="toc-page">4</span></div><div class="toc-row toc-sub"><span class="toc-label">1.3. Карта: что в интерфейсе, что в реестре</span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row"><span class="toc-label">2. Роли, права и изоляция компаний</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row toc-sub"><span class="toc-label">2.1. Доступ к панелям института</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row toc-sub"><span class="toc-label">2.2. Право на административные действия</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row toc-sub"><span class="toc-label">2.3. Company scope и PositionEmployment</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row toc-sub"><span class="toc-label">2.4. Где проверить права</span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row"><span class="toc-label">3. Выдачи навыков и аттестация</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label">3.1. Страница «Выдачи навыков»</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label">3.2. Статусы выдачи и действия</span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label">3.3. Выдать навык должности</span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row toc-sub"><span class="toc-label">3.4. Аттестовать выдачу</span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row toc-sub"><span class="toc-label">3.5. Приостановить и отозвать</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row toc-sub"><span class="toc-label">3.6. Одобрить версию навыка</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row toc-sub"><span class="toc-label">3.7. Журнал AttestationEvent</span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row"><span class="toc-label">4. Навыки: каталог и карточка</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row toc-sub"><span class="toc-label">4.1. Каталог навыков</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row toc-sub"><span class="toc-label">4.2. Карточка навыка</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row toc-sub"><span class="toc-label">4.3. Нормативные ориентиры</span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row"><span class="toc-label">5. Должности и профиль должности</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row toc-sub"><span class="toc-label">5.1. Состав должностей</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row toc-sub"><span class="toc-label">5.2. Профиль и политика должности</span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row toc-sub"><span class="toc-label">5.3. Шаблон и привязка графа</span><span class="toc-dots"></span><span class="toc-page">12</span></div><div class="toc-row toc-sub"><span class="toc-label">5.4. Где менять профиль и состав</span><span class="toc-dots"></span><span class="toc-page">12</span></div><div class="toc-row"><span class="toc-label">6. Модель, тарифы и лимиты</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label">6.1. Настройки ИИ компании</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label">6.2. Подключение Cloud.ru</span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label">6.3. Тарифы и стоимость</span><span class="toc-dots"></span><span class="toc-page">14</span></div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">2</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>Содержание</span></div><div class="body"><div class="toc-page-wrap"><div class="toc-kicker">Содержание</div><h2 class="toc-title">Оглавление · продолжение</h2><div class="toc-row toc-sub"><span class="toc-label">6.4. Лимиты должности и графа</span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row"><span class="toc-label">7. Инструменты и безопасность</span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row toc-sub"><span class="toc-label">7.1. Allowlist должности</span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row toc-sub"><span class="toc-label">7.2. Fail-closed и аудит</span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row toc-sub"><span class="toc-label">7.3. HITL и guardrail</span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row"><span class="toc-label">8. Наблюдаемость и контроль</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row toc-sub"><span class="toc-label">8.1. Покрытие навыков</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row toc-sub"><span class="toc-label">8.2. Запуски агентов должностей</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row toc-sub"><span class="toc-label">8.3. Трасса запуска</span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row"><span class="toc-label">9. Изменение реестра</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row toc-sub"><span class="toc-label">9.1. Источник матрицы</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row toc-sub"><span class="toc-label">9.2. Генерируемый артефакт</span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row toc-sub"><span class="toc-label">9.3. Карточки навыков</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row toc-sub"><span class="toc-label">9.4. Процедура изменения</span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row toc-sub"><span class="toc-label">9.5. Импорт в БД и откат</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row toc-sub"><span class="toc-label">9.6. После изменения</span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row"><span class="toc-label">10. Сценарии настройки</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row toc-sub"><span class="toc-label">10.1. Сменить модель компании</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row toc-sub"><span class="toc-label">10.2. Выдать навык должности</span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row toc-sub"><span class="toc-label">10.3. Приостановить или отозвать</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row toc-sub"><span class="toc-label">10.4. Привязать граф к должности</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row toc-sub"><span class="toc-label">10.5. Проверить покрытие</span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row"><span class="toc-label">11. Чек-лист и откат</span><span class="toc-dots"></span><span class="toc-page">22</span></div><div class="toc-row"><span class="toc-label">12. Ограничения пилота</span><span class="toc-dots"></span><span class="toc-page">23</span></div><div class="toc-row"><span class="toc-label">13. Ошибки и FAQ</span><span class="toc-dots"></span><span class="toc-page">24</span></div><div class="toc-row"><span class="toc-label">14. Ссылки и источники</span><span class="toc-dots"></span><span class="toc-page">26</span></div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">3</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>1. Введение</span></div><div class="body"><h2>1. Введение</h2>
+<h3>1.1. Кому нужно это руководство</h3>
+<p>Руководство — для администратора института ИИ-агентов в СОД «Стрим-кад», ответственного за реестр (разработчика) и владельца компании. Оно отвечает на вопросы: кто и что вправе менять, как выдать, аттестовать, приостановить или отозвать навык, как настроить модель компании и как изменить состав должностей, навыков и матрицу функций.</p>
+<p>Как <b>работать</b> с агентами (запускать агента должности, читать трассу, пользоваться конструктором) — в отдельном документе «ИИ-агенты СОД: руководство пользователя».</p>
+<h3>1.2. Два контура настройки</h3>
+<p>Настройка института разделена на два контура, и их важно не смешивать:</p>
+<ul>
+<li><b>Через интерфейс (администратор):</b> одобрение версии навыка, выдача навыка должности, аттестация выдачи, приостановка и отзыв выдачи — в «Навыках» (<code>/institute/skills/</code>) и «Выдачах навыков» (<code>/institute/grants/</code>); привязка графа к должности — в «Графах агентов»; модель компании — в <code>/ai/settings/</code>.</li>
+<li><b>Через реестр (разработчик / ответственный за реестр):</b> изменение состава должностей, навыков, матрицы функций / дисциплин / стадий, применимости и ведущих — правка кода матрицы и карточек навыков, генерация YAML, проверка, импорт в БД и тесты.</li>
+</ul>
+<div class="warn"><b>Редактирования содержимого навыка или профиля должности в интерфейсе нет.</b> Карточка навыка и карточка должности — только чтение. Всё, что относится к составу, профилям и матрице, меняется через реестр (раздел 9).</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">4</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>1. Введение</span></div><div class="body"><h3>1.3. Карта: что в интерфейсе, что в реестре</h3>
+<table>
+<thead><tr><th>Задача</th><th>Где делается</th><th>Кто</th></tr></thead>
+<tbody>
+<tr><td>Одобрить версию навыка (<code>draft → approved</code>)</td><td>«Навыки» <code>/institute/skills/</code>, кнопка «Одобрить версию»</td><td>администратор института: staff ∧ <code>can_manage_attestation</code></td></tr>
+<tr><td>Выдать навык должности (создать <code>pending</code>)</td><td>«Навыки», блок «Выдать навык должности» → кнопка «Выдать навык (pending)»</td><td>администратор института</td></tr>
+<tr><td>Аттестовать выдачу (<code>attestation_ref</code> обязателен)</td><td>«Выдачи навыков» <code>/institute/grants/</code>, кнопка «Аттестовать»</td><td>администратор института</td></tr>
+<tr><td>Приостановить / отозвать выдачу</td><td>«Выдачи навыков», кнопки «Приостановить» / «Отозвать» (причина отзыва обязательна)</td><td>администратор института</td></tr>
+<tr><td>Привязать граф к должности</td><td>«Графы агентов» <code>/agent-builder/graphs/</code>: поле «Должность института» или граф из шаблона <code>institute:&lt;code&gt;</code></td><td>роли с доступом на запись в конструктор (admin / ГИП)</td></tr>
+<tr><td>Настроить модель и ключ компании</td><td><code>/ai/settings/</code> — страница «ИИ компании»</td><td>администратор компании</td></tr>
+<tr><td>Смотреть покрытие, запуски, трассу</td><td>«Наблюдаемость» <code>/institute/observability/</code></td><td>пользователь панели своей компании</td></tr>
+<tr><td>Изменить состав должностей, матрицу, применимость, карточки навыков</td><td>Реестр: <code>institute/domain/agent_skills.py</code>, карточки <code>institute/data/research_v2/cards/*.yaml</code> → <code>institute_registry_v2 generate/validate</code> → <code>institute_seed</code></td><td>разработчик / ответственный за реестр</td></tr>
+<tr><td>Закрепить должность за компанией (<code>PositionEmployment</code>)</td><td>Штатно — найм / цикл аттестации S-35; для пилота 34 записи заведены на компанию 1</td><td>администратор / разработчик</td></tr>
+</tbody>
+</table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">5</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>2. Роли, права и изоляция компаний</span></div><div class="body"><h2>2. Роли, права и изоляция компаний</h2>
+<h3>2.1. Доступ к панелям института</h3>
+<ul>
+<li><b>Гейт <code>AI_CHECKS_ENABLED</code>.</b> При выключенном флаге все панели института отдают 404.</li>
+<li><b>Вход обязателен.</b> Анонимный запрос → 302 на вход.</li>
+<li><b>Доступ к панели</b> (<code>ensure_panel_access</code>): пользователь должен быть привязан к компании или быть superuser; иначе 403.</li>
+</ul>
+<p>«Агенты института», «Выдачи навыков» и «Навыки» видны при <code>AI_CHECKS_ENABLED</code> и доступе к панели института; «Находки» и «Наблюдаемость» — при <code>AI_CHECKS_ENABLED</code>.</p>
+<h3>2.2. Право на административные действия</h3>
+<p>Действия «Одобрить версию», «Выдать навык», «Аттестовать», «Приостановить», «Отозвать» — только для staff с правом управления аттестацией (<code>can_manage_attestation</code>, роли администратора института). Иначе POST → 403. Это же право открывает ссылки на управление в карточках; без него в таблице выдач в колонке «Действия» стоит «—». Автоматических аттестаций и выдач нет — каждое действие делает человек.</p>
+<h3>2.3. Company scope и PositionEmployment</h3>
+<ul>
+<li>Должность закреплена за компанией и владельцем-человеком записью <code>PositionEmployment</code>.</li>
+<li>Пользователь видит и меняет выдачи, запуски и должности только своей компании; staff чужой компании не видит и не может менять чужие данные; superuser видит все компании.</li>
+<li>Чужой запуск по id → 404, чужое действие → 403.</li>
+<li>Без <code>PositionEmployment</code> должность и её выдачи в панели не видны, а действия возвращают 403 (S-35).</li>
+<li>Штатно запись создаёт найм / цикл аттестации S-35: должность, закрепление за компанией и владельцем-человеком, pending-выдача. Для пилота 34 записи заведены на компанию 1.</li>
+</ul>
+<h3>2.4. Где проверить права</h3>
+<p>Права проверяются на входе в панели и при каждом POST; каждый отказ — 403/404. При 403 сверьте: компанию пользователя, вхождение в staff, право <code>can_manage_attestation</code>, наличие <code>PositionEmployment</code> должности у компании. Все административные действия и события аттестации фиксируются в журнале (<code>AttestationEvent</code>) и аудите; сырые секреты в журнал не попадают.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">6</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>3. Выдачи навыков и аттестация</span></div><div class="body"><h2>3. Выдачи навыков и аттестация</h2>
+<h3>3.1. Страница «Выдачи навыков»</h3>
+<p><b>«Выдачи навыков»</b> (<code>/institute/grants/</code>) — все <code>SkillGrant</code> компании. Фильтры: <b>Должность (код или название)</b>, <b>Навык (код или название)</b>, <b>Статус выдачи</b>, <b>Поиск</b>, кнопка <b>«Применить»</b>. Счётчики по статусам: <code>pending</code>, <code>active</code>, <code>suspended</code>, <code>revoked</code>, <code>archived</code>; пагинация.</p>
+<p>Колонки таблицы: #, Должность, Навык (код + название), Версия, Статус, Кто выдал / когда, Кто аттестовал / когда, Протокол / <code>eval_ref</code>, Отзыв, Действия. Вверху — сворачиваемый блок «Что означают статусы и какие действия доступны». Django-админка не нужна: всё — в нативном интерфейсе СОД.</p>
+<h3>3.2. Статусы выдачи и действия</h3>
+<table>
+<thead><tr><th>Статус</th><th>Что означает</th><th>Доступные действия</th></tr></thead>
+<tbody>
+<tr><td><code>pending</code></td><td>Выдача создана, ждёт аттестации</td><td>Аттестовать (с <code>attestation_ref</code>); Отозвать (с причиной)</td></tr>
+<tr><td><code>active</code></td><td>Аттестована, навык действует</td><td>Приостановить; Отозвать (с причиной)</td></tr>
+<tr><td><code>suspended</code></td><td>Приостановлена</td><td>Отозвать (с причиной)</td></tr>
+<tr><td><code>revoked</code></td><td>Отозвана; реквизиты отзыва сохраняются</td><td>—</td></tr>
+<tr><td><code>archived</code></td><td>Архивная выдача</td><td>—</td></tr>
+</tbody>
+</table>
+<p class="small">Действия доступны только при <code>can_manage_attestation</code>; каждое действие — POST с CSRF-токеном и записью события <code>AttestationEvent</code>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">7</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>3. Выдачи навыков и аттестация</span></div><div class="body"><h3>3.3. Выдать навык должности</h3>
+<p>Выдача создаётся в «Навыках» (<code>/institute/skills/</code>), в блоке <b>«Выдать навык должности»</b>:</p>
+<ol class="steps">
+<li>Выберите <b>«Должность (Position)»</b> — должность вашей компании.</li>
+<li>Выберите <b>«Навык (утверждённая версия)»</b> — версия навыка уже должна быть <code>approved</code>.</li>
+<li>При необходимости укажите <b>«Владелец выдачи»</b> (необязательное поле).</li>
+<li>Нажмите <b>«Выдать навык (pending)»</b>. Выдача создаётся в статусе <code>pending</code> и попадает в «Выдачи навыков»; событие — <code>grant_issued</code>.</li>
+</ol>
+<p>Сама по себе выдача в <code>pending</code> навык ещё не активирует: рантайм учитывает только <code>active</code>-выдачи на <code>approved</code>-версии.</p>
+<h3>3.4. Аттестовать выдачу</h3>
+<p>В таблице «Выдачи навыков» у выдачи в статусе <code>pending</code> заполните поле <b>«Протокол аттестации»</b> (<code>attestation_ref</code>, обязательное) и при необходимости <code>eval_ref</code> (подставляется из навыка), затем нажмите <b>«Аттестовать»</b>.</p>
+<ul>
+<li><code>attestation_ref</code> обязателен — без него аттестация не проходит.</li>
+<li>Выдача переходит в <code>active</code>; пишется событие <code>grant_activated</code>.</li>
+<li>Если у должности уже была активная выдача того же навыка, она замещается: прежняя отзывается (событие <code>grant_revoked</code> с причиной замещения), затем фиксируется новая активная.</li>
+<li>Аттестация — человеческое действие; автоматических аттестаций и выдач нет.</li>
+</ul></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">8</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>3. Выдачи навыков и аттестация</span></div><div class="body"><h3>3.5. Приостановить и отозвать</h3>
+<ul>
+<li><b>«Приостановить»</b> доступна для активной выдачи: укажите причину (поле «причина приостановки») и нажмите кнопку. Статус → <code>suspended</code>, событие <code>grant_suspended</code>.</li>
+<li><b>«Отозвать»</b> доступна для <code>pending</code>, <code>active</code> и <code>suspended</code>: поле <b>«причина отзыва»</b> обязательно (кнопка не отправится пустой). Статус → <code>revoked</code>, событие <code>grant_revoked</code>, реквизиты отзыва (кто, когда, причина) сохраняются в таблице.</li>
+</ul>
+<div class="warn"><b>Выдача не удаляется.</b> Отзыв и приостановка — это смена статуса с записью в журнал; история сохраняется. После отзыва/приостановки запуск может перестать находить навык — увидите <code>no_available_skills</code>, пока нет другой активной выдачи на утверждённую версию.</div>
+<h3>3.6. Одобрить версию навыка</h3>
+<p>В каталоге «Навыки» (<code>/institute/skills/</code>) в колонке «Действия» нажмите <b>«Одобрить версию»</b> — версия переходит <code>draft → approved</code>. Утверждение версии требует <code>eval_ref</code> и владельца-человека; автоматически версии не утверждаются. На 27.12.2026 все 264 навыка в БД — <code>approved</code> (258 v2 — пилотная активация владельцем, 6 старых — ранее). Новые и изменённые версии проходят одобрение заново.</p>
+<h3>3.7. Журнал AttestationEvent</h3>
+<p>Каждое действие человека пишет событие <code>AttestationEvent</code>: <code>grant_issued</code> (выдача создана), <code>grant_activated</code> (аттестована), <code>grant_suspended</code> (приостановлена), <code>grant_revoked</code> (отозвана). В событиях фиксируются субъект, компания, результат и причина, в том числе по замещённым выдачам. История аттестации видна в карточке должности (кто / когда / протокол).</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">9</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>4. Навыки: каталог и карточка</span></div><div class="body"><h2>4. Навыки: каталог и карточка</h2>
+<h3>4.1. Каталог навыков</h3>
+<p><code>/institute/skills/</code> — <b>264 записи = 258 навыков v2 + 6 старых</b>. Старые навыки: <code>Б-01</code>, <code>Д-03</code>, <code>Н-01</code>, <code>Р-02</code>, <code>С-01</code>, <code>Э-07</code> — сохранены до аттестации, не переносятся, не архивируются и не отзываются.</p>
+<p>Фильтры: поиск, статус версии, каталог («новые v2» / «старые»), дисциплина, стадия, функция, должность-держатель; счётчики; пагинация по 25. Колонки: Код, Название, Дисциплина, Стадия, Функция, Должность-держатель, Версия, Статус, Владелец, <code>eval_ref</code>, Выдачи, Действия.</p>
+<h3>4.2. Карточка навыка</h3>
+<p><code>/institute/skills/&lt;code&gt;/</code> — только чтение. Паспорт: дисциплина, стадия, функция, применимость, должности-держатели, версия, статус, владелец, <code>eval_ref</code>. Далее исследовательская карточка v2: назначение (<code>purpose</code>), границы (<code>scope</code>), входы и выходы, метод (шаги), чек-лист, критерии приёмки, правила цитирования и воздержания, нормы, примеры, пробелы, источники. Внизу — фактические выдачи своей компании.</p>
+<p>Изменение содержимого навыка — через реестр: карточки <code>institute/data/research_v2/cards/*.yaml</code> (канон — <code>C:\Users\abelo\Stream-CAD\AI-agents\</code>), см. раздел 9.</p>
+<h3>4.3. Нормативные ориентиры</h3>
+<div class="warn"><b>1223 нормативных ориентира — черновик, «НЕ подтверждён — TODO проверить».</b> Карточка помечена <code>needs_owner_review</code>; ссылаться на ориентир как на подтверждённую норму агент не вправе. Проверка норм владельцами — впереди; статус навыка <code>approved</code> в пилотной активации не является экспертной аттестацией норм.</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">10</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>5. Должности и профиль должности</span></div><div class="body"><h2>5. Должности и профиль должности</h2>
+<h3>5.1. Состав должностей</h3>
+<ul>
+<li><b>28 канонических должностей</b> матрицы v2; в БД — <b>34 <code>Position</code></b> (28 + 6 legacy). Витрина «Агенты института» показывает 28/28.</li>
+<li><b>24 должности</b> с навыками — у них есть шаблон графа и запуск; четыре должности без навыков (Диспетчер бригады, Контроль лимитов и квот, Экспертиза чужих проектов, Независимый верификатор) шаблона и запуска не получают.</li>
+<li><b>34 <code>PositionEmployment</code></b> — все на компанию 1; <b>24 привязанных графа</b> должностей.</li>
+</ul>
+<h3>5.2. Профиль и политика должности</h3>
+<p>Профиль должности — это функции, дисциплины, стадии и роль. Политика должности — модели, лимиты, allowlist инструментов и полномочия. Что в политике на 27.12.2026:</p>
+<ul>
+<li>лимиты: стоимость <code>task_cost_limit</code> = 150.00, время <code>task_time_limit_seconds</code> = 1800 с, <code>parallel_tasks</code> = 3;</li>
+<li><code>primary_model</code> / <code>fallback_model</code> должности <b>игнорируются</b>: с 27.12.2026 модель для всех ИИ и графов берётся из настроек компании (<code>/ai/settings/</code>);</li>
+<li><code>tools</code> — allowlist инструментов (см. раздел 7); полномочия <code>propose_artifacts</code> и <code>memory_personal</code> — fail-closed.</li>
+</ul>
+<p class="small">Подробно о связке «матрица v2 → навыки должности → активные выдачи» — в руководстве пользователя, раздел 6.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">11</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>5. Должности и профиль должности</span></div><div class="body"><h3>5.3. Шаблон и привязка графа</h3>
+<p>Шаблон должности — <code>institute:&lt;code&gt;</code>, по одному на 24 должности с навыками. Граф, созданный из шаблона, автоматически привязывается к должности во всех путях создания; привязка ставится новому графу или новой версии без привязки, существующая не перетирается.</p>
+<p>Привязать вручную: «Графы агентов» → открыть граф → поле <b>«Должность института»</b> (<code>AgentGraph.position</code>). У должности может быть несколько графов — запуск с карточки идёт по последнему изменённому. Привязанный граф получает блок «Навыки должности», суженный allowlist, лимиты должности и аудит.</p>
+<h3>5.4. Где менять профиль и состав</h3>
+<table>
+<thead><tr><th>Что меняем</th><th>Где</th><th>Контур</th></tr></thead>
+<tbody>
+<tr><td>Состав должностей, матрица «функция × дисциплина × стадия», применимость, ведущие</td><td><code>institute/domain/agent_skills.py</code> → пересборка YAML</td><td>реестр</td></tr>
+<tr><td>Содержимое навыка (метод, чек-лист, критерии, нормы)</td><td><code>institute/data/research_v2/cards/*.yaml</code> (канон — <code>C:\Users\abelo\Stream-CAD\AI-agents\</code>)</td><td>реестр</td></tr>
+<tr><td>Версия/статус навыка, выдачи</td><td>«Навыки», «Выдачи навыков»</td><td>интерфейс</td></tr>
+<tr><td>Привязка графа к должности</td><td>«Графы агентов» — «Должность института» / шаблон</td><td>интерфейс</td></tr>
+<tr><td>Закрепление должности за компанией</td><td><code>PositionEmployment</code> (S-35; для пилота — компания 1)</td><td>служебная процедура</td></tr>
+</tbody>
+</table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">12</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>6. Модель, тарифы и лимиты</span></div><div class="body"><h2>6. Модель, тарифы и лимиты</h2>
+<h3>6.1. Настройки ИИ компании</h3>
+<p>Откройте <b>«ИИ компании»</b> (<code>/ai/settings/</code>, маршрут <code>ai_checks:ai_settings</code>). Поля формы:</p>
+<ul>
+<li>«Использовать системные настройки LLM» (<code>llm_use_system</code>);</li>
+<li>«Провайдер LLM» (<code>llm_provider</code>), «Модель LLM» (<code>llm_model</code>), «Базовый URL LLM» (<code>llm_base_url</code>);</li>
+<li>«API-ключ LLM» (<code>llm_api_key</code>; пустое поле = сохранённый ключ не менять; в форму ключ не попадает), «Очистить сохранённый ключ LLM»;</li>
+<li>аналогичные поля эмбеддингов; кнопки <b>«Сохранить»</b> и <b>«Проверить подключение»</b>.</li>
+</ul>
+<p>Проверки формы: <code>openai_compatible</code> требует <code>base_url</code>, модель и API-ключ; для <code>gigachat</code> / <code>cloudru</code> модель и <code>base_url</code> необязательны. При <code>*_use_system=False</code> ключ обязателен (введённый сейчас или уже сохранённый). Ключи хранятся зашифрованными (Fernet-токены) и в форму не возвращаются.</p>
+<h3>6.2. Подключение Cloud.ru</h3>
+<p>В настройках ИИ компании компании 1: <code>llm_provider=openai_compatible</code>, <code>llm_model=GigaChat/GigaChat-4-708B-A41</code>, <code>llm_base_url=https://foundation-models.api.cloud.ru/v1</code>; ключ — только в настройках компании/на сервере, в графе не указывается.</p>
+<p>Модель в LLM-узлах графов и поле модели политики должностей <b>игнорируются</b> — применяется модель, выбранная в настройках компании (или системная при <code>llm_use_system=True</code>). В журнале <code>LLMCallLog</code> провайдер — <code>openai-compatible</code>, модель ответа — <code>GigaChat-4-708B-A41B:4.0.17.11</code>. Приоритетная модель политики — <code>GigaChat-4-708B-A41</code> (Cloud.ru, тестовый бесплатный режим), резервная — <code>GigaChat-2-Max</code>; фактические 24 графа должностей на проде созданы на <code>GigaChat-2-Max</code>. Автоматического переключения на резервную модель нет.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">13</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>6. Модель, тарифы и лимиты</span></div><div class="body"><h3>6.3. Тарифы и стоимость</h3>
+<p><b>Тарифы пилотные нулевые:</b> в <code>AI_LLM_PRICE_TABLE</code> 6 записей с <code>input_per_1k</code> = <code>output_per_1k</code> = 0 (GigaChat-2-Max, GigaChat-2 и версии, GigaChat-4-708B-A41 и др.). Пока тариф не задан, стоимость имеет статус <code>unknown</code>; в панелях — «неизвестно (тариф не задан)», а не ноль.</p>
+<p>В рантайме графов должности лимит <code>max_cost</code> сравнивается с накопленной известной стоимостью; неизвестная цена в неё не входит. Код остановки <code>cost_unknown</code> действует в контуре координатора навыков (<code>SkillRun</code>, <code>llm_limits</code>), а не в рантайме <code>agent_builder</code>.</p>
+<h3>6.4. Лимиты должности и графа</h3>
+<table>
+<thead><tr><th>Уровень</th><th>Лимиты</th></tr></thead>
+<tbody>
+<tr><td>Должность</td><td>стоимость 150.00; время 1800 с; параллельных задач 3 (<code>Position.parallel_tasks</code> рантаймом не применяется — рантайм однопоточный)</td></tr>
+<tr><td>Граф по умолчанию</td><td><code>max_steps</code> = 20, <code>max_tokens</code> = 100000, <code>timeout_ms</code> = 60000, <code>retries</code> = 1, <code>max_handoffs</code> = 5; <code>max_cost</code> и <code>stop_rule</code> не заданы</td></tr>
+<tr><td>Применение</td><td>действует более строгий из лимитов графа и должности; <code>max_steps</code> и <code>max_tokens</code> политика должности не меняет; у шаблона графа <code>timeout_ms</code> = 60000 — фактический потолок времени минимальный из лимитов</td></tr>
+</tbody>
+</table>
+<p>Превышение лимита — статус <code>budget_exceeded</code> с указанием лимита.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">14</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>7. Инструменты и безопасность</span></div><div class="body"><h2>7. Инструменты и безопасность</h2>
+<h3>7.1. Allowlist должности</h3>
+<p>Рантайм <code>agent_builder</code> знает инструменты <code>calculator</code>, <code>search_project_documents</code> и <code>http_request</code>. Агентам должностей выдаётся только минимальный набор:</p>
+<ul>
+<li><b><code>search_project_documents</code></b> (RAG по документам проекта, tenant-фильтр) — у всех <b>24 должностей</b> с навыками;</li>
+<li><b><code>calculator</code></b> — только «Расчётчик» и «Инженер-сметчик»;</li>
+<li><b><code>http_request</code> и любые <code>mcp-*</code></b> не выдаются (fail-closed): имён вроде <code>mcp-norms.search</code>, <code>mcp-cad-autocad.read</code>, <code>mcp-office.build</code> в allowlist нет.</li>
+</ul>
+<p>Allowlist должности — пересечение политики должности и фактических адаптеров. <code>SkillStep.tools</code> навыков могут только <b>сузить</b> набор (пересечение), но не расширить. Неизвестные и лишние имена отбрасываются и фиксируются в событии <code>position.context</code> (<code>tools_ignored</code>) и аудите <code>position.tools_granted</code>. Должности без навыков получают пустой allowlist.</p>
+<h3>7.2. Fail-closed и аудит</h3>
+<ul>
+<li>Попытка вызвать инструмент вне allowlist → ошибка <code>tool_not_allowed</code>, запись аудита <code>position.tool_denied</code> и блокировка вызова.</li>
+<li>Секреты в графе запрещены (<code>secret_in_graph</code>): только ссылки на переменные <code>$VAR</code> / <code>${VAR}</code> / <code>env:VAR</code>; ключи провайдеров — в настройках ИИ компании.</li>
+<li>Для общих графов <code>http_request</code> разрешён только доменам из <code>AGENT_BUILDER_HTTP_ALLOWED_DOMAINS</code> (пусто — запрет всем), только HTTPS и публичные адреса.</li>
+<li>Аудит пишется без секретов; сырые промпты и ответы LLM в панелях не показываются.</li>
+</ul>
+<h3>7.3. HITL и guardrail</h3>
+<p>Опасные действия в общем графе требуют <code>human-in-the-loop</code> (или ограничителя перед узлом); иначе валидация вернёт <code>missing_guardrail</code>. Решения человека — <code>approve</code> (продолжить), <code>reject</code> (статус <code>failed</code>, код <code>human_rejected</code>), <code>edit</code> (передать исправленные данные). Агент должности только предлагает результат: статусы документов, замечаний и задач он не меняет (границы полномочий И1).</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">15</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>8. Наблюдаемость и контроль</span></div><div class="body"><h2>8. Наблюдаемость и контроль</h2>
+<h3>8.1. Покрытие навыков</h3>
+<p><code>/institute/observability/skill-coverage/</code> — таблица «должность × дисциплина × стадия × функция» (все пары <code>SkillSpec.positions</code> — 268 пар на 258 навыков). Статусы: <code>active</code> (активная выдача на утверждённую версию), <code>approved</code> (версия утверждена, выдачи нет), <code>draft</code>, <code>retired</code>, <code>missing</code> (навыка нет в реестре БД).</p>
+<p>Фильтры: должность, дисциплина, стадия, функция, статус, <code>not_attested</code> (любой не <code>active</code>); итоги и счётчик неаттестованных пар. Панель только читает и ничего не аттестует. Ссылки переаттестации доступны staff с <code>can_manage_attestation</code>.</p>
+<h3>8.2. Запуски агентов должностей</h3>
+<p><code>/institute/observability/position-runs/</code> — запуски привязанных к должности графов своей компании: статус, ошибка, токены, стоимость (или «неизвестно»), латентность, навыки, allowlist. Фильтры: должность, статус, период (даты или 7/30 дней), пагинация. Экспорт CSV по тем же фильтрам: <code>/institute/observability/position-runs/export.csv</code>.</p>
+<p>Только чтение: POST → 405; чужой запуск по id → 404; при выключенном <code>AI_CHECKS_ENABLED</code> → 404.</p>
+<h3>8.3. Трасса запуска</h3>
+<p><code>/institute/observability/position-runs/&lt;id&gt;/</code> — цепочка «должность → навык → <code>prompt_ref</code> → инструмент» из события <code>position.context</code>, спаны <code>node</code> / <code>llm</code> / <code>tool</code> / <code>guardrail</code> / <code>human</code> (модель, длительность, токены) и whitelisted-записи журнала аудита. Сырые промпты, ответы LLM и секреты не показываются. Общие трассы прогонов — <code>/institute/observability/traces/</code>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">16</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>9. Изменение реестра</span></div><div class="body"><h2>9. Изменение реестра</h2>
+<h3>9.1. Источник матрицы</h3>
+<p><b>Источник истины матрицы — код <code>institute/domain/agent_skills.py</code></b> (матрица v2, утверждённая владельцем): должности, дисциплины, стадии, пять функций, применимость функций, ведущие и со-ведущие должности, алиасы кодов. Изменение состава должностей, навыков и матрицы — это правка кода с тестами и ревью, а не правка YAML руками.</p>
+<h3>9.2. Генерируемый артефакт</h3>
+<p><code>institute/data/agent_registry_v2.yaml</code> — <b>генерируемый артефакт</b>, а не источник. В его заголовке: <code>source: institute.domain.agent_skills (матрица v2, утв. владельцем)</code>, <code>generated_by: manage.py institute_registry_v2 generate</code>, <code>positions_total: 28</code>, <code>skills_total: 258</code>.</p>
+<p>Команда <code>manage.py institute_registry_v2</code> поддерживает действия:</p>
+<ul>
+<li><code>generate</code> — детерминированно записать YAML после проверки инвариантов (по умолчанию — новые, объединённые и переименованная должности; флаг <code>--include-all-positions</code> — все 28 должностей v2);</li>
+<li><code>validate</code> — проверить существующий файл;</li>
+<li><code>summary</code> — сводка по файлу;</li>
+<li><code>--output</code> — путь к YAML (по умолчанию <code>institute/data/agent_registry_v2.yaml</code>).</li>
+</ul></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">17</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>9. Изменение реестра</span></div><div class="body"><h3>9.3. Карточки навыков</h3>
+<p>Содержимое навыков — исследовательские карточки v2: <code>institute/data/research_v2/cards/*.yaml</code> (258 карточек в репозитории СОД). <b>Канон</b> — папка <code>C:\Users\abelo\Stream-CAD\AI-agents\</code> (карточки, скрипты, реестр исследований). Правка карточки меняет метод, чек-лист, критерии приёмки, правила цитирования, нормативные ориентиры и примеры навыка.</p>
+<h3>9.4. Процедура изменения</h3>
+<ol class="steps">
+<li><b>Постановка.</b> Владелец формулирует, какие должности, навыки, функции, дисциплины, стадии или применимость меняются. Изменение ТЗ и состава — только по решению владельца.</li>
+<li><b>Правка источника.</b> Матрица — <code>institute/domain/agent_skills.py</code>; карточки навыков — <code>institute/data/research_v2/cards/*.yaml</code> (канон — <code>C:\Users\abelo\Stream-CAD\AI-agents\</code>).</li>
+<li><b>Генерация реестра.</b> <code>.venv\Scripts\python.exe manage.py institute_registry_v2 generate</code> — пересобрать <code>agent_registry_v2.yaml</code> (при необходимости с <code>--include-all-positions</code>).</li>
+<li><b>Проверка.</b> <code>.venv\Scripts\python.exe manage.py institute_registry_v2 validate</code> — файл должен быть валиден.</li>
+<li><b>Тесты и ревью.</b> Проверки проекта (например, <code>manage.py test institute --parallel 4 --verbosity=1</code>); ревью изменений.</li>
+<li><b>Импорт в БД</b> — только после подтверждения владельца и бэкапа БД: <code>.venv\Scripts\python.exe manage.py institute_seed &lt;путь-к-seed-файлу&gt; --dry-run</code> (проверка и откат), затем без <code>--dry-run</code>. Поддерживаются JSON и YAML.</li>
+<li><b>Активация навыков.</b> Новые и изменённые навыки получают выдачи только через аттестацию человеком: одобрить версию (если <code>draft</code>), выдать навык должности (<code>pending</code>), аттестовать с <code>attestation_ref</code> (раздел 3).</li>
+<li><b>Старые 6 навыков и их выдачи не трогать</b> до отдельной аттестации: не переносить, не архивировать, не отзывать.</li>
+</ol></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">18</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>9. Изменение реестра</span></div><div class="body"><h3>9.5. Импорт в БД и откат</h3>
+<ul>
+<li><code>institute_seed</code> принимает путь к seed-файлу (JSON или YAML); ключ <code>--dry-run</code> — «проверить и откатить изменения (ничего не сохранять)».</li>
+<li>Импорт идемпотентен: повторный прогон не создаёт дублей (проверено тестами реестра).</li>
+<li>Перед любым изменением БД — <b>бэкап</b> и явное подтверждение владельца. Dev-базу <code>sod</code> не удалять и не пересоздавать; тестовые БД имеют префикс <code>test_</code>.</li>
+<li>Откат изменений БД — только по согласованной процедуре и из бэкапа; «накатить с нуля» вместо отката не используется.</li>
+</ul>
+<h3>9.6. После изменения</h3>
+<ol class="steps">
+<li>Откройте «Навыки»: новые/изменённые коды видны, карточка открывается, версия/статус корректны.</li>
+<li>Откройте карточку затронутой должности: состав навыков и политика соответствуют ожиданию.</li>
+<li>Проверьте «Покрытие навыков» (<code>/institute/observability/skill-coverage/</code>): пары получили ожидаемые статусы, неаттестованные пары видны.</li>
+<li>Если менялись выдачи — убедитесь в записях <code>AttestationEvent</code> и в истории аттестации карточки.</li>
+<li>Выполните тестовый запуск агента должности с карточки (проект, стадия, раздел) и посмотрите трассу: «должность → навык → <code>prompt_ref</code> → инструмент».</li>
+</ol></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">19</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>10. Сценарии настройки</span></div><div class="body"><h2>10. Сценарии настройки</h2>
+<h3>10.1. Сменить модель компании</h3>
+<ol class="steps">
+<li>Откройте <code>/ai/settings/</code> («ИИ компании»).</li>
+<li>Снимите «Использовать системные настройки LLM» (если включено).</li>
+<li>Выберите провайдера <code>openai_compatible</code>; укажите модель и базовый URL, например <code>GigaChat/GigaChat-4-708B-A41</code> и <code>https://foundation-models.api.cloud.ru/v1</code>; введите API-ключ (пустое поле оставляет сохранённый ключ).</li>
+<li>Нажмите «Проверить подключение», затем «Сохранить».</li>
+<li>Проверьте запуск: новая модель применяется ко всем ИИ и графам; поля модели в узлах и политике должности игнорируются. Ключ в граф не переносится.</li>
+</ol>
+<h3>10.2. Выдать навык должности</h3>
+<ol class="steps">
+<li>Убедитесь, что версия навыка — <code>approved</code> (иначе сначала «Одобрить версию» в «Навыках»).</li>
+<li>В «Навыках» в блоке «Выдать навык должности» выберите должность и навык (при необходимости — владельца выдачи).</li>
+<li>Нажмите «Выдать навык (pending)»; выдача появится в «Выдачах навыков».</li>
+<li>В «Выдачах навыков» заполните «Протокол аттестации» (<code>attestation_ref</code>) и нажмите «Аттестовать» — статус станет <code>active</code>.</li>
+<li>Проверьте запуск с карточки должности (проект, стадия, раздел) и запись <code>grant_activated</code> в журнале.</li>
+</ol></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">20</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>10. Сценарии настройки</span></div><div class="body"><h3>10.3. Приостановить или отозвать</h3>
+<ol class="steps">
+<li>Откройте «Выдачи навыков», найдите нужную выдачу фильтром по должности/навыку/статусу.</li>
+<li>Для активной выдачи — «Приостановить» с причиной; для <code>pending</code>, <code>active</code> или <code>suspended</code> — «Отозвать» с обязательной причиной.</li>
+<li>Проверьте статус выдачи и запись события (<code>grant_suspended</code> / <code>grant_revoked</code>).</li>
+<li>Проверьте покрытие: доля активных пар уменьшилась; при запуске без подходящей активной выдачи ожидаемо появится <code>no_available_skills</code>.</li>
+</ol>
+<h3>10.4. Привязать граф к должности</h3>
+<ol class="steps">
+<li>Откройте «Графы агентов» (<code>/agent-builder/graphs/</code>).</li>
+<li>Проще всего: «Создать из шаблона» → выберите шаблон должности <code>institute:&lt;code&gt;</code> — граф привяжется к должности автоматически.</li>
+<li>Для существующего графа: откройте его в редакторе, укажите «Должность института», сохраните новую версию.</li>
+<li>Проверьте карточку должности: привязанный граф виден; запускайте только с карточки должности («Запустить агента должности»).</li>
+</ol>
+<h3>10.5. Проверить покрытие</h3>
+<ol class="steps">
+<li>Откройте <code>/institute/observability/skill-coverage/</code>.</li>
+<li>Отфильтруйте по должности, дисциплине, стадии, функции или статусу (<code>not_attested</code> — всё, что не <code>active</code>).</li>
+<li>Для пар без выдачи — выдайте и аттестуйте навык (10.2); статус <code>missing</code> означает, что навыка нет в реестре БД — нужен импорт реестра (раздел 9).</li>
+</ol></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">21</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>11. Чек-лист и откат</span></div><div class="body"><h2>11. Чек-лист и откат</h2>
+<h3>До изменения</h3>
+<ul>
+<li>Есть явное решение (подтверждение) владельца на изменение.</li>
+<li>Для изменений БД — сделан бэкап; проверено имя БД (dev-база <code>sod</code> не удаляется и не пересоздаётся).</li>
+<li>Для реестра: правки в источнике (<code>agent_skills.py</code>, карточки), <code>institute_registry_v2 generate</code> и <code>validate</code> прошли; тесты и ревью — да.</li>
+<li>Для интерфейсных действий: у пользователя есть staff ∧ <code>can_manage_attestation</code>, компания совпадает, у должности есть <code>PositionEmployment</code>.</li>
+</ul>
+<h3>После изменения</h3>
+<ul>
+<li>Покрытие навыков и карточка должности соответствуют ожиданию.</li>
+<li>Записи <code>AttestationEvent</code> и аудит на месте.</li>
+<li>Тестовый запуск с карточки должности проходит; трасса показывает нужные навыки и инструменты.</li>
+</ul>
+<h3>Откат</h3>
+<ul>
+<li><b>Выдачи и версии:</b> обратные действия через интерфейс — приостановить или отозвать с причиной; запись об отзыве остаётся в журнале. Удаления выдач нет.</li>
+<li><b>Граф:</b> новая версия графа; откат — сохранением предыдущей версии как новой (история версий неизменяема).</li>
+<li><b>Модель компании:</b> вернуть прежние значения в <code>/ai/settings/</code> и сохранить.</li>
+<li><b>Реестр и БД:</b> только через бэкап и согласованную процедуру; самовольный «накат с нуля» запрещён.</li>
+</ul></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">22</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>12. Ограничения пилота</span></div><div class="body"><h2>12. Ограничения пилота</h2>
+<ul>
+<li><b>Однопоточность:</b> узлы графа исполняются последовательно; <code>parallel_tasks</code> политики должности рантаймом не применяется.</li>
+<li><b>Пилотная активация — не экспертная аттестация:</b> 258 навыков v2 переведены в <code>approved</code> решением владельца; валидация владельцами и проверка 1223 нормативных ориентиров впереди.</li>
+<li><b>Нет адаптеров</b> нормативных баз, CAD и Office; <code>http_request</code> и <code>mcp-*</code> должностям не выдаются (fail-closed).</li>
+<li><b>Модель</b> — из настроек компании (или системная); модель LLM-узла и политики должности игнорируется; автоматического переключения на резервную модель нет.</li>
+<li><b>HITL-таймауты:</b> истёк <code>approval_timeout_ms</code> — <code>human_timeout</code>; потерян воркер — <code>worker_lost</code>.</li>
+<li><b>В разработке:</b> «сверка замечаний», адаптеры нормативных баз, CAD и Office; автоматический нормоконтроль не выполняется.</li>
+</ul></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">23</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>13. Ошибки и FAQ</span></div><div class="body"><h2>13. Ошибки и FAQ</h2>
+<h3>Ошибки и решения</h3>
+<table>
+<thead><tr><th>Симптом</th><th>Причина и что сделать</th></tr></thead>
+<tbody>
+<tr><td>403 на просмотре панели</td><td>Пользователь не привязан к компании/нет профиля или нет доступа: проверьте компанию пользователя и роль</td></tr>
+<tr><td>403 на действии (POST)</td><td>Нет staff или права <code>can_manage_attestation</code>; либо у должности нет <code>PositionEmployment</code> вашей компании</td></tr>
+<tr><td>404 у панели института</td><td>Выключен <code>AI_CHECKS_ENABLED</code> или запрошен чужой объект</td></tr>
+<tr><td>Пустой список выдач, должностей</td><td>У компании нет закреплённых <code>PositionEmployment</code> — это изоляция компаний, а не сбой</td></tr>
+<tr><td><code>no_available_skills</code></td><td>Нет активной выдачи на утверждённую версию для стадии и активных разделов проекта: проверьте «Покрытие» и «Выдачи»</td></tr>
+<tr><td><code>graph_not_bound</code></td><td>К должности не привязан граф в компании проекта: создайте из шаблона или привяжите поле «Должность института»</td></tr>
+<tr><td><code>position_unknown</code>, <code>position_not_registered</code></td><td>Код не из матрицы v2 или должности нет в реестре БД: проверьте алиас или импорт реестра v2</td></tr>
+<tr><td><code>missing_guardrail</code></td><td>Опасный инструмент доступен от <code>start</code> без ограничителя / HITL: добавьте <code>guardrail</code> или <code>human-in-the-loop</code></td></tr>
+<tr><td><code>tool_not_allowed</code></td><td>Вызов инструмента вне allowlist должности: проверьте политику и <code>SkillStep.tools</code>; вызов записан в аудит</td></tr>
+<tr><td>409 <code>version_conflict</code> при сохранении графа</td><td>Граф уже изменён в другом месте: загрузите актуальную версию или сохраните как новую</td></tr>
+</tbody>
+</table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">24</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>13. Ошибки и FAQ (вопросы)</span></div><div class="body"><h3>Частые вопросы</h3>
+<p><b>Почему в таблице выдач в колонке «Действия» стоит «—»?</b><br>У пользователя нет права <code>can_manage_attestation</code> (или вы не в staff); либо выдача уже <code>revoked</code>/<code>archived</code>.</p>
+<p><b>Можно ли удалить выдачу?</b><br>Нет: выдача отзывается с причиной и остаётся в журнале со статусом <code>revoked</code>.</p>
+<p><b>Можно ли изменить содержимое навыка или профиль должности в интерфейсе?</b><br>Нет. Это реестр: <code>agent_skills.py</code>, карточки <code>research_v2/cards/*.yaml</code>, затем <code>institute_registry_v2 generate → validate → institute_seed</code>.</p>
+<p><b>Почему после импорта реестра запуск всё ещё не находит навык?</b><br>Новый навык должен пройти аттестацию выдачи человеком (<code>pending → active</code>); также проверьте стадию и активные разделы проекта.</p>
+<p><b>Почему смена модели в графе ничего не дала?</b><br>Модель для всех ИИ и графов берётся из настроек компании (<code>/ai/settings/</code>); поле модели в узле и политике должности игнорируется.</p>
+<p><b>Где посмотреть, кто и когда отозвал выдачу?</b><br>В «Выдачах навыков» (колонка «Отзыв») и в истории аттестации карточки должности; событие — <code>AttestationEvent</code>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">25</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · ИИ-Институт СОД · администрирование и настройка</span><span>14. Ссылки и источники</span></div><div class="body"><h2>14. Ссылки и источники</h2>
+<ul class="links">
+<li><b>Справка СОД «Помощь → ИИ-агенты»:</b> <a href="https://stream-cad.ru/help/ai-agents/">https://stream-cad.ru/help/ai-agents/</a> — статья «ИИ-агенты СОД: должности института, навыки и конструктор графов» (27.12.2026).</li>
+<li><b>«ИИ-агенты СОД: руководство пользователя»</b>: <a href="ai-agents-sod-user-guide_2026-12-27.html">HTML</a> · <a href="ai-agents-sod-user-guide_2026-12-27.pdf">PDF</a>.</li>
+<li><b>Интерфейс:</b> <code>/institute/agents/</code>, <code>/institute/grants/</code>, <code>/institute/skills/</code>, <code>/institute/observability/</code>, <code>/agent-builder/graphs/</code>, <code>/ai/settings/</code>.</li>
+<li><b>Реестр:</b> <code>institute/domain/agent_skills.py</code> (источник матрицы), <code>institute/data/agent_registry_v2.yaml</code> (генерируемый артефакт), <code>institute/data/research_v2/cards/*.yaml</code> (карточки навыков; канон — <code>C:\Users\abelo\Stream-CAD\AI-agents\</code>).</li>
+<li><b>Команды реестра:</b> <code>manage.py institute_registry_v2 generate | validate | summary</code>; <code>manage.py institute_seed &lt;path&gt; [--dry-run]</code>.</li>
+</ul>
+<div class="ending"><b>Конец руководства.</b> Версия 1.0 · 27 декабря 2026 · © Белов А. В., 2026.<br>Сведения сверены с кодом и справкой СОД на 27.12.2026. Пилотная активация навыков — не экспертная аттестация.</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">26</span></div></section>
+</body></html>
