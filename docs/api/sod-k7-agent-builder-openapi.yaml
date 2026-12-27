@@ -1,0 +1,1195 @@
+openapi: 3.1.0
+info:
+  title: СОД «Стрим-кад» — Конструктор агентов К7 (внешний API)
+  version: "agent-builder-v1"
+  description: |
+    Внешний REST API К7 «Конструктор агентов» СОД `{SPINE_BASE_URL}/api/v1/agent-builder/…`
+    (server-to-server для ГИП-Ассистента и партнёров). Источник фактов — код СОД:
+    `external_api/urls.py`, `external_api/views_k7.py`, `external_api/k7_*.py`,
+    `agent_builder/contracts/k7/*.json`, контракт `docs/SPINE_CONTRACTS_K7_AGENT_BUILDER.md` (ред. 1.3).
+
+    - Аутентификация: `Authorization: Bearer <ApiToken>`, компания — только из токена
+      (`company_id`/`company` в теле/query игнорируются).
+    - Scopes: `agent:read`, `agent:write`, `agent:run`, `agent:resume`.
+    - Каждый `2xx` ответ несёт `schema_version: "agent-builder-v1"`.
+    - Конверт ошибки: `{status, code, error, details?, errors}` (для `422 invalid_graph`
+      `errors` — список замечаний конструктора).
+    - Значения-плейсхолдеры в примерах: `$SOD_TOKEN`, `$SOD_BASE`, `$GIP_JWT`; реальные токены
+      не приводятся.
+servers:
+  - url: https://stream-cad.ru/api/v1
+    description: Прод СОД (база включает /api/v1; К7 — под /agent-builder/)
+tags:
+  - name: graphs
+    description: Графы агентов компании (чтение/запись, scope agent:read / agent:write)
+  - name: templates
+    description: Глобальные встроенные шаблоны (27 = 3 builtin + 24 institute:<code>)
+  - name: validate
+    description: Валидация документа графа без сохранения (agent:write)
+  - name: runs
+    description: Запуски, наблюдение, отмена и HITL (agent:read / agent:run / agent:resume)
+security:
+  - bearerAuth: []
+paths:
+  /agent-builder/graphs/:
+    get:
+      tags: [graphs]
+      operationId: k7ListGraphs
+      summary: Список графов компании (краткие карточки)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Список графов компании
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, graphs, count]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  graphs:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/GraphCard"
+                  count:
+                    type: integer
+              example:
+                schema_version: agent-builder-v1
+                graphs:
+                  - id: 1
+                    name: Граф A
+                    description: ""
+                    mode: workflow
+                    project: 1
+                    current_version: 1
+                    versions_count: 1
+                    created_at: "2026-12-25T19:14:48.839788Z"
+                    updated_at: "2026-12-25T19:14:48.839796Z"
+                count: 1
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      tags: [graphs]
+      operationId: k7CreateGraph
+      summary: Создать граф и версию 1 (scope agent:write; не идемпотентен)
+      description: |
+        Документ `graph` проходит доменную `validate_graph`; ошибки → `422 invalid_graph`
+        со списком `errors[]`, граф не создаётся. `created_by` = NULL (инициатор — токен в аудите).
+        Ключ `Idempotency-Key` не обязателен и семантика для `POST graphs/` в v1 не гарантируется.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GraphCreateRequest"
+            example:
+              name: Граф A
+              description: ""
+              mode: workflow
+              project: 1
+              graph:
+                id: g-test
+                mode: workflow
+                name: Тестовый граф
+                nodes: []
+                edges: []
+                settings: {}
+                schema_version: 1
+      responses:
+        "201":
+          description: Граф создан (версия 1)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, graph, version]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  graph:
+                    $ref: "#/components/schemas/GraphDetail"
+                  version:
+                    type: integer
+                    example: 1
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /agent-builder/graphs/{graph_id}/:
+    parameters:
+      - name: graph_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Id графа (целое число; чужая компания → 404 graph_not_found)
+    get:
+      tags: [graphs]
+      operationId: k7GetGraph
+      summary: Граф с текущей или указанной версией и graph_json
+      parameters:
+        - name: version
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+          description: Номер версии; по умолчанию — текущая (самая новая)
+      responses:
+        "200":
+          description: Граф с версией
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, graph]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  graph:
+                    $ref: "#/components/schemas/GraphDetail"
+              example:
+                schema_version: agent-builder-v1
+                graph:
+                  id: 1
+                  name: Граф A
+                  description: ""
+                  mode: workflow
+                  project: 1
+                  current_version: 1
+                  versions_count: 1
+                  created_at: "2026-12-25T19:14:48.839788Z"
+                  updated_at: "2026-12-25T19:14:48.839796Z"
+                  version: 1
+                  graph_json:
+                    id: g-test
+                    mode: workflow
+                    name: Тестовый граф
+                    edges:
+                      - {id: e1, source: start_1, target: llm_1}
+                      - {id: e2, source: llm_1, target: end_1}
+                    nodes:
+                      - {id: start_1, data: {}, type: start}
+                      - {id: llm_1, data: {model: gigachat, prompt: "Ответь на вопрос пользователя"}, type: llm}
+                      - {id: end_1, data: {}, type: end}
+                    settings: {retries: 1, max_steps: 20, max_tokens: 100000, timeout_ms: 60000, max_handoffs: 5}
+                    schema_version: 1
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+    put:
+      tags: [graphs]
+      operationId: k7SaveGraphVersion
+      summary: Сохранить новую версию графа (base_version = текущей)
+      description: |
+        `base_version` ≠ текущей → `409 state_conflict` (`details.reason="version_conflict"`,
+        `details.current_version`), версия не создаётся.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GraphVersionSaveRequest"
+            example:
+              graph_json:
+                id: g-test
+                mode: workflow
+                name: Тестовый граф
+                nodes: []
+                edges: []
+                settings: {}
+                schema_version: 1
+              base_version: 1
+      responses:
+        "200":
+          description: Новая версия создана
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, graph, version]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  graph:
+                    $ref: "#/components/schemas/GraphDetail"
+                  version:
+                    type: integer
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/StateConflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /agent-builder/templates/:
+    get:
+      tags: [templates]
+      operationId: k7ListTemplates
+      summary: Глобальные встроенные шаблоны (27 = 3 builtin + 24 institute:<code>)
+      description: |
+        Только глобальные встроенные шаблоны (`builtin: true`): 3 файловых `builtin:*`
+        и 24 шаблона должностей `institute:<position_code>` с `metadata`. Шаблонов своей
+        компании в v1 нет.
+      responses:
+        "200":
+          description: Список шаблонов
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, templates, count]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  templates:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Template"
+                  count:
+                    type: integer
+                    example: 27
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /agent-builder/validate/:
+    post:
+      tags: [validate]
+      operationId: k7Validate
+      summary: Валидация документа графа без сохранения (scope agent:write)
+      description: |
+        Результат идентичен доменной валидации; `invalid_graph` не отдаётся — валидность
+        выражается полем `valid`. Ничего не сохраняет.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [graph_json]
+              properties:
+                graph_json:
+                  type: object
+                  description: Документ графа (schema_version 1)
+            example:
+              graph_json:
+                id: g-test
+                mode: workflow
+                name: Тестовый граф
+                nodes: []
+                edges: []
+                settings: {}
+                schema_version: 1
+      responses:
+        "200":
+          description: Результат валидации
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidateResponse"
+              examples:
+                valid:
+                  value:
+                    schema_version: agent-builder-v1
+                    valid: true
+                    errors: []
+                    warnings: []
+                    count: 0
+                invalid:
+                  value:
+                    schema_version: agent-builder-v1
+                    valid: false
+                    errors:
+                      - severity: error
+                        code: invalid_graph
+                        message: Поле nodes графа должно быть списком.
+                        node_id: null
+                        path: nodes
+                    warnings: []
+                    count: 1
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /agent-builder/runs/:
+    get:
+      tags: [runs]
+      operationId: k7ListRuns
+      summary: Список запусков компании (фильтры status, graph)
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [queued, running, paused_human, succeeded, failed, cancelled]
+          description: Неизвестный статус → 422 validation_error (invalid_query)
+        - name: graph
+          in: query
+          required: false
+          schema:
+            type: integer
+          description: Id графа своей компании; нечисловой/чужой → 422/404
+      responses:
+        "200":
+          description: Список запусков
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, runs, count]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  runs:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/RunExternal"
+                  count:
+                    type: integer
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+    post:
+      tags: [runs]
+      operationId: k7CreateRun
+      summary: Создать запуск (scope agent:run; обязательный Idempotency-Key)
+      description: |
+        Порядок проверок (контракт §5.1, ред. 1.3): токен (401) → scope `agent:run` (403) →
+        `Idempotency-Key` (нет/пуст → 422 `idempotency_key_required`, длиннее 100 →
+        422 `payload_rejected`) → разбор тела `parse_run_create` (422) → хеш `payload_hash`
+        и поиск ключа (тот же хеш → 200 повтор, другой → 409 `idempotency_conflict`) →
+        `parse_context` (422) → `project_external_id` по реестру (404 `project_not_found`) →
+        версия графа (404 `graph_version_not_found`) → валидация графа (422 `invalid_graph`)
+        → создание запуска (201, `queued`).
+
+        Окно идемпотентности — 24 ч, область ключа — компания токена. `payload_hash` =
+        SHA-256 канонического JSON `{graph_version | graph+version, input, context}`.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            maxLength: 100
+          description: Обязательный заголовок; повтор с тем же телом → 200 тот же запуск
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RunCreateRequest"
+            example:
+              graph_version: 5
+              input:
+                query: проверь проект
+              context:
+                source: gip
+                project_external_id: gip-project-a
+                actor_external_id: user-uuid-1
+                on_behalf_of: ivan@example.com
+      responses:
+        "201":
+          description: Запуск создан (queued)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, run]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  run:
+                    $ref: "#/components/schemas/RunExternal"
+              example:
+                schema_version: agent-builder-v1
+                run:
+                  id: 1
+                  status: queued
+                  graph_id: 1
+                  graph_version: 1
+                  project: 1
+                  input: {query: проверь проект}
+                  output: {}
+                  error_code: ""
+                  error_message: ""
+                  tokens_in: 0
+                  tokens_out: 0
+                  cost_estimate: null
+                  trace_purged_at: null
+                  cancel_requested: false
+                  created_by: null
+                  created_at: "2026-12-25T19:14:48.895485Z"
+                  started_at: null
+                  finished_at: null
+                  context:
+                    source: gip
+                    project_external_id: gip-project-a
+                    actor_external_id: user-uuid-1
+                    on_behalf_of: ivan@example.com
+        "200":
+          description: Повтор с тем же Idempotency-Key и тем же телом — тот же запуск
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, run]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  run:
+                    $ref: "#/components/schemas/RunExternal"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /agent-builder/runs/{run_id}/:
+    parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Id запуска (чужая компания/нет такого → 404 run_not_found)
+    get:
+      tags: [runs]
+      operationId: k7GetRun
+      summary: Детали запуска (статус, итог, контекст)
+      responses:
+        "200":
+          description: Запуск
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, run]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  run:
+                    $ref: "#/components/schemas/RunExternal"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /agent-builder/runs/{run_id}/events/:
+    parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [runs]
+      operationId: k7ListRunEvents
+      summary: События запуска порциями по курсору after_seq
+      description: |
+        События с `seq > after_seq` в порядке возрастания; повтор с тем же курсором
+        идемпотентен. Payload событий маскирован (`mask_secrets`, лимит 1000).
+      parameters:
+        - name: after_seq
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
+          description: Кол-во событий за страницу (DEFAULT_EVENT_LIMIT=100, MAX_EVENT_LIMIT=500)
+      responses:
+        "200":
+          description: Порция событий
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, run_id, status, is_terminal, events, next_after_seq, has_more]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  run_id:
+                    type: integer
+                  status:
+                    $ref: "#/components/schemas/RunStatus"
+                  is_terminal:
+                    type: boolean
+                  events:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/RunEvent"
+                  next_after_seq:
+                    type: integer
+                  has_more:
+                    type: boolean
+              example:
+                schema_version: agent-builder-v1
+                run_id: 2
+                status: paused_human
+                is_terminal: false
+                events:
+                  - seq: 1
+                    type: human.requested
+                    payload: {node_id: hitl_1}
+                    created_at: "2026-12-25T19:14:48.921128Z"
+                next_after_seq: 1
+                has_more: false
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /agent-builder/runs/{run_id}/trace/:
+    parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [runs]
+      operationId: k7GetRunTrace
+      summary: Трасса запуска (спаны, события, итог; маскировано)
+      description: |
+        Спаны (`kind`: node|llm|tool|guardrail|human), события и итог; сырые `input`/`output`
+        и тексты промптов/ответов LLM не отдаются (та же приватность, что у `trace_payload`).
+      responses:
+        "200":
+          description: Трасса запуска
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TraceResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /agent-builder/runs/{run_id}/cancel/:
+    parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags: [runs]
+      operationId: k7CancelRun
+      summary: Отменить активный запуск (scope agent:run)
+      description: |
+        Активный запуск (`queued`|`running`|`paused_human`) → `cancelled` + `cancel_requested=true`.
+        Терминальный → `409 state_conflict` (`details.reason="run_terminal"`).
+        Тело необязательно: может нести `actor_external_id` (≤100) и `on_behalf_of` (≤255).
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InitiatorBody"
+            example:
+              actor_external_id: user-uuid-1
+              on_behalf_of: ivan@example.com
+      responses:
+        "200":
+          description: Запуск в новом статусе
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, run]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  run:
+                    $ref: "#/components/schemas/RunExternal"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/StateConflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /agent-builder/runs/{run_id}/resume/:
+    parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags: [runs]
+      operationId: k7ResumeRun
+      summary: Решение HITL approve/reject/edit для paused_human (scope agent:resume)
+      description: |
+        Допустимо только для `paused_human`:
+        - не `paused_human` → `409 state_conflict` (`details.reason="run_not_paused"`);
+        - истёк `approval_timeout_ms` → `409 human_timeout`, запуск → `failed`/`human_timeout`;
+        - `edit` без `data` / неизвестное решение → `422 validation_error`
+          (`details.reason="invalid_human_decision"`);
+        - `approve`/`edit` → `running`; `reject` → `failed`/`human_rejected`.
+        `on_behalf_of`/`actor_external_id` решения фиксируются в событии `human.decision`
+        и в аудите.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResumeRequest"
+            example:
+              decision: approve
+              comment: Согласовано
+              actor_external_id: user-uuid-1
+              on_behalf_of: ivan@example.com
+      responses:
+        "200":
+          description: Запуск после решения
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, run]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  run:
+                    $ref: "#/components/schemas/RunExternal"
+              example:
+                schema_version: agent-builder-v1
+                run:
+                  id: 2
+                  status: running
+                  graph_id: 1
+                  graph_version: 1
+                  project: 1
+                  input: {query: привет}
+                  output: {}
+                  error_code: ""
+                  error_message: ""
+                  tokens_in: 0
+                  tokens_out: 0
+                  cost_estimate: null
+                  trace_purged_at: null
+                  cancel_requested: false
+                  created_by: null
+                  created_at: "2026-12-25T19:14:48.920029Z"
+                  started_at: "2026-12-25T19:14:48.918579Z"
+                  finished_at: null
+                  context:
+                    source: gip
+                    project_external_id: gip-project-a
+                    actor_external_id: user-uuid-1
+                    on_behalf_of: ivan@example.com
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: ApiToken СОД (SHA-256, scopes agent:*, is_active, expires_at); значение — только серверные env
+  responses:
+    Unauthorized:
+      description: Нет/невалиден/отозван/истёк токен (401 unauthorized)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            status: error
+            code: unauthorized
+            error: Учетные данные не были предоставлены.
+            errors: {detail: Учетные данные не были предоставлены.}
+    Forbidden:
+      description: Нет требуемого scope (403 forbidden)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            status: error
+            code: forbidden
+            error: У вас недостаточно прав для выполнения данного действия.
+            errors: {detail: У вас недостаточно прав для выполнения данного действия.}
+    NotFound:
+      description: Объект не найден или чужой компании (404 graph_not_found|graph_version_not_found|run_not_found|project_not_found)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          examples:
+            graph_not_found:
+              value:
+                status: error
+                code: graph_not_found
+                error: Граф не найден.
+                errors: {non_field_errors: ["Граф не найден."]}
+            run_not_found:
+              value:
+                status: error
+                code: run_not_found
+                error: Запуск не найден.
+                errors: {non_field_errors: ["Запуск не найден."]}
+            project_not_found:
+              value:
+                status: error
+                code: project_not_found
+                error: Проект не найден.
+                errors: {non_field_errors: ["Проект не найден."]}
+    Conflict:
+      description: Конфликт состояния/идемпотентности (409)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          examples:
+            idempotency_conflict:
+              value:
+                status: error
+                code: idempotency_conflict
+                error: Idempotency-Key уже использован с другим телом запроса.
+                details: {reason: idempotency_conflict}
+                errors: {non_field_errors: ["Idempotency-Key уже использован с другим телом запроса."]}
+            human_timeout:
+              value:
+                status: error
+                code: human_timeout
+                error: "Истёк срок ожидания решения человека."
+                details: {reason: human_timeout}
+                errors: {non_field_errors: ["Истёк срок ожидания решения человека."]}
+    StateConflict:
+      description: Доменное противоречие состояния (409 state_conflict; details.reason)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            status: error
+            code: state_conflict
+            error: "Возобновить можно только запуск в paused_human (сейчас 'queued')."
+            details: {reason: run_not_paused}
+            errors: {non_field_errors: ["Возобновить можно только запуск в paused_human (сейчас 'queued')."]}
+    ValidationError:
+      description: Ошибка схемы запроса/валидации графа (422)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          examples:
+            validation_error:
+              value:
+                status: error
+                code: validation_error
+                error: Укажите graph_version или пару graph+version.
+                details: {reason: graph_version_required, field: graph_version}
+                errors: {graph_version: ["Обязательно graph_version или graph+version."]}
+            invalid_graph:
+              value:
+                status: error
+                code: invalid_graph
+                error: "Граф не прошёл валидацию: Поле nodes графа должно быть списком."
+                details:
+                  reason: invalid_graph
+                  issues:
+                    - severity: error
+                      code: invalid_graph
+                      message: Поле nodes графа должно быть списком.
+                      node_id: null
+                      path: nodes
+                errors:
+                  - severity: error
+                    code: invalid_graph
+                    message: Поле nodes графа должно быть списком.
+                    node_id: null
+                    path: nodes
+            invalid_human_decision:
+              value:
+                status: error
+                code: validation_error
+                error: "Допустимые решения: approve, reject, edit."
+                details: {reason: invalid_human_decision, field: decision}
+                errors: {decision: ["Ожидается approve/reject/edit."]}
+  schemas:
+    SchemaVersion:
+      type: string
+      const: agent-builder-v1
+    ErrorEnvelope:
+      type: object
+      required: [status, code, error]
+      properties:
+        status:
+          type: string
+          enum: [error]
+        code:
+          type: string
+          description: Код ошибки (см. таблицу §5.1 контракта K7)
+        error:
+          type: string
+        details:
+          type: object
+          additionalProperties: true
+        errors:
+          description: 'Карта поле→сообщения (для 422) или {"non_field_errors": [...]}; для invalid_graph — список замечаний'
+          oneOf:
+            - type: object
+            - type: array
+              items:
+                $ref: "#/components/schemas/ValidationIssue"
+    ValidationIssue:
+      type: object
+      required: [severity, code, message, node_id, path]
+      properties:
+        severity:
+          type: string
+          enum: [error, warning]
+        code:
+          type: string
+        message:
+          type: string
+        node_id:
+          type: [string, "null"]
+        path:
+          type: string
+    GraphCreateRequest:
+      type: object
+      required: [name, graph]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        description:
+          type: string
+          default: ""
+        mode:
+          type: string
+          enum: [workflow, agent, multi-agent]
+          default: workflow
+        project:
+          type: [integer, "null"]
+          description: Id проекта СОД своей компании; чужой/несуществующий → 404 project_not_found
+        graph:
+          type: object
+          description: Документ графа schema_version 1
+          additionalProperties: true
+    GraphVersionSaveRequest:
+      type: object
+      required: [graph_json, base_version]
+      properties:
+        graph_json:
+          type: object
+          additionalProperties: true
+        base_version:
+          type: integer
+          minimum: 0
+    GraphCard:
+      type: object
+      required: [id, name, description, mode, project, current_version, versions_count, created_at, updated_at]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        mode:
+          type: string
+        project:
+          type: [integer, "null"]
+        current_version:
+          type: [integer, "null"]
+        versions_count:
+          type: [integer, "null"]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    GraphDetail:
+      allOf:
+        - $ref: "#/components/schemas/GraphCard"
+        - type: object
+          required: [version, graph_json]
+          properties:
+            version:
+              type: integer
+            graph_json:
+              type: object
+              additionalProperties: true
+    Template:
+      type: object
+      required: [id, name, description, mode, builtin, graph_json]
+      properties:
+        id:
+          type: string
+          examples: ["builtin:human-approval", "institute:assistant-gip"]
+        name:
+          type: string
+        description:
+          type: string
+        mode:
+          type: string
+          enum: [workflow, agent, multi-agent]
+        builtin:
+          type: boolean
+        graph_json:
+          type: object
+          additionalProperties: true
+        metadata:
+          type: object
+          description: Только у institute:<code> шаблонов
+          properties:
+            position_code:
+              type: string
+            title:
+              type: string
+            origin:
+              type: string
+            functions:
+              type: array
+              items:
+                type: string
+            disciplines:
+              type: array
+              items:
+                type: string
+            stages:
+              type: array
+              items:
+                type: string
+            catalog_url:
+              type: string
+    ValidateResponse:
+      type: object
+      required: [schema_version, valid, errors, warnings, count]
+      properties:
+        schema_version:
+          $ref: "#/components/schemas/SchemaVersion"
+        valid:
+          type: boolean
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationIssue"
+        warnings:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationIssue"
+        count:
+          type: integer
+    RunStatus:
+      type: string
+      enum: [queued, running, paused_human, succeeded, failed, cancelled]
+    RunContext:
+      type: object
+      properties:
+        source:
+          type: string
+          enum: [sod, gip]
+          default: sod
+        project_external_id:
+          type: [string, "null"]
+          maxLength: 100
+        actor_external_id:
+          type: [string, "null"]
+          maxLength: 100
+        on_behalf_of:
+          type: [string, "null"]
+          maxLength: 255
+    RunCreateRequest:
+      type: object
+      description: Укажите graph_version ИЛИ пару graph+version (и только одно)
+      properties:
+        graph_version:
+          type: integer
+        graph:
+          type: integer
+        version:
+          type: integer
+        input:
+          type: object
+          default: {}
+          additionalProperties: true
+        context:
+          $ref: "#/components/schemas/RunContext"
+    RunExternal:
+      type: object
+      required:
+        - id
+        - status
+        - graph_id
+        - graph_version
+        - project
+        - input
+        - output
+        - error_code
+        - error_message
+        - tokens_in
+        - tokens_out
+        - cost_estimate
+        - trace_purged_at
+        - cancel_requested
+        - created_by
+        - created_at
+        - started_at
+        - finished_at
+        - context
+      properties:
+        id:
+          type: integer
+        status:
+          $ref: "#/components/schemas/RunStatus"
+        graph_id:
+          type: [integer, "null"]
+        graph_version:
+          type: [integer, "null"]
+        project:
+          type: [integer, "null"]
+        input:
+          type: object
+          additionalProperties: true
+        output:
+          type: object
+          additionalProperties: true
+        error_code:
+          type: string
+        error_message:
+          type: string
+        tokens_in:
+          type: integer
+        tokens_out:
+          type: integer
+        cost_estimate:
+          type: [number, "null"]
+        trace_purged_at:
+          type: [string, "null"]
+          format: date-time
+        cancel_requested:
+          type: boolean
+        created_by:
+          type: [string, "null"]
+        created_at:
+          type: string
+          format: date-time
+        started_at:
+          type: [string, "null"]
+          format: date-time
+        finished_at:
+          type: [string, "null"]
+          format: date-time
+        context:
+          $ref: "#/components/schemas/RunContext"
+    RunEvent:
+      type: object
+      required: [seq, type, payload, created_at]
+      properties:
+        seq:
+          type: integer
+        type:
+          type: string
+        payload:
+          type: object
+          additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+    TraceResponse:
+      type: object
+      required: [schema_version, run_id, run, spans, events, summary]
+      properties:
+        schema_version:
+          $ref: "#/components/schemas/SchemaVersion"
+        run_id:
+          type: integer
+        run:
+          type: object
+          additionalProperties: true
+        spans:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/RunEvent"
+        summary:
+          type: object
+          additionalProperties: true
+    InitiatorBody:
+      type: object
+      properties:
+        actor_external_id:
+          type: [string, "null"]
+          maxLength: 100
+        on_behalf_of:
+          type: [string, "null"]
+          maxLength: 255
+    ResumeRequest:
+      allOf:
+        - $ref: "#/components/schemas/InitiatorBody"
+        - type: object
+          required: [decision]
+          properties:
+            decision:
+              type: string
+              enum: [approve, reject, edit]
+            data:
+              type: [object, "null"]
+              additionalProperties: true
+            comment:
+              type: [string, "null"]
+              maxLength: 500

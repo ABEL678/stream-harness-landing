@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 680" role="img" aria-labelledby="d4-title d4-desc">
+  <title id="d4-title">Путь решения и место ИИ-агента: предлагает ИИ — решает человек</title>
+  <desc id="d4-desc">Схема показывает путь от цели до предъявления: цель, решение ГИПа, задача или задание, версия документа, замечание, готовность, предъявление. Справа врезка «ИИ-агент помогает»: должность, навыки по стадии и разделам проекта, ответ или отчёт с источниками, трасса, проверка и утверждение человеком. Внизу подчёркнуто: предлагает ИИ — решает человек; решение и подпись остаются за человеком. Остановка решения человека: одобрить, отклонить или исправить.</desc>
+  <style>
+    text{font-family:'Golos Text',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#17212F;}
+    .h{font-size:26px;font-weight:700;}
+    .sub{font-size:15px;fill:#5C6672;}
+    .sec{font-size:16px;font-weight:700;fill:#17212F;}
+    .step{fill:#FFFFFF;stroke:#E4E4E0;stroke-width:1.5;}
+    .num{fill:#2F5BEA;}
+    .numt{font-size:15px;font-weight:700;fill:#FFFFFF;}
+    .st{font-size:16px;font-weight:600;fill:#17212F;}
+    .ss{font-size:13px;fill:#5C6672;}
+    .ai{fill:#FFF9EA;stroke:#F0B429;stroke-width:1.5;}
+    .aih{font-size:17px;font-weight:700;fill:#6B4E0B;}
+    .airow{fill:#FFFFFF;stroke:#E9D08A;stroke-width:1.2;}
+    .ait{font-size:14px;font-weight:600;fill:#17212F;}
+    .ais{font-size:12.5px;fill:#5C6672;}
+    .arr{stroke:#8A93A1;stroke-width:1.8;fill:none;}
+    .banner{fill:#0F1A2B;}
+    .bannert{font-size:17px;font-weight:700;fill:#FFFFFF;}
+    .banner2{font-size:14px;fill:#C9D4F8;}
+  </style>
+  <defs>
+    <marker id="d4-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#8A93A1"/>
+    </marker>
+  </defs>
+  <rect width="720" height="680" fill="#F6F6F4"/>
+  <text x="28" y="42" class="h">Путь решения и место ИИ-агента</text>
+  <text x="28" y="66" class="sub">Где в работе проекта помогает агент, а где решает человек</text>
+
+  <!-- Левая колонка: путь решения -->
+  <text x="28" y="104" class="sec">Путь решения</text>
+  <g>
+    <rect x="24" y="118" width="350" height="48" rx="10" class="step"/>
+    <circle cx="48" cy="142" r="13" class="num"/><text x="48" y="147" text-anchor="middle" class="numt">1</text>
+    <text x="70" y="141" class="st">Цель</text>
+    <text x="70" y="158" class="ss">что должно быть достигнуто на этапе</text>
+
+    <rect x="24" y="176" width="350" height="48" rx="10" class="step"/>
+    <circle cx="48" cy="200" r="13" class="num"/><text x="48" y="205" text-anchor="middle" class="numt">2</text>
+    <text x="70" y="199" class="st">Решение ГИПа</text>
+    <text x="70" y="216" class="ss">формулировка, основание, критерии готовности</text>
+
+    <rect x="24" y="234" width="350" height="48" rx="10" class="step"/>
+    <circle cx="48" cy="258" r="13" class="num"/><text x="48" y="263" text-anchor="middle" class="numt">3</text>
+    <text x="70" y="257" class="st">Задача и задание</text>
+    <text x="70" y="274" class="ss">разделам: что сделать и к какому сроку</text>
+
+    <rect x="24" y="292" width="350" height="48" rx="10" class="step"/>
+    <circle cx="48" cy="316" r="13" class="num"/><text x="48" y="321" text-anchor="middle" class="numt">4</text>
+    <text x="70" y="315" class="st">Версия документа</text>
+    <text x="70" y="332" class="ss">с причиной изменения и составом листов</text>
+
+    <rect x="24" y="350" width="350" height="48" rx="10" class="step"/>
+    <circle cx="48" cy="374" r="13" class="num"/><text x="48" y="379" text-anchor="middle" class="numt">5</text>
+    <text x="70" y="373" class="st">Замечание</text>
+    <text x="70" y="390" class="ss">кому адресовано, срок, закрытие человеком</text>
+
+    <rect x="24" y="408" width="350" height="48" rx="10" class="step"/>
+    <circle cx="48" cy="432" r="13" class="num"/><text x="48" y="437" text-anchor="middle" class="numt">6</text>
+    <text x="70" y="431" class="st">Готовность</text>
+    <text x="70" y="448" class="ss">что держит комплект до предъявления</text>
+
+    <rect x="24" y="466" width="350" height="48" rx="10" class="step"/>
+    <circle cx="48" cy="490" r="13" class="num"/><text x="48" y="495" text-anchor="middle" class="numt">7</text>
+    <text x="70" y="489" class="st">Предъявление</text>
+    <text x="70" y="506" class="ss">проверенный комплект уходит заказчику</text>
+  </g>
+  <line x1="199" y1="168" x2="199" y2="174" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="199" y1="226" x2="199" y2="232" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="199" y1="284" x2="199" y2="290" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="199" y1="342" x2="199" y2="348" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="199" y1="400" x2="199" y2="406" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="199" y1="458" x2="199" y2="464" class="arr" marker-end="url(#d4-arr)"/>
+
+  <!-- Правая колонка: ИИ-агент -->
+  <text x="410" y="104" class="sec">ИИ-агент помогает</text>
+  <rect x="400" y="118" width="296" height="396" rx="14" class="ai"/>
+  <rect x="420" y="136" width="256" height="46" rx="9" class="airow"/>
+  <text x="434" y="155" class="ait">Должность</text>
+  <text x="434" y="172" class="ais">кто это: например, инженер по ПЖ</text>
+
+  <rect x="420" y="194" width="256" height="62" rx="9" class="airow"/>
+  <text x="434" y="213" class="ait">Навыки</text>
+  <text x="434" y="231" class="ais">подгружаются по стадии и разделам</text>
+  <text x="434" y="247" class="ais">проекта и её активным выдачам</text>
+
+  <rect x="420" y="268" width="256" height="62" rx="9" class="airow"/>
+  <text x="434" y="287" class="ait">Ответ или отчёт с источниками</text>
+  <text x="434" y="305" class="ais">черновик: документы, листы, цитаты;</text>
+  <text x="434" y="321" class="ais">статусы документов не меняются</text>
+
+  <rect x="420" y="342" width="256" height="62" rx="9" class="airow"/>
+  <text x="434" y="361" class="ait">Трасса</text>
+  <text x="434" y="379" class="ais">видно: что подгружено, какие шаги,</text>
+  <text x="434" y="395" class="ais">модель, время, оценка стоимости</text>
+
+  <rect x="420" y="416" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#2F5BEA" stroke-width="1.6"/>
+  <text x="434" y="438" class="ait" style="fill:#1E3FA8">Человек проверяет и утверждает</text>
+  <text x="434" y="456" class="ais">остановка «решение человека»:</text>
+  <text x="434" y="472" class="ais">одобрить · отклонить · исправить</text>
+  <text x="434" y="488" class="ais" style="font-weight:600;fill:#1E3FA8">решение и подпись — за человеком</text>
+
+  <line x1="548" y1="182" x2="548" y2="192" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="548" y1="256" x2="548" y2="266" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="548" y1="330" x2="548" y2="340" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="548" y1="404" x2="548" y2="414" class="arr" marker-end="url(#d4-arr)"/>
+
+  <!-- Баннер -->
+  <rect x="24" y="544" width="672" height="52" rx="12" class="banner"/>
+  <text x="360" y="568" text-anchor="middle" class="bannert">Предлагает ИИ — решает человек</text>
+  <text x="360" y="588" text-anchor="middle" class="banner2">агент только предлагает результат; подпись и утверждение остаются за человеком</text>
+
+  <rect x="24" y="612" width="672" height="44" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+  <text x="360" y="639" text-anchor="middle" class="ss" style="font-size:13.5px">Пилот с 27.12.2026: навыки активированы в пилотном режиме, это не экспертная аттестация; 1223 ориентира не подтверждены.</text>
+</svg>

@@ -11,7 +11,7 @@
 | `og-image.png` | 33 КБ, 1200×630, превью ссылки |
 | `icons/` | 3 файла: `favicon.ico`, `icon-192.png`, `icon-512.png` |
 | `screenshots/` | 13 файлов (PNG 1600×900, WebP, `print-form.png`) |
-| `docs/` | 6 PDF, ~12,4 МБ: `stream-cad-presentation`, `gip-assistant-presentation`, `stream-cad-user-guide`, `stream-harness-philosophy`, `ai-agents-sod-user-guide_2026-12-27`, `ai-institute-sod-admin-guide_2026-12-27`; 2 HTML-руководства (`ai-agents-sod-user-guide_2026-12-27.html`, `ai-institute-sod-admin-guide_2026-12-27.html`); `fonts/` (2 woff2) |
+| `docs/` | 7 PDF, ~13,0 МБ: `stream-cad-presentation`, `gip-assistant-presentation`, `stream-cad-user-guide`, `stream-harness-philosophy`, `ai-agents-sod-user-guide_2026-12-27` (15 стр., v1.1), `ai-institute-sod-admin-guide_2026-12-27` (20 стр., v1.1), `api-agent-builder-reference_2026-12-27` (34 стр., v1.1); 3 HTML-руководства (`ai-agents-sod-user-guide_2026-12-27.html`, `ai-institute-sod-admin-guide_2026-12-27.html`, `api-agent-builder-reference_2026-12-27.html`); `docs/api/` — 3 YAML OpenAPI 3.1 (`sod-k7-agent-builder-openapi.yaml`, `gip-agent-gateway-tools-openapi.yaml`, `gip-bff-agent-builder-openapi.yaml`); `docs/diagrams/` — 8 SVG-схем (`d1-complex-map.svg`, `d1-complex-map-mobile.svg`, `d2-sod-architecture.svg`, `d2-sod-architecture-mobile.svg`, `d3-gip-architecture.svg`, `d3-gip-architecture-mobile.svg`, `d4-decision-path.svg`, `d4-decision-path-mobile.svg`); `fonts/` (2 woff2) |
 
 ## Не копировать
 
@@ -52,8 +52,8 @@ server {
 ## Проверка после деплоя
 
 - `/` открывается, в DevTools нет 404 по `icons/` и `screenshots/`.
-- `/docs/stream-cad-presentation.pdf`, `/docs/gip-assistant-presentation.pdf`, `/docs/stream-harness-philosophy.pdf`, `/docs/stream-cad-user-guide.pdf`, `/docs/ai-agents-sod-user-guide_2026-12-27.pdf`, `/docs/ai-institute-sod-admin-guide_2026-12-27.pdf` — 200.
-- `/docs/ai-agents-sod-user-guide_2026-12-27.html`, `/docs/ai-institute-sod-admin-guide_2026-12-27.html` — 200; шрифты `/docs/fonts/golos-text-*.woff2` — 200.
+- `/docs/stream-cad-presentation.pdf`, `/docs/gip-assistant-presentation.pdf`, `/docs/stream-harness-philosophy.pdf`, `/docs/stream-cad-user-guide.pdf`, `/docs/ai-agents-sod-user-guide_2026-12-27.pdf`, `/docs/ai-institute-sod-admin-guide_2026-12-27.pdf`, `/docs/api-agent-builder-reference_2026-12-27.pdf` — 200.
+- `/docs/ai-agents-sod-user-guide_2026-12-27.html`, `/docs/ai-institute-sod-admin-guide_2026-12-27.html`, `/docs/api-agent-builder-reference_2026-12-27.html` — 200; `/docs/api-agent-builder-reference_2026-12-27.pdf` — 200; `/docs/api/sod-k7-agent-builder-openapi.yaml`, `/docs/api/gip-agent-gateway-tools-openapi.yaml`, `/docs/api/gip-bff-agent-builder-openapi.yaml` — 200 (тип `application/yaml`/`text/yaml` или `application/octet-stream`); `/docs/diagrams/d1-complex-map.svg`, `/docs/diagrams/d1-complex-map-mobile.svg`, `/docs/diagrams/d2-sod-architecture.svg`, `/docs/diagrams/d2-sod-architecture-mobile.svg`, `/docs/diagrams/d3-gip-architecture.svg`, `/docs/diagrams/d3-gip-architecture-mobile.svg`, `/docs/diagrams/d4-decision-path.svg`, `/docs/diagrams/d4-decision-path-mobile.svg` — 200 (`image/svg+xml`); шрифты `/docs/fonts/golos-text-*.woff2` — 200.
 - `/sitemap.xml` — 200; `/site.webmanifest` — 200 с типом `application/manifest+json`.
 - `https://landing.stream-cad.ru/проект/` — **404** (служебные каталоги на сервер не попали).
 - `og-image.png` открывается напрямую — превью в Telegram/WhatsApp.

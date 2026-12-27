@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API ИИ-агентов: справочник интегратора (К7) — СОД и ГИП-Ассистент</title>
+<style>
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{--navy:#12233f;--navy2:#1b355d;--ink:#17263b;--muted:#5d708a;--line:#d8e1ee;--soft:#f4f7fb;--gold:#c88a12;--red:#b42318;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;}
+body{font-family:'Golos Text','Segoe UI',Arial,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.47;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+@page{size:A4;margin:0;}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;page-break-after:always;break-after:page;padding:19mm 17mm 16mm;display:flex;flex-direction:column;}
+.page:last-child{page-break-after:auto;break-after:auto;}
+.ph{display:flex;justify-content:space-between;align-items:baseline;height:7mm;border-bottom:1px solid var(--line);font-size:7.4pt;color:#72839a;letter-spacing:.2px;flex:0 0 auto;}
+.ph b{color:var(--navy);font-weight:600;}
+.body{flex:1;min-height:0;padding-top:5mm;overflow:hidden;}
+.pf{display:flex;justify-content:space-between;align-items:baseline;height:6mm;border-top:1px solid var(--line);font-size:7.2pt;color:#7c8da3;flex:0 0 auto;}
+.pf .pno{font-size:8pt;color:var(--navy);font-weight:600;}
+h2{font-size:20pt;line-height:1.12;letter-spacing:-.35px;color:var(--navy);margin:0 0 4mm;font-weight:700;}
+h3{font-size:12pt;line-height:1.25;color:var(--navy2);margin:5mm 0 2mm;font-weight:600;}
+h4{font-size:10pt;color:var(--navy);margin:4mm 0 1.5mm;}
+p{margin:0 0 2.8mm;}
+ul,ol{margin:0 0 3mm 5mm;padding:0;}
+li{margin:0 0 1.2mm;}
+b{font-weight:600;color:#10213a;}
+.note{background:var(--soft);border-left:3px solid var(--gold);padding:3mm 4mm;margin:3mm 0 3.5mm;font-size:8.9pt;color:#33475f;border-radius:0 2px 2px 0;}
+.warn{background:#fff5f3;border-left:3px solid var(--red);padding:3mm 4mm;margin:3mm 0 3.5mm;font-size:8.9pt;color:#5e2a25;border-radius:0 2px 2px 0;}
+.placeholder{background:#fff9e8;border:1px dashed #d9a83a;padding:2.5mm 3mm;font-size:8.4pt;color:#6b4c0d;margin:2.5mm 0;}
+.steps{counter-reset:step;list-style:none;margin-left:0;}
+.steps li{counter-increment:step;position:relative;padding-left:9mm;margin-bottom:2mm;}
+.steps li::before{content:counter(step);position:absolute;left:0;top:.1mm;width:5.6mm;height:5.6mm;border-radius:50%;background:var(--navy);color:#fff;font-size:7.4pt;display:flex;align-items:center;justify-content:center;font-weight:600;}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:8.3pt;line-height:1.35;}
+th{background:#eaf0f8;color:var(--navy);text-align:left;font-weight:600;padding:2mm 2.2mm;border:1px solid var(--line);}
+td{padding:1.8mm 2.2mm;border:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#fafcff;}
+.fig{margin:2mm 0 3.5mm;border:1px solid #cfdae8;border-radius:2px;overflow:hidden;background:#f7f9fc;box-shadow:0 2px 7px rgba(18,35,63,.08);}
+.fig img{display:block;width:100%;height:auto;}
+.fig figcaption{font-size:7.6pt;line-height:1.35;color:#5d708a;padding:2mm 2.5mm;border-top:1px solid #e0e8f2;background:#fbfdff;}
+.fig-wide{width:100%;}
+.fig-half{width:calc(50% - 2mm);display:inline-block;vertical-align:top;margin-right:3mm;}
+.fig-half:nth-of-type(2n){margin-right:0;}
+.fig-row{display:flex;gap:3mm;align-items:flex-start;}
+.fig-row .fig{margin-top:0;}
+.fig-row .fig-half{width:calc(50% - 1.5mm);margin-right:0;}
+.small{font-size:7.8pt;color:var(--muted);}
+.kicker{font-size:7.4pt;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:2mm;}
+/* cover */
+.cover{width:210mm;height:297mm;position:relative;overflow:hidden;background:#08111f;color:#fff;page-break-after:always;break-after:page;padding:24mm 22mm 18mm;display:flex;flex-direction:column;}
+.cover-grid{position:absolute;inset:0;background:radial-gradient(620px 420px at 90% 6%,rgba(59,107,240,.28),transparent 62%),radial-gradient(560px 420px at 0% 100%,rgba(200,138,18,.16),transparent 60%),linear-gradient(140deg,#08111f,#0d1d36 70%,#10233f);}
+.cover-grid::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(154,167,189,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(154,167,189,.06) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 75%);}
+.cover-brand{position:relative;z-index:1;display:flex;gap:3mm;align-items:center;font-size:9pt;letter-spacing:2px;color:#dbe8fb;}
+.cover-mark{width:10mm;height:10mm;border:1px solid rgba(240,180,41,.6);border-radius:2.5mm;display:flex;align-items:center;justify-content:center;color:#f0b429;font-size:7.5pt;font-weight:700;background:rgba(240,180,41,.1);}
+.cover-kicker{position:relative;z-index:1;margin-top:32mm;color:#f0b429;font-size:8pt;letter-spacing:2.4px;font-weight:600;}
+.cover h1{position:relative;z-index:1;margin:5mm 0 0;font-size:37pt;line-height:1.06;letter-spacing:-1.2px;font-weight:700;color:#fff;}
+.cover h1 span{color:#f0b429;}
+.cover-sub{position:relative;z-index:1;margin-top:8mm;font-size:12pt;line-height:1.45;color:#b9c8de;max-width:145mm;}
+.cover-meta{position:relative;z-index:1;display:flex;flex-direction:column;gap:2.2mm;margin-top:22mm;font-size:8.4pt;color:#9fb1c9;}
+.cover-meta b{color:#e8f0fc;font-weight:500;}
+.cover-bottom{position:relative;z-index:1;margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid rgba(154,167,189,.28);padding-top:4mm;font-size:7.8pt;color:#8195b0;}
+/* toc */
+.toc-page-wrap{padding-top:6mm;}
+.toc-kicker{font-size:7.4pt;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);font-weight:600;}
+.toc-title{font-size:24pt;margin:2mm 0 7mm;color:var(--navy);}
+.toc-row{display:flex;align-items:baseline;gap:2mm;font-size:8.9pt;line-height:1.25;padding:1.15mm 0;border-bottom:1px solid #eef2f7;}
+.toc-row.toc-sub{padding-left:8mm;font-size:8.2pt;color:#40536b;border-bottom:none;}
+.toc-label{flex:0 0 auto;max-width:150mm;}
+.toc-dots{flex:1;border-bottom:1px dotted #c4cfdd;transform:translateY(-1px);min-width:8mm;}
+.toc-page{flex:0 0 10mm;text-align:right;color:var(--navy);font-weight:600;}
+.toc-sub .toc-page{color:#40536b;font-weight:500;}
+/* final */
+.ending{border-top:2px solid var(--gold);padding-top:4mm;margin-top:7mm;font-size:8.4pt;color:var(--muted);}
+.ai-section a{color:#1b355d;text-decoration:underline;text-underline-offset:1.5px;}.ai-section code{font-family:Consolas,'Courier New',monospace;font-size:8.3pt;color:#1b355d;background:#eef3fa;padding:0 .8mm;border-radius:1.5px;}
+a{color:#1b355d;text-decoration:underline;text-underline-offset:1.5px;}
+code{font-family:Consolas,'Courier New',monospace;font-size:8.3pt;color:#1b355d;background:#eef3fa;padding:0 .8mm;border-radius:1.5px;}
+.note b,.warn b{color:inherit;}
+ul.links{margin-left:5mm;}
+ul.links li{margin-bottom:1.4mm;}
+.small code{font-size:7.6pt;}
+
+
+code{font-family:Consolas,'Courier New',monospace;font-size:8.1pt;background:#eef3fa;padding:.15mm 1mm;border-radius:2px;color:#1b355d;word-break:break-word;}
+pre{font-family:Consolas,'Courier New',monospace;font-size:7.4pt;line-height:1.38;background:#f4f7fb;border:1px solid #d8e1ee;border-radius:2px;padding:2.2mm 2.8mm;margin:1.8mm 0 2.6mm;white-space:pre-wrap;word-break:break-word;color:#17263b;}
+pre code{background:none;padding:0;font-size:inherit;}
+.toc-row a{color:inherit;text-decoration:none;}
+.toc-row a:hover{text-decoration:underline;}
+h2{font-size:17pt;}
+h3{font-size:11pt;}
+table.compact{font-size:8pt;}
+table.compact th,table.compact td{padding:1.4mm 1.8mm;}
+table.compact p{margin:0;}
+.kv{font-size:8.2pt;color:var(--muted);margin:-1mm 0 2.5mm;}
+.qa{margin:0 0 2.6mm;}
+.qa .q{font-weight:600;color:var(--navy);margin:0 0 .6mm;}
+.qa .a{margin:0;color:#2b3d55;}
+.term{font-weight:600;color:#10213a;}
+
+
+code{font-family:Consolas,'Courier New',monospace;font-size:8.1pt;background:#eef3fa;padding:.15mm 1mm;border-radius:2px;color:#1b355d;word-break:break-word;}
+pre{font-family:Consolas,'Courier New',monospace;font-size:7.4pt;line-height:1.38;background:#f4f7fb;border:1px solid #d8e1ee;border-radius:2px;padding:2.2mm 2.8mm;margin:1.8mm 0 2.6mm;white-space:pre-wrap;word-break:break-word;color:#17263b;}
+pre code{background:none;padding:0;font-size:inherit;}
+.toc-row a{color:inherit;text-decoration:none;}
+.toc-row a:hover{text-decoration:underline;}
+h2{font-size:17pt;}
+h3{font-size:11pt;}
+table.compact{font-size:8pt;}
+table.compact th,table.compact td{padding:1.4mm 1.8mm;}
+table.compact p{margin:0;}
+.kv{font-size:8.2pt;color:var(--muted);margin:-1mm 0 2.5mm;}
+.qa{margin:0 0 2.6mm;}
+.qa .q{font-weight:600;color:var(--navy);margin:0 0 .6mm;}
+.qa .a{margin:0;color:#2b3d55;}
+.term{font-weight:600;color:#10213a;}
+@media screen and (max-width:820px){
+  html{overflow-x:hidden;}
+  body{width:100%;margin:0;}
+  .cover,.page{width:100%;height:auto;min-height:0;overflow:visible;padding:16px 14px 12px;}
+  .cover h1{font-size:24pt;}
+  .cover-kicker{margin-top:12mm;}
+  .cover-sub{margin-top:4mm;font-size:10pt;}
+  .cover-meta{margin-top:8mm;}
+  .body{overflow:visible;padding-top:4mm;}
+  .toc-label{max-width:100%;}
+  table{table-layout:fixed;word-break:break-word;}
+  td,th{word-break:break-word;}
+  pre{font-size:6.6pt;}
+}
+
+
+code{font-family:Consolas,'Courier New',monospace;font-size:8.1pt;background:#eef3fa;padding:.15mm 1mm;border-radius:2px;color:#1b355d;word-break:break-word;}
+pre{font-family:Consolas,'Courier New',monospace;font-size:7.4pt;line-height:1.38;background:#f4f7fb;border:1px solid #d8e1ee;border-radius:2px;padding:2.2mm 2.8mm;margin:1.8mm 0 2.6mm;white-space:pre-wrap;word-break:break-word;color:#17263b;}
+pre code{background:none;padding:0;font-size:inherit;}
+.toc-row a{color:inherit;text-decoration:none;}
+.toc-row a:hover{text-decoration:underline;}
+h2{font-size:17pt;}
+h3{font-size:11pt;}
+table.compact{font-size:8pt;}
+table.compact th,table.compact td{padding:1.4mm 1.8mm;}
+table.compact p{margin:0;}
+.kv{font-size:8.2pt;color:var(--muted);margin:-1mm 0 2.5mm;}
+.qa{margin:0 0 2.6mm;}
+.qa .q{font-weight:600;color:var(--navy);margin:0 0 .6mm;}
+.qa .a{margin:0;color:#2b3d55;}
+.term{font-weight:600;color:#10213a;}
+@media screen and (max-width:600px){
+  html{overflow-x:hidden;}
+  body{width:100%;margin:0;}
+  .cover,.page{width:100%;height:auto;min-height:0;overflow:visible;padding:16px 14px 12px;}
+  .cover h1{font-size:24pt;}
+  .cover-kicker{margin-top:12mm;}
+  .cover-sub{margin-top:4mm;font-size:10pt;}
+  .cover-meta{margin-top:8mm;}
+  .body{overflow:visible;padding-top:4mm;}
+  .toc-label{max-width:100%;}
+  table{table-layout:fixed;word-break:break-word;}
+  td,th{word-break:break-word;}
+  pre{font-size:6.6pt;}
+}
+
+
+code{font-family:Consolas,'Courier New',monospace;font-size:8.1pt;background:#eef3fa;padding:.15mm 1mm;border-radius:2px;color:#1b355d;word-break:break-word;}
+pre{font-family:Consolas,'Courier New',monospace;font-size:7.2pt;line-height:1.37;background:#f4f7fb;border:1px solid #d8e1ee;border-radius:2px;padding:2.2mm 2.8mm;margin:1.8mm 0 2.6mm;white-space:pre-wrap;word-break:break-word;color:#17263b;}
+pre code{background:none;padding:0;font-size:inherit;}
+.toc-row a{color:inherit;text-decoration:none;}
+.toc-row a:hover{text-decoration:underline;}
+h2{font-size:17pt;}
+h3{font-size:11pt;}
+.endpoint{border:1px solid var(--line);border-radius:2px;margin:0 0 2.6mm;overflow:hidden;}
+.endpoint .ep-head{display:flex;gap:2mm;align-items:center;background:#eaf0f8;padding:1.4mm 2.4mm;font-size:8.5pt;font-weight:600;color:var(--navy);}
+.endpoint .ep-head .m{background:var(--navy);color:#fff;border-radius:2px;padding:.2mm 1.5mm;font-size:7.2pt;letter-spacing:.4px;}
+.endpoint .ep-body{padding:1.8mm 2.4mm .8mm;font-size:8.4pt;line-height:1.4;}
+.endpoint .ep-body p{margin:0 0 1.2mm;}
+.endpoint .ep-body ul{margin:0 0 1.2mm 4.5mm;}
+.endpoint .ep-body li{margin:0 0 .6mm;}
+.scope{color:var(--gold);font-weight:600;font-size:7.6pt;}
+.endpoint .ep-body pre{font-size:6.9pt;margin:1.2mm 0 1.8mm;padding:1.6mm 2.2mm;}
+table.compact{font-size:7.8pt;}
+table.compact th,table.compact td{padding:1.3mm 1.7mm;}
+@media screen and (max-width:600px){
+  html{overflow-x:hidden;}
+  body{width:100%;margin:0;}
+  .cover,.page{width:100%;height:auto;min-height:0;overflow:visible;padding:16px 14px 12px;}
+  .cover h1{font-size:24pt;}
+  .cover-kicker{margin-top:12mm;}
+  .cover-sub{margin-top:4mm;font-size:10pt;}
+  .cover-meta{margin-top:8mm;}
+  .body{overflow:visible;padding-top:4mm;}
+  .toc-label{max-width:100%;}
+  table{table-layout:fixed;word-break:break-word;}
+  td,th{word-break:break-word;}
+  pre{font-size:6.6pt;}
+}
+</style></head><body>
+
+<div class="cover">
+<div class="cover-grid"></div>
+<div class="cover-brand"><span class="cover-mark">SC</span><span>STREAM-CAD · ИИ-АГЕНТЫ · ИНТЕГРАЦИЯ</span></div>
+<div class="cover-kicker">СПРАВОЧНИК ИНТЕГРАТОРА · API</div>
+<h1>API ИИ-агентов:<br><span>конструктор К7</span> и сервисные инструменты</h1>
+<div class="cover-sub">Справочник интегратора: внешний API конструктора агентов СОД (К7), сервисный gateway ГИП-Ассистента и BFF раздела «Агенты». OpenAPI 3.1, аутентификация, идемпотентность, коды ошибок, примеры вызовов и глоссарий простыми словами.</div>
+<div class="cover-meta">
+<span><b>Кому:</b> разработчикам и ИТ-службам (интеграция СОД ↔ ГИП)</span>
+<span><b>Контуры:</b> СОД К7 · GIP gateway agent-tools · GIP BFF /api/agent-builder</span>
+<span><b>Схема:</b> schema_version «agent-builder-v1»</span>
+<span><b>Дата:</b> 27 декабря 2026 · <b>Версия:</b> 1.1</span>
+</div>
+<div class="cover-bottom"><span>Сверено с кодом СОД и ГИП на 27.12.2026</span><span>Stream-CAD · landing.stream-cad.ru</span></div>
+</div>
+
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>Содержание</span></div><div class="body"><div class="toc-page-wrap"><div class="toc-kicker">Содержание</div><h2 class="toc-title">Оглавление</h2><div class="toc-row"><span class="toc-label"><a href="#sec-1">1. Обзор интеграции</a></span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-1-1">1.1. Три контура</a></span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-1-2">1.2. Кто с кем и зачем</a></span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-1-3">1.3. Единое хранилище и независимость СОД</a></span><span class="toc-dots"></span><span class="toc-page">5</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-1-4">1.4. Машиночитаемые спецификации</a></span><span class="toc-dots"></span><span class="toc-page">6</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-2">2. Аутентификация и права</a></span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-2-1">2.1. СОД K7: ApiToken и scopes</a></span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-2-2">2.2. GIP gateway: сервисный JWT HS256</a></span><span class="toc-dots"></span><span class="toc-page">7</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-2-3">2.3. GIP BFF: сессия пользователя и роли</a></span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-2-4">2.4. Где хранятся токены</a></span><span class="toc-dots"></span><span class="toc-page">8</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-3">3. Общие соглашения</a></span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-3-1">3.1. Формат, конверт ошибки, версия схемы</a></span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-3-2">3.2. Идемпотентность</a></span><span class="toc-dots"></span><span class="toc-page">9</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-3-3">3.3. Ретраи и таймауты</a></span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-3-4">3.4. Курсор событий, время, совместимость</a></span><span class="toc-dots"></span><span class="toc-page">10</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-4">4. Справочник эндпоинтов СОД K7</a></span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-4-1">4.1. Графы и шаблоны</a></span><span class="toc-dots"></span><span class="toc-page">11</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-4-2">4.2. Валидация</a></span><span class="toc-dots"></span><span class="toc-page">12</span></div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">2</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>Содержание</span></div><div class="body"><div class="toc-page-wrap"><div class="toc-kicker">Содержание</div><h2 class="toc-title">Оглавление · продолжение</h2><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-4-3">4.3. Запуски: создание и наблюдение</a></span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-4-4">4.4. Управление: отмена и HITL</a></span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-4-3">4.3. Запуски: создание и наблюдение</a></span><span class="toc-dots"></span><span class="toc-page">13</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-4-4">4.4. Управление: отмена и HITL</a></span><span class="toc-dots"></span><span class="toc-page">14</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-5">5. Запуск агента должности</a></span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-5-1">5.1. Контекст и выбор проекта</a></span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-5-2">5.2. Отказы запуска должности</a></span><span class="toc-dots"></span><span class="toc-page">15</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-5-3">5.3. Где смотреть события, трассу и стоимость</a></span><span class="toc-dots"></span><span class="toc-page">16</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-5-4">5.4. HITL: approve / reject / edit и resume</a></span><span class="toc-dots"></span><span class="toc-page">17</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-6">6. Справочник gateway ГИП</a></span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-6-1">6.1. Маршруты и scopes</a></span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-6-2">6.2. Чтение: схемы ответов</a></span><span class="toc-dots"></span><span class="toc-page">18</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-6-3">6.3. Запись: approval_id, идемпотентность, аудит</a></span><span class="toc-dots"></span><span class="toc-page">19</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-7">7. Справочник BFF ГИП</a></span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-7-1">7.1. Маршруты и проксируемые операции</a></span><span class="toc-dots"></span><span class="toc-page">20</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-7-2">7.2. Что подставляет сервер и строгость тела</a></span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-7-3">7.3. Маппинг ошибок СОД и таймауты</a></span><span class="toc-dots"></span><span class="toc-page">21</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-8">8. Таблица ошибок и кодов</a></span><span class="toc-dots"></span><span class="toc-page">23</span></div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">3</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>Содержание</span></div><div class="body"><div class="toc-page-wrap"><div class="toc-kicker">Содержание</div><h2 class="toc-title">Оглавление · продолжение</h2><div class="toc-row"><span class="toc-label"><a href="#sec-9">9. Практические примеры</a></span><span class="toc-dots"></span><span class="toc-page">27</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-9-1">9.1. Сценарий СОД K7</a></span><span class="toc-dots"></span><span class="toc-page">27</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-9-2">9.2. Сценарий gateway ГИП</a></span><span class="toc-dots"></span><span class="toc-page">28</span></div><div class="toc-row toc-sub"><span class="toc-label"><a href="#sec-9-3">9.3. Сценарий BFF ГИП</a></span><span class="toc-dots"></span><span class="toc-page">29</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-10">10. Безопасность и ограничения</a></span><span class="toc-dots"></span><span class="toc-page">30</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-11">11. Ссылки и версия документа</a></span><span class="toc-dots"></span><span class="toc-page">32</span></div><div class="toc-row"><span class="toc-label"><a href="#sec-12">12. Глоссарий простыми словами</a></span><span class="toc-dots"></span><span class="toc-page">33</span></div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">4</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>1. Обзор интеграции</span></div><div class="body"><h2 id="sec-1">1. Обзор интеграции</h2>
+<p><b>Кому нужен этот справочник.</b> Разработчикам и ИТ-службам, которые связывают СОД «Стрим-кад» с ГИП-Ассистентом или другой программой. Если вы просто запускаете агентов в интерфейсе, вам достаточно «Руководства пользователя» — здесь технические подробности (адреса запросов, токены, поля JSON и коды ошибок). Простыми словами: этот документ объясняет, <b>как программы разговаривают друг с другом</b>, а не как нажимать кнопки.</p>
+<p>Конструктор ИИ-агентов СОД «Стрим-кад» (в документации его называют <b>К7</b>) открыт наружу тремя контурами. Каждый отвечает за своё направление вызова и имеет собственную аутентификацию (способ подтвердить, кто обращается).</p>
+<h3 id="sec-1-1">1.1. Три контура</h3>
+<table class="compact">
+<thead><tr><th>Контур</th><th>Кто вызывает</th><th>Базовый URL</th><th>Аутентификация</th><th>Назначение</th></tr></thead>
+<tbody>
+<tr><td><b>СОД K7</b></td><td>ГИП-Ассистент, партнёры — server-to-server</td><td><code>https://stream-cad.ru/api/v1/agent-builder/…</code></td><td>Bearer <code>ApiToken</code> (scopes <code>agent:*</code>)</td><td>Графы, шаблоны, валидация, запуски, события, трасса, отмена, HITL</td></tr>
+<tr><td><b>GIP gateway agent-tools</b></td><td>Агент СОД с <code>context.source="gip"</code></td><td><code>https://gip-assistant.ru/api/agent-gateway/agent-tools/…</code></td><td>Только сервисный JWT HS256 (scopes <code>agent-tools:*</code>)</td><td>Чтение проекта, задач, просроченных RFI ГИП; создание и изменение задач по одобрению HITL</td></tr>
+<tr><td><b>GIP BFF</b></td><td>Браузер ГИП → backend ГИП → СОД K7</td><td><code>https://gip-assistant.ru/api/agent-builder/…</code></td><td>Пользовательская сессия/JWT ГИП + роли</td><td>Прокси для вкладки «Агенты»; сервер сам подставляет проект и инициатора</td></tr>
+</tbody>
+</table>
+<h3 id="sec-1-2">1.2. Кто с кем и зачем</h3>
+<ul>
+<li><b>СОД — владелец данных.</b> Вся работа с графами, запусками, событиями и решениями человека (HITL) идёт через API К7. Направление потока — ГИП → СОД; обратных webhooks нет, наблюдение — опросом (<code>events/?after_seq=N</code>).</li>
+<li><b>ГИП — необязательный клиент.</b> Вкладка «Агенты» в ГИП вызывает только BFF <code>/api/agent-builder/*</code>, а BFF — API К7 СОД. При выключенном флаге <code>SOD_AGENT_BUILDER_ENABLED=false</code> BFF отвечает <code>503 agent_builder_disabled</code>, запросов в СОД нет.</li>
+<li><b>Инструменты ГИП — только для «внешних» запусков.</b> Gateway <code>agent-tools</code> доступен запускам СОД с <code>context.source="gip"</code> и при привязке проекта (<code>SOD_AGENT_BUILDER_PROJECT_MAP</code> → <code>project_external_id</code>). Запуски с <code>source="sod"</code> (включая запущенные из интерфейса СОД) инструментов ГИП не получают.</li>
+</ul>
+<h3 id="sec-1-3">1.3. Единое хранилище и независимость СОД</h3>
+<p>Графы с версиями, шаблоны, запуски, события, спаны, идемпотентность запусков, навыки и должности института хранятся в БД СОД — <b>в одном месте</b>. ГИП не создаёт копий и не ведёт очередей синхронизации: он читает и пишет то же хранилище через К7. Созданное в СОД сразу видно в ГИП (при включённой интеграции и доступе к проекту) и наоборот. Конфликт одновременного редактирования решается штатно: <code>409 state_conflict</code> (<code>details.reason="version_conflict"</code>).</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">5</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>1. Обзор интеграции</span></div><div class="body"><p>СОД самодостаточен: редактор графов, запуск через настройки ИИ компании, история запусков и HITL-решения работают без ГИП. Выключение интеграции или отзыв токена лишь скрывает вкладку ГИП и отключает BFF; данные в СОД остаются.</p>
+<h3 id="sec-1-4">1.4. Машиночитаемые спецификации</h3>
+<p>Рядом со справочником в репозитории лежат спецификации OpenAPI 3.1 (YAML):</p>
+<ul>
+<li><code>docs/api/sod-k7-agent-builder-openapi.yaml</code> — внешний API СОД К7 (13 операций, 10 путей);</li>
+<li><code>docs/api/gip-agent-gateway-tools-openapi.yaml</code> — gateway ГИП <code>/api/agent-gateway/agent-tools/</code> (6 операций);</li>
+<li><code>docs/api/gip-bff-agent-builder-openapi.yaml</code> — BFF ГИП <code>/api/agent-builder/</code> (14 операций, 11 путей).</li>
+</ul>
+<p class="small">В примерах ниже вместо реальных секретов используются плейсхолдеры: <code>$SOD_TOKEN</code> (ApiToken СОД), <code>$GIP_JWT</code> (сервисный JWT ГИП для gateway или пользовательский JWT для BFF), <code>$SOD_BASE</code>, <code>$GIP_BASE</code>. Реальные токены в документацию и примеры не попадают.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">6</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>2. Аутентификация и права</span></div><div class="body"><h2 id="sec-2">2. Аутентификация и права</h2>
+<h3 id="sec-2-1">2.1. СОД K7: ApiToken и scopes</h3>
+<p>Заголовок <code>Authorization: Bearer &lt;ApiToken&gt;</code>. Токен хранится в СОД как SHA-256, имеет <code>scopes</code>, <code>is_active</code> и <code>expires_at</code>. Нет/невалиден/отозван/истёк — <code>401 unauthorized</code>. Нет требуемого scope — <code>403 forbidden</code>, операция не выполняется.</p>
+<p><b>Компания берётся только из токена</b> (<code>ApiToken.company</code>). <code>company_id</code>/<code>company</code> в теле, query или заголовках не читаются и игнорируются. Любой граф, версия, запуск или проект чужой компании → <code>404</code> с кодом конкретного объекта (<code>graph_not_found</code>, <code>graph_version_not_found</code>, <code>run_not_found</code>, <code>project_not_found</code>) без раскрытия признака существования. <code>403</code> — только отсутствие scope.</p>
+<table class="compact">
+<thead><tr><th>Scope</th><th>Маршруты</th></tr></thead>
+<tbody>
+<tr><td><code>agent:read</code></td><td><code>GET graphs/</code>, <code>GET graphs/{id}/</code>, <code>GET templates/</code>, <code>GET runs/</code>, <code>GET runs/{id}/</code>, <code>GET runs/{id}/events/</code>, <code>GET runs/{id}/trace/</code></td></tr>
+<tr><td><code>agent:write</code></td><td><code>POST graphs/</code>, <code>PUT graphs/{id}/</code>, <code>POST validate/</code></td></tr>
+<tr><td><code>agent:run</code></td><td><code>POST runs/</code>, <code>POST runs/{id}/cancel/</code></td></tr>
+<tr><td><code>agent:resume</code></td><td><code>POST runs/{id}/resume/</code></td></tr>
+</tbody>
+</table>
+<h3 id="sec-2-2">2.2. GIP gateway: сервисный JWT HS256</h3>
+<p>Только сервисный JWT (same-схема, что у <code>agent-gateway</code>): <code>Authorization: Bearer &lt;service token&gt;</code>, подпись HS256 секретом <code>GATEWAY_TOKEN_SECRET</code>. Пользовательский JWT ГИП здесь не принимается (<code>401</code>). На каждый запрос проверяются подпись, issuer, audience, срок и запись реестра по <code>jti</code>.</p>
+<table class="compact">
+<thead><tr><th>Claim</th><th>Значение / проверка</th></tr></thead>
+<tbody>
+<tr><td><code>token_use</code></td><td><code>service</code></td></tr>
+<tr><td><code>iss</code></td><td><code>gip-assistant</code> (<code>GATEWAY_TOKEN_ISSUER</code>)</td></tr>
+<tr><td><code>aud</code></td><td><code>gip-backend</code> (<code>GATEWAY_SERVICE_AUDIENCE</code>)</td></tr>
+<tr><td><code>sub</code></td><td>Сервисный субъект (по умолчанию <code>gip-mcp-gateway</code>; для СОД — например <code>sod-agent-builder</code>)</td></tr>
+<tr><td><code>jti</code></td><td>UUID; обязан быть в реестре <code>gateway_service_tokens</code>, не отозван, не истёк, <code>subject</code> и <code>exp</code> совпадают с записью</td></tr>
+<tr><td><code>scope</code></td><td>Список или строка через пробел; эффективные права — пересечение claim-scopes и scopes записи реестра</td></tr>
+</tbody>
+</table>
+<p>Scopes: <code>agent-tools:project:read</code>, <code>agent-tools:tasks:read</code>, <code>agent-tools:tasks:write</code>, <code>agent-tools:rfi:read</code>. Нет нужного scope — <code>403 {"detail": "scope required: …"}</code> без чтения данных. Проект вне привязки <code>SOD_AGENT_BUILDER_PROJECT_MAP</code> — <code>404 {"detail": "Объект не найден"}</code> до чтения данных.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">7</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>2. Аутентификация и права</span></div><div class="body"><h3 id="sec-2-3">2.3. GIP BFF: сессия пользователя и роли</h3>
+<p>Аутентификация — существующий <code>get_current_user</code> ГИП (пользовательский JWT; без токена — <code>401</code>). Изоляция проекта — <code>enforce_ownership</code> по <code>project_id</code> пути: нет доступа/проекта → <code>404 {"detail": "Объект не найден"}</code> <b>до</b> вызова СОД. Ролевой гейт <code>ROLE_GUARD</code>: наблюдатель (<code>OBSERVER</code>) — только чтение, <code>POST</code>/<code>PUT</code> → <code>403</code> <b>до</b> вызова СОД; запись — роли с правом создания/изменения.</p>
+<p>Сервер сам подставляет контекст: <code>project_external_id</code> — из <code>SOD_AGENT_BUILDER_PROJECT_MAP</code> по <code>project_id</code> пути; <code>actor_external_id</code> — UUID текущего пользователя ГИП; <code>on_behalf_of</code> — email пользователя (иначе имя, иначе UUID). Проект вне привязки → <code>409 {"detail": "Проект не привязан к СОД", "code": "project_not_bound"}</code> без вызова СОД. Тело запроса строгое (<code>extra="forbid"</code>): попытка передать <code>context</code>, <code>project_external_id</code>, <code>actor_external_id</code>, <code>project_id</code> или <code>source</code> в теле → <code>422</code>.</p>
+<h3 id="sec-2-4">2.4. Где хранятся токены</h3>
+<ul>
+<li><b>СОД:</b> <code>ApiToken</code> выпускается владельцу компании; само значение — только в серверном окружении ГИП (<code>SOD_AGENT_BUILDER_TOKEN</code>), не в репозитории и не в браузере.</li>
+<li><b>ГИП:</b> сервисный JWT выпускается CLI <code>backend/scripts/manage_mcp_access.py issue-service-token</code> с нужными scopes (например, только <code>agent-tools:*</code>, без <code>gateway:proxy</code>/<code>audit:write</code>); отзыв — <code>revoke-service-token --jti</code>. Секрет подписи — <code>GATEWAY_TOKEN_SECRET</code> в окружении backend.</li>
+<li><b>Браузер:</b> получает только пользовательскую сессию ГИП; сервисный токен СОД в ответы BFF и JS-бандл не попадает (страж <code>test_agent_builder_secret_guard.py</code>). Клиент ГИП вычищает токен из текста ошибок (<code>***</code>) и пишет <code>Authorization</code> только в заголовке запроса.</li>
+</ul></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">8</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>3. Общие соглашения</span></div><div class="body"><h2 id="sec-3">3. Общие соглашения</h2>
+<h3 id="sec-3-1">3.1. Формат, конверт ошибки, версия схемы</h3>
+<p>Транспорт — JSON в UTF-8 (<code>Content-Type: application/json</code> для тел). Каждый успешный ответ К7 (2xx) содержит <code>schema_version: "agent-builder-v1"</code>. Ошибки К7 — в общем конверте спайна:</p>
+<pre><code>{"status": "error", "code": "validation_error", "error": "человеческий текст",
+ "details": {"reason": "invalid_source", "field": "context.source"},
+ "errors": {"context.source": ["Неизвестный source контекста исполнения: ..."]}}</code></pre>
+<ul>
+<li><code>details</code> необязателен; <code>details.reason</code> дублирует причину для 409/422.</li>
+<li><code>errors</code> — карта «поле → сообщения» или <code>{"non_field_errors": [...]}</code>. Исключение — <code>422 invalid_graph</code>: <code>errors</code> (и дубль <code>details.issues</code>) — <b>список</b> замечаний конструктора <code>[{severity, code, message, node_id, path}]</code>.</li>
+<li>Токен, заголовок <code>Authorization</code>, тексты промптов/ответов LLM и сырые секреты в конверт не попадают; значения маскируются <code>mask_secrets</code>.</li>
+<li>У gateway ГИП свой конверт FastAPI — <code>{"detail": "…"}</code> (строка) или <code>{"detail": [ … ]}</code> (валидация Pydantic). У BFF — <code>{"detail", "code", "sod_code"?, "issues"?, "reason"?}</code>.</li>
+</ul>
+<p>Порядок проверок на маршрутах К7: аутентификация (<code>401</code>) → scope (<code>403</code>) → схема запроса/контекст (<code>422</code>) → объект компании (<code>404</code>) → доменные правила состояния (<code>409</code>/<code>422</code>).</p>
+<h3 id="sec-3-2">3.2. Идемпотентность</h3>
+<p><b>K7 <code>POST runs/</code>.</b> Заголовок <code>Idempotency-Key</code> обязателен (пустой → <code>422 validation_error</code>, <code>details.reason="idempotency_key_required"</code>; длиннее 100 → <code>422 payload_rejected</code>). Область ключа — компания токена и маршрут <code>POST runs/</code>; окно воспроизведения 24 часа.</p>
+<ul>
+<li><code>payload_hash = SHA-256(canonical_json({graph_version | graph+version, input, context}))</code> — ключи отсортированы, без пробелов, <code>ensure_ascii=false</code>.</li>
+<li>Новый ключ → <code>201</code>, создаётся ровно один запуск. Тот же ключ и тот же хеш в окне 24 ч → <code>200</code> с тем же <code>run</code> (без второго запуска). Другой хеш → <code>409 idempotency_conflict</code>.</li>
+<li>По истечении 24 ч тот же ключ снова создаёт новый запуск. Сырой ключ в аудит не пишется — только SHA-256 (<code>details.idempotency_key_hash</code>).</li>
+<li><code>GET</code>-маршруты, <code>validate/</code>, <code>PUT graphs/{id}/</code>, <code>cancel/</code>, <code>resume/</code> идемпотентны по природе/доменным правилам. <b><code>POST graphs/</code> не идемпотентен</b>: повтор создаёт новый граф.</li>
+</ul>
+<p><b>GIP gateway (запись).</b> Обязательны <code>approval_id</code> в теле (1…200 символов) и <code>Idempotency-Key</code> (≤100) в заголовке; нет — <code>422</code>. Область ключа — <code>(project_id, SHA-256(Idempotency-Key))</code>, хранится в аудите <code>agent_tool_audit</code>. <code>request_hash</code> включает <code>tool</code>, <code>approval_id</code>, поля тела и <code>task_id</code> для PATCH. Повтор с тем же телом → сохранённый ответ (задача не дублируется/не меняется), аудит <code>status="replayed"</code>; тот же ключ с другим телом → <code>409 {"detail": "Idempotency-Key уже использован с другим телом запроса"}</code>. Гонка одинаковых запросов: вставка идёт в SAVEPOINT, частичный UNIQUE <code>uq_agent_tool_audit_idem</code> откатывает дубль, возвращается replay-ответ (без 500).</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">9</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>3. Общие соглашения</span></div><div class="body"><h3 id="sec-3-3">3.3. Ретраи и таймауты</h3>
+<ul>
+<li><b>Безопасно повторять:</b> любые <code>GET</code>; <code>POST runs/</code> — только с тем же <code>Idempotency-Key</code>; <code>POST validate/</code>. <b>Не повторять:</b> <code>POST graphs/</code>, <code>PUT graphs/{id}/</code>, <code>cancel/</code>, <code>resume/</code>; пишущие вызовы gateway — только с тем же <code>Idempotency-Key</code>.</li>
+<li>Клиент ГИП → СОД: <code>follow_redirects=False</code>, таймаут на попытку по умолчанию 10 с (<code>SOD_AGENT_BUILDER_TIMEOUT_SECONDS</code>), <code>max_attempts=3</code> (<code>SOD_AGENT_BUILDER_MAX_ATTEMPTS</code>) для GET, <code>/runs/</code> и <code>/validate/</code>; паузы 0.5 → 1 → 2 … с, не больше 8 с; повтор на <code>429</code> и <code>5xx</code>/транспортных сбоях. BFF отдаёт таймаут как <code>504 agent_builder_timeout</code>, недоступность — <code>503 agent_builder_unavailable</code>.</li>
+<li>Исполнение запуска идёт воркером, не в HTTP-запросе: создание запуска возвращает <code>queued</code>, прогресс наблюдается опросом событий.</li>
+</ul>
+<h3 id="sec-3-4">3.4. Курсор событий, время, совместимость</h3>
+<p>События выдаются порциями: <code>GET runs/{id}/events/?after_seq=N&amp;limit=K</code>. <code>after_seq ≥ 0</code> (по умолчанию 0), <code>limit</code> 1…500 (по умолчанию 100). Возвращаются события с <code>seq &gt; after_seq</code> по возрастанию; повтор с тем же курсором идемпотентен. Ответ несёт <code>next_after_seq</code>, <code>has_more</code> и <code>is_terminal</code> (статус не из активных: активные — <code>queued</code>, <code>running</code>, <code>paused_human</code>). Payload событий и <code>meta</code> спанов маскированы (<code>mask_secrets</code>, лимит текста 1000); тексты промптов/ответов LLM не отдаются. Время — ISO-8601 UTC с <code>Z</code>.</p>
+<p><b>Совместимость:</b> новые необязательные поля добавляются без смены версии; неизвестные необязательные поля запроса игнорируются, кроме <code>context</code> (неизвестное поле контекста → <code>422</code>, <code>details.reason="unknown_context_field"</code>). Ломающее изменение обязательных полей, кодов или семантики — только через <code>agent-builder-v2</code>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">10</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>4. Справочник эндпоинтов СОД K7</span></div><div class="body"><h2 id="sec-4">4. Справочник эндпоинтов СОД K7</h2>
+<p>Все пути — относительно <code>https://stream-cad.ru/api/v1/agent-builder/</code>. Всего 13 маршрутов (10 путей). Ответы 2xx несут <code>schema_version: "agent-builder-v1"</code>; ниже он показан в примерах. Коды ошибок — по контракту К7 (§5.1), детали см. раздел 8.</p>
+<h3 id="sec-4-1">4.1. Графы и шаблоны</h3>
+<div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>graphs/</span><span class="scope">agent:read</span></div><div class="ep-body">
+<p>Список графов своей компании (краткие карточки). Параметров нет. Ответ <code>200 {schema_version, graphs[], count}</code>.</p>
+<pre><code>{"schema_version": "agent-builder-v1",
+ "graphs": [{"id": 1, "name": "Граф A", "description": "", "mode": "workflow",
+   "project": 1, "current_version": 1, "versions_count": 1,
+   "created_at": "2026-12-25T19:14:48.839788Z", "updated_at": "2026-12-25T19:14:48.839796Z"}],
+ "count": 1}</code></pre>
+<p>Ошибки: <code>401 unauthorized</code>, <code>403 forbidden</code>.</p>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">POST</span><span>graphs/</span><span class="scope">agent:write</span></div><div class="ep-body">
+<p>Создать граф и версию 1. Тело: <code>{name (1…255, обязательно), description? (строка), mode? (workflow|agent|multi-agent, по умолчанию workflow), project? (id проекта СОД своей компании), graph (документ графа schema_version 1)}</code>. Документ проходит доменную <code>validate_graph</code>; ошибки → <code>422 invalid_graph</code> со списком <code>errors[]</code>, граф не создаётся. Чужой/несуществующий <code>project</code> → <code>404 project_not_found</code>. <code>created_by</code> = NULL (инициатор — токен в аудите). <b>Не идемпотентен.</b></p>
+<p>Ответ <code>201 {schema_version, graph (карточка + version: 1 + graph_json), version: 1}</code>. Ошибки: <code>401</code>, <code>403</code>, <code>404 project_not_found</code>, <code>422 invalid_graph | validation_error</code>. Аудит: <code>agent.graph.create</code>.</p>
+<pre><code>POST /api/v1/agent-builder/graphs/ HTTP/1.1
+Authorization: Bearer $SOD_TOKEN
+Content-Type: application/json
+
+{"name": "Граф A", "description": "", "mode": "workflow", "project": 1,
+ "graph": {"id": "g-test", "mode": "workflow", "name": "Тестовый граф",
+   "nodes": [{"id": "start_1", "type": "start", "data": {}},
+             {"id": "llm_1", "type": "llm", "data": {"model": "gigachat", "prompt": "..."}},
+             {"id": "end_1", "type": "end", "data": {}}],
+   "edges": [{"id": "e1", "source": "start_1", "target": "llm_1"},
+             {"id": "e2", "source": "llm_1", "target": "end_1"}],
+   "settings": {"max_steps": 20}, "schema_version": 1}}</code></pre>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>graphs/{id}/</span><span class="scope">agent:read</span></div><div class="ep-body">
+<p>Граф с версией и <code>graph_json</code>. Query <code>?version=N</code> — номер версии (целое; по умолчанию текущая). Ответ <code>200 {schema_version, graph}</code>: карточка + <code>version</code> + <code>graph_json</code>.</p>
+<p>Ошибки: <code>401</code>, <code>403</code>, <code>404 graph_not_found | graph_version_not_found</code>, <code>422 validation_error</code> (нечисловой <code>version</code>, <code>details.reason="invalid_query"</code>).</p>
+</div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">11</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>4. Справочник эндпоинтов СОД K7</span></div><div class="body"><div class="endpoint"><div class="ep-head"><span class="m">PUT</span><span>graphs/{id}/</span><span class="scope">agent:write</span></div><div class="ep-body">
+<p>Сохранить новую версию. Тело <code>{graph_json, base_version (целое ≥ 0)}</code>. <code>base_version</code> ≠ текущей → <code>409 state_conflict</code> (<code>details.reason="version_conflict"</code>, <code>details.current_version</code>), версия не создаётся. Ответ <code>200 {schema_version, graph, version: N}</code>. Ошибки: <code>401</code>, <code>403</code>, <code>404 graph_not_found</code>, <code>409 state_conflict</code>, <code>422 invalid_graph | validation_error</code>. Аудит: <code>agent.graph.update</code>.</p>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>templates/</span><span class="scope">agent:read</span></div><div class="ep-body">
+<p>Глобальные встроенные шаблоны: <b>27 = 3 <code>builtin:*</code></b> (<code>human-approval</code>, <code>rag-agent</code>, <code>support-bot</code>) <b>+ 24 <code>institute:&lt;position_code&gt;</code></b>. Карточка: <code>{id, name, description, mode, builtin, graph_json}</code>; у institute-шаблонов добавлен <code>metadata</code>: <code>position_code</code>, <code>title</code>, <code>origin</code>, <code>functions</code>, <code>disciplines</code>, <code>stages</code>, <code>catalog_url</code>. <code>graph_json</code> должности — workflow <code>start → llm → end</code> (роль-промпт должности; без инструментов — fail-closed). Шаблонов своей компании в v1 нет.</p>
+<p>Ответ <code>200 {schema_version, templates[], count: 27}</code>. Ошибки: <code>401</code>, <code>403</code>.</p>
+<pre><code>{"id": "institute:assistant-gip", "name": "Агент должности: Ассистент ГИП",
+ "description": "Шаблон графа должности «Ассистент ГИП» ...", "mode": "workflow", "builtin": true,
+ "graph_json": {"schema_version": 1, "name": "Агент должности: Ассистент ГИП", "mode": "workflow", ...},
+ "metadata": {"position_code": "assistant-gip", "title": "Ассистент ГИП", "origin": "kept",
+   "functions": ["Разработка"], "disciplines": ["ПЗ", "ИД"], "stages": ["ПП", "ПД"],
+   "catalog_url": "/institute/agents/assistant-gip/"}}</code></pre>
+</div></div>
+<h3 id="sec-4-2">4.2. Валидация</h3>
+<div class="endpoint"><div class="ep-head"><span class="m">POST</span><span>validate/</span><span class="scope">agent:write</span></div><div class="ep-body">
+<p>Валидация документа графа без сохранения. Тело <code>{graph_json}</code>. Ответ <code>200 {schema_version, valid, errors[], warnings[], count}</code>; <code>invalid_graph</code> не отдаётся — валидность выражается полем <code>valid</code>. Ошибки схемы тела — <code>422 validation_error</code>. Аудит: <code>agent.validate</code>.</p>
+<pre><code>{"schema_version": "agent-builder-v1", "valid": false,
+ "errors": [{"severity": "error", "code": "invalid_graph",
+   "message": "Поле nodes графа должно быть списком.", "node_id": null, "path": "nodes"}],
+ "warnings": [], "count": 1}</code></pre>
+</div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">12</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>4. Справочник эндпоинтов СОД K7 · запуски</span></div><div class="body"><h3 id="sec-4-3">4.3. Запуски: создание и наблюдение</h3>
+<div class="endpoint"><div class="ep-head"><span class="m">POST</span><span>runs/</span><span class="scope">agent:run</span></div><div class="ep-body">
+<p>Создать запуск. Обязательный заголовок <code>Idempotency-Key</code> (≤100). Тело: <code>graph_version</code> <b>или</b> пара <code>graph</code>+<code>version</code> (целые числа, только что-то одно); <code>input</code> (объект, по умолчанию <code>{}</code>); <code>context</code> (объект, необязателен).</p>
+<p>Порядок проверок: токен (401) → scope (403) → <code>Idempotency-Key</code> (нет → 422 <code>idempotency_key_required</code>; &gt;100 → 422 <code>payload_rejected</code>) → разбор тела (422) → хеш и поиск ключа (повтор 200 / другое тело 409 <code>idempotency_conflict</code>) → <code>parse_context</code> (422) → проект по реестру (404 <code>project_not_found</code>, только <code>source="gip"</code>) → версия графа (404 <code>graph_version_not_found</code>) → валидация графа (422 <code>invalid_graph</code>) → создание (<code>201</code>, <code>queued</code>).</p>
+<pre><code>POST /api/v1/agent-builder/runs/ HTTP/1.1
+Authorization: Bearer $SOD_TOKEN
+Idempotency-Key: 8f4c2d1e-run-1
+Content-Type: application/json
+
+{"graph_version": 5, "input": {"query": "проверь проект"},
+ "context": {"source": "gip", "project_external_id": "gip-project-a",
+   "actor_external_id": "user-uuid-1", "on_behalf_of": "ivan@example.com"}}</code></pre>
+<p>Ответ <code>201 {schema_version, run}</code> (повтор — <code>200</code> с тем же <code>run</code>). Поля <code>run</code>: <code>id, status, graph_id, graph_version, project, input, output, error_code, error_message, tokens_in, tokens_out, cost_estimate, trace_purged_at, cancel_requested, created_by, created_at, started_at, finished_at, context{source, project_external_id, actor_external_id, on_behalf_of}</code>. <code>input</code>/<code>output</code> маскированы; статусы: <code>queued, running, paused_human, succeeded, failed, cancelled</code>. Аудит: <code>agent.run.create</code> с <code>idempotency_key_hash</code>.</p>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>runs/</span><span class="scope">agent:read</span></div><div class="ep-body">
+<p>Список запусков компании (новые сверху). Фильтры query: <code>status</code> (значение из перечня статусов; неизвестный → <code>422 validation_error</code>, <code>reason="invalid_query"</code>), <code>graph</code> (id графа своей компании; нечисловой → 422, чужой → 404 <code>graph_not_found</code>). Ответ <code>200 {schema_version, runs[], count}</code>, строки — формат <code>run</code>.</p>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>runs/{id}/</span><span class="scope">agent:read</span></div><div class="ep-body">
+<p>Детали запуска: актуальные <code>status</code>, <code>output</code>, <code>error_code</code>, <code>error_message</code>, счётчики, <code>context</code>. Ответ <code>200 {schema_version, run}</code>. Чужой/несуществующий → <code>404 run_not_found</code>.</p>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>runs/{id}/events/</span><span class="scope">agent:read</span></div><div class="ep-body">
+<p>События запуска порциями по курсору. Query: <code>after_seq</code> (≥0, по умолчанию 0), <code>limit</code> (1…500, по умолчанию 100). Ошибки: <code>404 run_not_found</code>, <code>422 validation_error</code> (<code>reason="invalid_query"</code>). Ответ: <code>{schema_version, run_id, status, is_terminal, events[{seq, type, payload, created_at}], next_after_seq, has_more}</code>.</p>
+<pre><code>{"schema_version": "agent-builder-v1", "run_id": 2, "status": "paused_human", "is_terminal": false,
+ "events": [{"seq": 1, "type": "human.requested", "payload": {"node_id": "hitl_1"},
+   "created_at": "2026-12-25T19:14:48.921128Z"}],
+ "next_after_seq": 1, "has_more": false}</code></pre>
+<p>Типы событий: <code>run.started</code>, <code>node.started</code>, <code>node.finished</code>, <code>run.finished</code>, <code>human.requested</code> (ожидание решения), <code>human.decision</code>, <code>position.context</code> (контекст запуска должности). Payload маскирован, тексты LLM не отдаются.</p>
+</div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">13</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>4. Справочник эндпоинтов СОД K7 · запуски</span></div><div class="body"><div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>runs/{id}/trace/</span><span class="scope">agent:read</span></div><div class="ep-body">
+<p>Трасса запуска (маскировано): <code>{schema_version, run_id, run{…, is_terminal, error_code, tokens…, cost_estimate, …}, spans[{id, parent_id, node_id, kind (node|llm|tool|guardrail|human), name, status, started_at, ended_at, duration_ms, model, tokens_in, tokens_out, meta}], events[], summary{tokens_in, tokens_out, duration_ms, cost_estimate, spans_count, events_count}}</code>. Сырые <code>input</code>/<code>output</code> и тексты промптов/ответов LLM не отдаются. Ошибки: <code>404 run_not_found</code>.</p>
+</div></div>
+<h3 id="sec-4-4">4.4. Управление: отмена и HITL</h3>
+<div class="endpoint"><div class="ep-head"><span class="m">POST</span><span>runs/{id}/cancel/</span><span class="scope">agent:run</span></div><div class="ep-body">
+<p>Отменить активный запуск (<code>queued</code>|<code>running</code>|<code>paused_human</code>) → <code>cancelled</code> + <code>cancel_requested=true</code>. Терминальный → <code>409 state_conflict</code> (<code>details.reason="run_terminal"</code>). Тело необязательно: <code>actor_external_id</code> (≤100), <code>on_behalf_of</code> (≤255) — строки/null; ошибка → <code>422 validation_error</code> (<code>reason="invalid_initiator"</code>). Ответ <code>200 {schema_version, run}</code>. Аудит: <code>agent.run.cancel</code>.</p>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">POST</span><span>runs/{id}/resume/</span><span class="scope">agent:resume</span></div><div class="ep-body">
+<p>Решение HITL для <code>paused_human</code>. Тело <code>{decision: "approve"|"reject"|"edit", data? (объект), comment? (≤500), actor_external_id?, on_behalf_of?}</code>.</p>
+<ul>
+<li>не <code>paused_human</code> → <code>409 state_conflict</code> (<code>details.reason="run_not_paused"</code>);</li>
+<li>истёк <code>approval_timeout_ms</code> → <code>409 human_timeout</code> (<code>details.reason="human_timeout"</code>), запуск → <code>failed</code>/<code>human_timeout</code>;</li>
+<li><code>edit</code> без <code>data</code> или неизвестное решение → <code>422 validation_error</code> (<code>details.reason="invalid_human_decision"</code>);</li>
+<li><code>approve</code>/<code>edit</code> → <code>running</code> (новая задача воркеру); <code>reject</code> → <code>failed</code>/<code>human_rejected</code>.</li>
+</ul>
+<p>Ответ <code>200 {schema_version, run}</code>. <code>on_behalf_of</code>/<code>actor_external_id</code> фиксируются в событии <code>human.decision</code> (поле <code>actor</code>) и в аудите <code>agent.run.resume</code> (с <code>decision</code>).</p>
+</div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">14</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>5. Запуск агента должности</span></div><div class="body"><h2 id="sec-5">5. Запуск агента должности</h2>
+<p>Агент должности — обычный граф СОД, привязанный к должности института (<code>AgentGraph.position</code>). При запуске через К7 рантайм достраивает контекст должности: проект → стадия → активные разделы → дисциплины → навыки должности (матрица v2 ∩ активные аттестованные выдачи); лимиты должности и allowlist инструментов применяются fail-closed.</p>
+<h3 id="sec-5-1">5.1. Контекст и выбор проекта</h3>
+<table class="compact">
+<thead><tr><th>Поле <code>context</code></th><th>Тип</th><th>Правила</th></tr></thead>
+<tbody>
+<tr><td><code>source</code></td><td>enum <code>sod</code> | <code>gip</code></td><td>Необязательно, по умолчанию <code>sod</code>; иное значение → <code>422 validation_error</code>, <code>details.reason="invalid_source"</code>, <code>field="context.source"</code></td></tr>
+<tr><td><code>project_external_id</code></td><td>строка ≤100 | null</td><td>Обязательно при <code>source="gip"</code> (нет/пусто → <code>reason="project_external_id_required"</code>); при <code>source="sod"</code> запрещено (<code>reason="project_external_id_not_allowed"</code>). Ищется активная запись реестра <code>external_id</code> компании токена с <code>object_type="project"</code>; нет — <code>404 project_not_found</code></td></tr>
+<tr><td><code>actor_external_id</code></td><td>строка ≤100 | null</td><td>Внешний инициатор (UUID пользователя ГИП); пишется в запуск и аудит</td></tr>
+<tr><td><code>on_behalf_of</code></td><td>строка ≤255 | null</td><td>Человекочитаемый инициатор (email/ФИО) для аудита; секреты запрещены</td></tr>
+</tbody>
+</table>
+<p>Если <code>context</code> отсутствует — проект запуска берётся из графа (как во внутреннем запуске). Для графа должности проект обязателен: без него запуск завершится отказом <code>project_required</code>. Неизвестное поле контекста → <code>422</code> (<code>reason="unknown_context_field"</code>), <code>context</code> не объект → <code>422</code>. Стадия и разделы проекта определяются по проекту СОД, найденному по <code>project_external_id</code>.</p>
+<h3 id="sec-5-2">5.2. Отказы запуска должности</h3>
+<p>Отказы исполнения не являются HTTP-ошибками: запуск переходит в <code>status="failed"</code>, а машинный код пишется в <code>run.error_code</code> (и в трассу).</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">15</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>5. Запуск агента должности</span></div><div class="body"><table class="compact">
+<thead><tr><th><code>error_code</code></th><th>Когда</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td><code>project_required</code></td><td>У графа должности нет проекта (<code>run.project_id is None</code>)</td><td>Запускайте с проектом: <code>context.source="gip"</code> + <code>project_external_id</code> или <code>project</code> у графа</td></tr>
+<tr><td><code>no_available_skills</code></td><td>Нет доступных навыков: стадия/разделы проекта не дают дисциплин или нет активных выдач на утверждённую версию</td><td>Проверить стадию и активные разделы проекта, выдачи навыков должности</td></tr>
+<tr><td><code>position_unknown</code></td><td>Должность не распознана/не найдена в реестре института</td><td>Проверить привязку графа к должности и состав реестра</td></tr>
+<tr><td><code>invalid_context</code></td><td>Неизвестный <code>source</code> или некорректный контекст</td><td>Использовать <code>source="sod"|"gip"</code> и допустимые поля контекста</td></tr>
+<tr><td><code>tool_not_allowed</code></td><td>Попытка вызова инструмента вне allowlist должности</td><td>Инструмент не выдан должности; вызов отклонён (fail-closed), аудит <code>position.tool_denied</code></td></tr>
+<tr><td><code>cost_unknown</code></td><td>Тариф модели неизвестен при заданном лимите стоимости</td><td>Задать тариф модели в настройках компании или снять лимит стоимости</td></tr>
+</tbody>
+</table>
+<h3 id="sec-5-3">5.3. Где смотреть события, трассу и стоимость</h3>
+<ul>
+<li><b>Событие <code>position.context</code></b> (в <code>GET runs/{id}/events/</code>, пишется один раз, при возобновлении не дублируется): <code>position_code</code>, <code>position_title</code>, <code>stage</code>, <code>section_codes</code>, <code>disciplines</code>, <code>skill_codes</code>, <code>skills[]</code> (код, название, функция, дисциплина, версия навыка, <code>grant_id</code>, <code>prompt_refs</code>), <code>granted_skill_codes</code>, <code>grants</code>, <code>tools_allowlist</code>, <code>tools_ignored</code>, <code>declared_step_tools</code>, <code>limits</code>. Дублируется в аудите <code>position.run_started</code>; выдача инструментов — <code>position.tools_granted</code>, отказ — <code>position.tool_denied</code>.</li>
+<li><b>Трасса</b> <code>GET runs/{id}/trace/</code>: спаны <code>kind</code> = <code>node|llm|tool|guardrail|human</code> с длительностями, токенами и маскированным <code>meta</code>; события; итог <code>summary</code> (токены, длительность, <code>cost_estimate</code>, число спанов и событий).</li>
+<li><b>Стоимость и модель.</b> Модель для всех ИИ и графов берётся из настроек компании СОД (<code>/ai/settings/</code>); поле <code>model</code> в LLM-узле графа и политике должности игнорируется. В компании 1 пилота — <code>openai_compatible</code> → Cloud.ru, <code>GigaChat/GigaChat-4-708B-A41</code>, резервная — <code>GigaChat-2-Max</code>; автопереключения на резервную модель нет. Тарифы пилотные нулевые; лимиты должности — стоимость 150, время 1800 с, параллельных задач 3. <code>cost_estimate</code> запуска — число или <code>null</code>.</li>
+<li>Промпты навыков и ответы LLM в API не отдаются (приватность трассы).</li>
+</ul></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">16</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>5. Запуск агента должности</span></div><div class="body"><h3 id="sec-5-4">5.4. HITL: approve / reject / edit и resume</h3>
+<ol>
+<li>Узел <code>human-in-the-loop</code> останавливает запуск: статус <code>paused_human</code>, в событиях — <code>human.requested</code> (payload <code>{"node_id": "…"}</code>).</li>
+<li>Клиент принимает решение и вызывает <code>POST runs/{id}/resume/</code> (scope <code>agent:resume</code>) с телом <code>{decision, data?, comment?, actor_external_id?, on_behalf_of?}</code>. Для <code>edit</code> поле <code>data</code> обязательно; <code>comment</code> — до 500 символов.</li>
+<li>СОД пишет событие <code>human.decision</code> (инициатор — в поле <code>actor</code>) и аудит <code>agent.run.resume</code>. <code>approve</code>/<code>edit</code> → <code>running</code>; <code>reject</code> → <code>failed</code>/<code>human_rejected</code>. Повторный <code>resume</code> после перехода → <code>409 state_conflict</code> (<code>run_not_paused</code>).</li>
+<li>Истёк <code>approval_timeout_ms</code> → <code>409 human_timeout</code>, запуск переводится в <code>failed</code>/<code>human_timeout</code>.</li>
+<li>Идемпотентность: <code>resume</code> идемпотентен по доменному правилу (повтор после перехода — <code>409</code>); ключ <code>Idempotency-Key</code> для него не используется. Для <code>POST runs/</code> действует ключ с окном 24 ч (раздел 3.2).</li>
+</ol>
+<p class="note"><b>Границы И1.</b> Агент только предлагает результат или отчёт: статусы документов и замечаний не меняются. Запись во внешних системах (например, задач ГИП) выполняется только по одобренному решению HITL — с <code>approval_id</code>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">17</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>6. Справочник gateway ГИП</span></div><div class="body"><h2 id="sec-6">6. Справочник gateway ГИП</h2>
+<p>Сервисные инструменты ГИП для агентов СОД: <code>https://gip-assistant.ru/api/agent-gateway/agent-tools/…</code>. Авторизация — только сервисный JWT HS256 (раздел 2.2). Периметр: <code>project_id</code> пути обязан быть в <code>SOD_AGENT_BUILDER_PROJECT_MAP</code>; проект вне привязки → <code>404</code> без чтения данных. Удаления задачи нет (<code>DELETE</code> → <code>405</code>).</p>
+<h3 id="sec-6-1">6.1. Маршруты и scopes</h3>
+<table class="compact">
+<thead><tr><th>Метод и путь (после <code>/api/agent-gateway/agent-tools</code>)</th><th>Scope</th><th>Успех</th></tr></thead>
+<tbody>
+<tr><td><code>GET /projects/{project_id}</code></td><td><code>agent-tools:project:read</code></td><td><code>200</code> проект</td></tr>
+<tr><td><code>GET /projects/{project_id}/tasks</code></td><td><code>agent-tools:tasks:read</code></td><td><code>200</code> список (до 200 задач)</td></tr>
+<tr><td><code>GET /projects/{project_id}/tasks/{task_id}</code></td><td><code>agent-tools:tasks:read</code></td><td><code>200</code> задача</td></tr>
+<tr><td><code>GET /projects/{project_id}/rfis/overdue</code></td><td><code>agent-tools:rfi:read</code></td><td><code>200</code> список просроченных RFI</td></tr>
+<tr><td><code>POST /projects/{project_id}/tasks</code></td><td><code>agent-tools:tasks:write</code></td><td><code>201</code> задача</td></tr>
+<tr><td><code>PATCH /projects/{project_id}/tasks/{task_id}</code></td><td><code>agent-tools:tasks:write</code></td><td><code>200</code> задача</td></tr>
+</tbody>
+</table>
+<h3 id="sec-6-2">6.2. Чтение: схемы ответов</h3>
+<div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>/projects/{project_id}</span><span class="scope">agent-tools:project:read</span></div><div class="ep-body">
+<p>Проект GIP: <code>{id, name, code, status}</code>; <code>status</code> — стадия проекта ГИП (<code>PP</code>/<code>PD</code>/<code>RD</code>) или <code>null</code>. Проект не найден или вне привязки → <code>404 {"detail": "Объект не найден"}</code>.</p>
+<pre><code>{"id": "11111111-1111-1111-1111-111111111111", "name": "Проект GIP", "code": "P-1", "status": "PD"}</code></pre>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>/projects/{project_id}/tasks</span><span class="scope">agent-tools:tasks:read</span></div><div class="ep-body">
+<p>Задачи проекта (параметров нет; до 200 задач). Элемент <code>AgentToolTaskRead</code>: <code>{id, project_id, title, description|null, status|null, deadline|null}</code>. Статусы <code>TaskStatus</code>: <code>NOT_STARTED, IN_PROGRESS, REVIEW, REWORK, DONE, CANCELLED</code>. Пустой список — <code>200 []</code>.</p>
+<pre><code>[{"id": "22222222-2222-2222-2222-222222222222",
+  "project_id": "11111111-1111-1111-1111-111111111111", "title": "Задача",
+  "description": null, "status": "IN_PROGRESS", "deadline": "2026-12-31"}]</code></pre>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>/projects/{project_id}/tasks/{task_id}</span><span class="scope">agent-tools:tasks:read</span></div><div class="ep-body">
+<p>Один объект <code>AgentToolTaskRead</code>. Задача не найдена или принадлежит другому проекту → <code>404 {"detail": "Объект не найден"}</code>.</p>
+</div></div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">18</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>6. Справочник gateway ГИП</span></div><div class="body"><div class="endpoint"><div class="ep-head"><span class="m">GET</span><span>/projects/{project_id}/rfis/overdue</span><span class="scope">agent-tools:rfi:read</span></div><div class="ep-body">
+<p>Просроченные RFI проекта (<code>rfi_due_date &lt; сегодня</code>, состояние не терминальное). Элемент <code>RfiOverdueRead</code>: <code>{id, project_id, title, rfi_due_date, rfi_state|null}</code>. Пустой список — <code>200 []</code>; <code>400</code> при <code>ValueError</code> сервиса.</p>
+<pre><code>[{"id": "33333333-3333-3333-3333-333333333333",
+  "project_id": "11111111-1111-1111-1111-111111111111", "title": "RFI",
+  "rfi_due_date": "2026-12-01", "rfi_state": "OPEN"}]</code></pre>
+</div></div>
+<h3 id="sec-6-3">6.3. Запись: approval_id, идемпотентность, аудит</h3>
+<div class="endpoint"><div class="ep-head"><span class="m">POST</span><span>/projects/{project_id}/tasks</span><span class="scope">agent-tools:tasks:write</span></div><div class="ep-body">
+<p>Создать задачу. Заголовок <code>Idempotency-Key</code> обязателен (≤100; нет/пуст → <code>422 {"detail": "Требуется заголовок Idempotency-Key"}</code>, длиннее 100 → <code>422 {"detail": "Idempotency-Key длиннее 100 символов"}</code>). Тело строгое (<code>extra="forbid"</code>): <code>approval_id</code> (1…200, обязательно), <code>title</code> (1…500, обязательно), <code>description</code> (≤20000, null), <code>status</code> (<code>TaskStatus</code>, по умолчанию <code>NOT_STARTED</code>), <code>deadline</code> (дата, null). Источник задачи — <code>source="agent_gateway"</code>.</p>
+<p>Повтор того же ключа с тем же телом (<code>request_hash</code> включает <code>tool</code>, <code>approval_id</code>, <code>title</code>, <code>description</code>, <code>status</code>, <code>deadline</code>) → сохранённый ответ (<code>201</code>), задача не дублируется, аудит <code>replayed</code>. Другое тело → <code>409 {"detail": "Idempotency-Key уже использован с другим телом запроса"}</code>.</p>
+<pre><code>POST /api/agent-gateway/agent-tools/projects/$PROJECT_ID/tasks HTTP/1.1
+Authorization: Bearer $GIP_JWT
+Idempotency-Key: approval-123-action-1
+Content-Type: application/json
+
+{"approval_id": "approval-123", "title": "Новая задача",
+ "description": "описание", "status": "IN_PROGRESS", "deadline": "2027-01-15"}</code></pre>
+</div></div>
+<div class="endpoint"><div class="ep-head"><span class="m">PATCH</span><span>/projects/{project_id}/tasks/{task_id}</span><span class="scope">agent-tools:tasks:write</span></div><div class="ep-body">
+<p>Изменить задачу. Тело: <code>approval_id</code> (обязательно) + хотя бы одно из <code>title</code>, <code>description</code>, <code>status</code>, <code>deadline</code> (только явно переданные; <code>title</code>/<code>status</code> не могут быть null; иного — <code>422</code>). Ответ <code>200 AgentToolTaskRead</code>. Задача вне проекта/не найдена → <code>404</code> (в аудит пишется <code>error_code="task_not_found"</code>). Повтор с тем же ключом и телом → replay; другое тело → <code>409</code>.</p>
+<pre><code>PATCH /api/agent-gateway/agent-tools/projects/$PROJECT_ID/tasks/$TASK_ID HTTP/1.1
+Authorization: Bearer $GIP_JWT
+Idempotency-Key: approval-124-action-1
+Content-Type: application/json
+
+{"approval_id": "approval-124", "title": "Новое название",
+ "status": "DONE", "deadline": "2027-02-01"}</code></pre>
+</div></div>
+<p><b>Аудит <code>agent_tool_audit</code>.</b> Каждый выполненный вызов (чтение, успешная запись, повтор) пишется в аудит: <code>actor</code> (сервисный субъект <code>sub</code>), <code>token_jti</code>, <code>tool</code> (<code>get_project</code>, <code>list_tasks</code>, <code>get_task</code>, <code>list_overdue_rfis</code>, <code>create_task</code>, <code>update_task</code>), <code>operation</code> (<code>read</code>/<code>write</code>), <code>scope</code>, <code>project_id</code>, <code>approval_id</code>, <code>entity_type</code>/<code>entity_id</code>, <code>status</code> (<code>ok</code>/<code>replayed</code>/<code>error</code>), <code>idempotency_key_hash</code> (SHA-256, не сырой ключ), <code>request_hash</code>, <code>response</code> (снимок DTO задачи), <code>details</code> (<code>count</code>, <code>fields</code>, <code>replayed_of</code>), <code>error_code</code>. Секреты, токен и сырые тела не пишутся; отказ по токену/scope/привязке проекта — до аудита. Перечень ошибок: <code>401</code> (нет/невалиден JWT), <code>403</code> («scope required: …»), <code>404</code> («Объект не найден»), <code>409</code> (идемпотентность), <code>422</code> (заголовок/тело), <code>400</code> (RFI), <code>405</code> (DELETE).</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">19</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>7. Справочник BFF ГИП</span></div><div class="body"><h2 id="sec-7">7. Справочник BFF ГИП</h2>
+<p>Префикс: <code>https://gip-assistant.ru/api/agent-builder</code>. BFF — прокси для фронтенда ГИП: пользовательский JWT (<code>get_current_user</code>), проверка доступа к проекту по <code>project_id</code> пути и ролевой гейт. Проксирование — только на фиксированный whitelist путей К7; сервисный токен СОД в ответы не попадает.</p>
+<h3 id="sec-7-1">7.1. Маршруты и проксируемые операции</h3>
+<table class="compact"><thead><tr><th>Метод и путь (после <code>/api/agent-builder</code>)</th><th>Что проксируется / примечание</th></tr></thead><tbody><tr><td><code>GET /meta</code></td><td>Без СОД: <code>200 {enabled, schema_version}</code> — флаг интеграции</td></tr><tr><td><code>GET /projects/{project_id}/graphs</code></td><td>К7 <code>GET graphs/</code> → <code>{schema_version, graphs[], count}</code></td></tr><tr><td><code>POST /projects/{project_id}/graphs</code></td><td>К7 <code>POST graphs/</code>; тело <code>{name, description?, mode?, graph}</code> → <code>201 {schema_version, graph, version}</code></td></tr><tr><td><code>GET /projects/{project_id}/graphs/{graph_id}</code></td><td>К7 <code>GET graphs/{id}/</code>; query <code>?version=N</code> (≥1)</td></tr><tr><td><code>PUT /projects/{project_id}/graphs/{graph_id}</code></td><td>К7 <code>PUT graphs/{id}/</code>; тело <code>{graph_json, base_version}</code> (≥1) → <code>200</code></td></tr><tr><td><code>GET /projects/{project_id}/templates</code></td><td>К7 <code>GET templates/</code>; passthrough 27 шаблонов с <code>metadata</code></td></tr><tr><td><code>POST /projects/{project_id}/validate</code></td><td>К7 <code>POST validate/</code>; тело <code>{graph_json}</code> → <code>{valid, errors, warnings}</code></td></tr><tr><td><code>POST /projects/{project_id}/runs</code></td><td>К7 <code>POST runs/</code>; обязателен <code>Idempotency-Key</code>; тело <code>{graph_version: int}</code> или <code>{graph: int, version: int}</code> + <code>input{}</code>; повтор у СОД → <code>200</code> с тем же <code>run</code></td></tr><tr><td><code>GET /projects/{project_id}/runs</code></td><td>К7 <code>GET runs/</code>; фильтры <code>status</code>, <code>graph</code>; BFF дополнительно фильтрует по <code>run.context.project_external_id == project_external_id</code> проекта</td></tr><tr><td><code>GET /projects/{project_id}/runs/{run_id}</code></td><td>К7 <code>GET runs/{id}/</code>; чужой проект/запуск → <code>404</code></td></tr></tbody></table>
+<table class="compact"><thead><tr><th>Метод и путь (после <code>/api/agent-builder</code>)</th><th>Что проксируется / примечание</th></tr></thead><tbody><tr><td><code>GET /projects/{project_id}/runs/{run_id}/events</code></td><td>К7 <code>GET runs/{id}/events/</code>; query <code>?after_seq=N</code> (≥0)</td></tr><tr><td><code>GET /projects/{project_id}/runs/{run_id}/trace</code></td><td>К7 <code>GET runs/{id}/trace/</code></td></tr><tr><td><code>POST /projects/{project_id}/runs/{run_id}/cancel</code></td><td>К7 <code>cancel/</code>; тело необязательно (лишние поля → 422); в СОД уходят <code>actor_external_id</code>, <code>on_behalf_of</code></td></tr><tr><td><code>POST /projects/{project_id}/runs/{run_id}/resume</code></td><td>К7 <code>resume/</code>; тело <code>{decision: approve|reject|edit, data?, comment? (≤500)}</code> + серверные <code>actor_external_id</code>, <code>on_behalf_of</code></td></tr></tbody></table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">20</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>7. Справочник BFF ГИП</span></div><div class="body"><h3 id="sec-7-2">7.2. Что подставляет сервер и строгость тела</h3>
+<ul>
+<li><b>Проект и инициатор — только серверные.</b> <code>project_external_id</code> берётся из <code>SOD_AGENT_BUILDER_PROJECT_MAP</code> по <code>project_id</code> пути; <code>actor_external_id</code> = UUID текущего пользователя ГИП; <code>on_behalf_of</code> = email (иначе имя, иначе UUID). Проект вне привязки → <code>409 {"detail": "Проект не привязан к СОД", "code": "project_not_bound"}</code> без вызова СОД.</li>
+<li><b>Тела запросов строгие</b> (<code>extra="forbid"</code>): передача <code>context</code>, <code>project_external_id</code>, <code>actor_external_id</code>, <code>project_id</code>, <code>source</code> в теле → <code>422</code>. Селектор запуска: <code>graph</code>, <code>version</code>, <code>graph_version</code> — целые ≥1, <code>bool</code> отвергается; нужно указать <code>graph_version</code> или пару <code>graph</code>+<code>version</code> и только одно.</li>
+<li><b>Права:</b> <code>OBSERVER</code> — только чтение (<code>POST</code>/<code>PUT</code> → <code>403</code> до вызова СОД); запись — роли с правом изменения. Доступ к проекту — <code>enforce_ownership</code> (нет доступа/проекта → <code>404</code> до вызова СОД). Без пользовательского JWT — <code>401</code>.</li>
+<li><b>Запуск в СОД:</b> в тело <code>POST runs/</code> добавляется <code>context</code> <code>{"source": "gip", "project_external_id": "…", "actor_external_id": "…", "on_behalf_of": "…"}</code>.</li>
+</ul>
+<h3 id="sec-7-3">7.3. Маппинг ошибок СОД и таймауты</h3>
+<table class="compact">
+<thead><tr><th>Ситуация</th><th>HTTP</th><th><code>code</code> BFF</th><th>Поля</th></tr></thead>
+<tbody>
+<tr><td>Нет JWT ГИП</td><td>401</td><td colspan="2">стандартный ответ ГИП</td></tr>
+<tr><td>Нет доступа к проекту / проекта нет</td><td>404</td><td colspan="2"><code>detail: Объект не найден</code></td></tr>
+<tr><td>Нет роли на запись</td><td>403</td><td colspan="2">стандартный ответ ГИП</td></tr>
+<tr><td>СОД 401/403 или scope не настроен локально</td><td>403</td><td><code>agent_builder_forbidden</code></td><td>—</td></tr>
+<tr><td>СОД 404 (<code>graph_not_found</code>, <code>graph_version_not_found</code>, <code>run_not_found</code>, <code>project_not_found</code>)</td><td>404</td><td><code>agent_builder_not_found</code></td><td><code>sod_code</code></td></tr>
+<tr><td>СОД 422 (<code>validation_error</code>, <code>invalid_graph</code>, <code>payload_rejected</code>)</td><td>422</td><td><code>agent_builder_validation_error</code></td><td><code>sod_code</code>, <code>issues[]</code>, <code>reason?</code></td></tr>
+<tr><td>СОД 409 (<code>state_conflict</code>, <code>idempotency_conflict</code>, <code>human_timeout</code>)</td><td>409</td><td><code>agent_builder_conflict</code></td><td><code>sod_code</code>, <code>reason</code></td></tr>
+<tr><td>Таймаут СОД</td><td>504</td><td><code>agent_builder_timeout</code></td><td>—</td></tr>
+<tr><td>СОД недоступен (5xx/транспорт после попыток)</td><td>503</td><td><code>agent_builder_unavailable</code></td><td>—</td></tr>
+<tr><td>Интеграция выключена/не настроена</td><td>503</td><td><code>agent_builder_disabled</code></td><td>—</td></tr>
+<tr><td>Проект GIP не привязан к СОД</td><td>409</td><td><code>project_not_bound</code></td><td>—</td></tr>
+<tr><td>Прочий сбой контура</td><td>502</td><td><code>agent_builder_error</code></td><td>—</td></tr>
+</tbody>
+</table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">21</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>7. Справочник BFF ГИП</span></div><div class="body"><p>В ответах нет стека, внутренних деталей СОД и сервисного токена: тексты <code>detail</code> фиксированы, <code>issues</code> — безопасные замечания валидации (до 50, строки обрезаны). Без <code>Idempotency-Key</code> на создании запуска — <code>422 {"detail": "Требуется заголовок Idempotency-Key"}</code>; ключ длиннее 100 — <code>422 {"detail": "Idempotency-Key длиннее 100 символов"}</code>.</p>
+<p class="note"><b>Настройки окружения ГИП:</b> <code>SOD_AGENT_BUILDER_ENABLED</code>, <code>SOD_BASE_URL</code> (включает <code>/api/v1</code>), <code>SOD_AGENT_BUILDER_TOKEN</code>, <code>SOD_AGENT_BUILDER_SCOPES</code>, <code>SOD_AGENT_BUILDER_TIMEOUT_SECONDS</code>, <code>SOD_AGENT_BUILDER_MAX_ATTEMPTS</code>, <code>SOD_AGENT_BUILDER_BACKOFF_BASE_SECONDS</code>, <code>SOD_AGENT_BUILDER_BACKOFF_MAX_SECONDS</code>, <code>SOD_AGENT_BUILDER_PROJECT_MAP</code>.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">22</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>8. Таблица ошибок и кодов</span></div><div class="body"><h2 id="sec-8">8. Таблица ошибок и кодов</h2>
+<h3>8.1. HTTP-ошибки СОД K7</h3>
+<table class="compact"><thead><tr><th>HTTP</th><th><code>code</code></th><th>Описание</th><th>Что делать</th></tr></thead><tbody><tr><td>400</td><td><code>validation_error</code></td><td>Нечитаемое тело/неверный Content-Type; общий сбой схемы</td><td>Исправить JSON и <code>Content-Type: application/json</code></td></tr><tr><td>401</td><td><code>unauthorized</code></td><td>Нет/невалиден/отозван/истёк <code>ApiToken</code></td><td>Проверить <code>Authorization: Bearer</code>, срок и <code>is_active</code> токена</td></tr><tr><td>403</td><td><code>forbidden</code></td><td>Нет требуемого scope (<code>agent:read/write/run/resume</code>)</td><td>Выдать токену нужный scope (минимальные права)</td></tr><tr><td>404</td><td><code>graph_not_found</code></td><td>Граф не найден или чужой компании</td><td>Проверить id графа и компанию токена (чужие не раскрываются)</td></tr><tr><td>404</td><td><code>graph_version_not_found</code></td><td>Версия графа не найдена (или чужая)</td><td>Проверить <code>graph_version</code> или пару <code>graph</code>+<code>version</code></td></tr><tr><td>404</td><td><code>run_not_found</code></td><td>Запуск не найден или чужой компании</td><td>Проверить id запуска; создавать новый через <code>POST runs/</code></td></tr><tr><td>404</td><td><code>project_not_found</code></td><td><code>project_external_id</code> отсутствует в реестре компании / не тип «проект» / неактивен</td><td>Проверить привязку проекта и активную запись реестра <code>external_id</code></td></tr><tr><td>409</td><td><code>idempotency_conflict</code></td><td>Тот же <code>Idempotency-Key</code>, другое тело (<code>payload_hash</code> разошёлся)</td><td>Использовать новый ключ для нового тела; для повтора — тот же ключ и то же тело</td></tr></tbody></table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">23</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>8. Таблица ошибок и кодов</span></div><div class="body"><table class="compact"><thead><tr><th>HTTP</th><th><code>code</code></th><th>Описание</th><th>Что делать</th></tr></thead><tbody><tr><td>409</td><td><code>state_conflict</code></td><td>Доменное противоречие: <code>details.reason</code> = <code>run_terminal</code> (отмена терминального), <code>run_not_paused</code> (resume не в <code>paused_human</code>), <code>version_conflict</code> (<code>base_version</code> ≠ текущей, есть <code>details.current_version</code>)</td><td>Перечитать состояние (<code>GET</code>, <code>?version=</code>) и повторить корректное действие</td></tr><tr><td>409</td><td><code>human_timeout</code></td><td>Истёк <code>approval_timeout_ms</code> при <code>resume/</code>; запуск → <code>failed</code>/<code>human_timeout</code></td><td>Запустить заново; при необходимости увеличить таймаут узла HITL</td></tr><tr><td>422</td><td><code>validation_error</code></td><td>Схема тела/контекст: <code>reason</code> = <code>invalid_source</code>, <code>invalid_context</code>, <code>unknown_context_field</code>, <code>project_external_id_required</code>, <code>project_external_id_not_allowed</code>, <code>graph_version_required</code>, <code>idempotency_key_required</code>, <code>invalid_human_decision</code>, <code>invalid_initiator</code>, <code>invalid_query</code>, <code>invalid_field</code>, <code>required</code>, <code>invalid_body</code></td><td>Исправить поле из <code>details.field</code> и <code>errors</code></td></tr><tr><td>422</td><td><code>invalid_graph</code></td><td>Документ графа/версии не прошёл доменную валидацию; <code>errors[]</code> / <code>details.issues</code> — замечания конструктора</td><td>Исправить узлы/связи по <code>errors[]</code>; проверить через <code>POST validate/</code></td></tr><tr><td>422</td><td><code>payload_rejected</code></td><td><code>Idempotency-Key</code> длиннее 100</td><td>Сократить ключ (≤100 символов)</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>Превышен предел частоты обращений</td><td>Повторить с паузой (backoff)</td></tr></tbody></table>
+<table class="compact"><thead><tr><th>HTTP</th><th><code>code</code></th><th>Описание</th><th>Что делать</th></tr></thead><tbody><tr><td>500</td><td><code>internal_error</code></td><td>Внутренняя ошибка сервера</td><td>Повторить безопасные запросы; при повторе — в поддержку</td></tr><tr><td>503</td><td><code>unavailable</code></td><td>Сервис недоступен</td><td>Повторить позже по политике ретраев</td></tr></tbody></table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">24</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>8. Таблица ошибок и кодов</span></div><div class="body"><h3>8.2. Коды <code>run.error_code</code> (статус запуска <code>failed</code>, не HTTP)</h3>
+<table class="compact">
+<thead><tr><th><code>error_code</code></th><th>Описание</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td><code>project_required</code></td><td>Запуск агента должности без проекта</td><td>Передать проект (<code>context.source="gip"</code> + <code>project_external_id</code> или проект графа)</td></tr>
+<tr><td><code>no_available_skills</code></td><td>Нет доступных навыков должности (стадия/разделы/выдачи)</td><td>Проверить стадию, активные разделы и активные выдачи на утверждённую версию</td></tr>
+<tr><td><code>position_unknown</code></td><td>Должность не распознана</td><td>Проверить привязку графа к должности</td></tr>
+<tr><td><code>invalid_context</code></td><td>Неизвестный <code>source</code> или некорректный контекст</td><td>Исправить <code>context</code> при создании запуска</td></tr>
+<tr><td><code>tool_not_allowed</code></td><td>Вызов инструмента вне allowlist должности</td><td>Инструмент не выдан должности (fail-closed)</td></tr>
+<tr><td><code>cost_unknown</code></td><td>Тариф модели неизвестен при лимите стоимости</td><td>Задать тариф модели или снять лимит стоимости</td></tr>
+<tr><td><code>graph_version_missing</code></td><td>У запуска нет версии графа</td><td>Использовать существующую версию графа</td></tr>
+<tr><td><code>invalid_state</code></td><td>Чекпоинт запуска не в состоянии <code>running</code></td><td>Перезапустить; при повторе — в поддержку</td></tr>
+</tbody>
+</table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">25</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>8. Таблица ошибок и кодов</span></div><div class="body"><h3>8.3. Ошибки gateway ГИП и BFF</h3>
+<table class="compact">
+<thead><tr><th>Контур</th><th>HTTP</th><th><code>code</code> / <code>detail</code></th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>gateway</td><td>401</td><td><code>detail: Требуется авторизация</code></td><td>Проверить сервисный JWT (подпись, iss/aud, срок, запись реестра <code>jti</code>)</td></tr>
+<tr><td>gateway</td><td>403</td><td><code>detail: scope required: …</code></td><td>Выдать сервисному токену нужный scope <code>agent-tools:*</code></td></tr>
+<tr><td>gateway</td><td>404</td><td><code>detail: Объект не найден</code></td><td>Проверить привязку проекта <code>SOD_AGENT_BUILDER_PROJECT_MAP</code> и id задачи</td></tr>
+<tr><td>gateway</td><td>409</td><td><code>detail: Idempotency-Key уже использован с другим телом запроса</code></td><td>Новый ключ для нового тела</td></tr>
+<tr><td>gateway</td><td>422</td><td><code>detail: Требуется заголовок Idempotency-Key</code> / <code>Idempotency-Key длиннее 100 символов</code> / список валидации Pydantic</td><td>Добавить заголовок и обязательный <code>approval_id</code>; убрать лишние поля</td></tr>
+<tr><td>BFF</td><td>403 / 404 / 422 / 409</td><td><code>agent_builder_forbidden</code> / <code>agent_builder_not_found</code> / <code>agent_builder_validation_error</code> / <code>agent_builder_conflict</code> (+ <code>sod_code</code>, <code>issues[]</code>, <code>reason</code>)</td><td>Смотреть <code>sod_code</code>/<code>reason</code> и исправлять причину на стороне запроса</td></tr>
+<tr><td>BFF</td><td>409 / 503 / 504 / 502</td><td><code>project_not_bound</code> / <code>agent_builder_disabled</code>, <code>agent_builder_unavailable</code> / <code>agent_builder_timeout</code> / <code>agent_builder_error</code></td><td>Проверить привязку проекта, флаг <code>SOD_AGENT_BUILDER_ENABLED</code>, доступность СОД, повторить позже</td></tr>
+</tbody>
+</table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">26</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>9. Практические примеры · СОД K7</span></div><div class="body"><h2 id="sec-9">9. Практические примеры</h2>
+<p>Все примеры используют плейсхолдеры (<code>$SOD_TOKEN</code>, <code>$GIP_JWT</code>, <code>$SOD_BASE</code>, <code>$GIP_BASE</code>, <code>$PROJECT_ID</code>, <code>$GRAPH_ID</code>, <code>$RUN_ID</code>, <code>$APPROVAL_ID</code>). Реальные токены не приводятся; примеры JSON собраны по контрактным фикстурам и коду.</p>
+<h3 id="sec-9-1">9.1. Сценарий СОД K7</h3>
+<pre><code># 0. Переменные окружения (значения — только на сервере)
+export SOD_BASE="https://stream-cad.ru/api/v1"
+export SOD_TOKEN="&lt;ApiToken СОД&gt;"
+
+# 1. Список графов → 200, schema_version = agent-builder-v1
+curl -sS "$SOD_BASE/agent-builder/graphs/" -H "Authorization: Bearer $SOD_TOKEN"
+
+# 2. Шаблоны: 27 = 3 builtin + 24 institute:&lt;code&gt;
+curl -sS "$SOD_BASE/agent-builder/templates/" -H "Authorization: Bearer $SOD_TOKEN"
+
+# 3. Валидация документа без сохранения → 200 {valid, errors[], warnings[], count}
+curl -sS -X POST "$SOD_BASE/agent-builder/validate/" \
+  -H "Authorization: Bearer $SOD_TOKEN" -H "Content-Type: application/json" \
+  -d '{"graph_json": {"schema_version": 1, "mode": "workflow", "name": "Т",
+        "nodes": [], "edges": [], "settings": {}}}'
+
+# 4. Создать запуск с идемпотентным ключом → 201 (повтор того же тела → 200, тот же run)
+curl -sS -X POST "$SOD_BASE/agent-builder/runs/" \
+  -H "Authorization: Bearer $SOD_TOKEN" -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 8f4c2d1e-run-1" \
+  -d '{"graph_version": 5, "input": {"query": "проверь проект"},
+       "context": {"source": "gip", "project_external_id": "gip-project-a",
+                   "actor_external_id": "user-uuid-1", "on_behalf_of": "ivan@example.com"}}'
+# 201 {"schema_version":"agent-builder-v1","run":{"id":1,"status":"queued",
+#   "graph_id":1,"graph_version":1,"project":1,"input":{"query":"проверь проект"},
+#   "output":{},"error_code":"","error_message":"","tokens_in":0,"tokens_out":0,
+#   "cost_estimate":null,"trace_purged_at":null,"cancel_requested":false,
+#   "created_by":null,"created_at":"2026-12-25T19:14:48.895485Z",
+#   "started_at":null,"finished_at":null,
+#   "context":{"source":"gip","project_external_id":"gip-project-a",
+#     "actor_external_id":"user-uuid-1","on_behalf_of":"ivan@example.com"}}}
+# Повтор с тем же Idempotency-Key и телом → 200 с тем же run.id
+# Другое тело с тем же ключом → 409 {"code":"idempotency_conflict", ...}
+
+# 5. Опросить события по курсору → 200
+curl -sS "$SOD_BASE/agent-builder/runs/$RUN_ID/events/?after_seq=0&limit=100" \
+  -H "Authorization: Bearer $SOD_TOKEN"
+# {"schema_version":"agent-builder-v1","run_id":2,"status":"paused_human","is_terminal":false,
+#  "events":[{"seq":1,"type":"human.requested","payload":{"node_id":"hitl_1"},
+#    "created_at":"2026-12-25T19:14:48.921128Z"}],"next_after_seq":1,"has_more":false}
+
+# 6. Трасса запуска (маскировано) → 200 {run_id, run, spans, events, summary}
+curl -sS "$SOD_BASE/agent-builder/runs/$RUN_ID/trace/" -H "Authorization: Bearer $SOD_TOKEN"
+
+# 7. HITL: одобрить → 200 (run.status = running); 409 state_conflict, если не paused_human
+curl -sS -X POST "$SOD_BASE/agent-builder/runs/$RUN_ID/resume/" \
+  -H "Authorization: Bearer $SOD_TOKEN" -H "Content-Type: application/json" \
+  -d '{"decision": "approve", "comment": "Согласовано",
+       "actor_external_id": "user-uuid-1", "on_behalf_of": "ivan@example.com"}'
+
+# 8. Отмена активного запуска → 200 (status = cancelled); терминальный → 409 run_terminal
+curl -sS -X POST "$SOD_BASE/agent-builder/runs/$RUN_ID/cancel/" \
+  -H "Authorization: Bearer $SOD_TOKEN" -H "Content-Type: application/json" \
+  -d '{"actor_external_id": "user-uuid-1", "on_behalf_of": "ivan@example.com"}'</code></pre></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">27</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>9. Практические примеры · СОД K7</span></div><div class="body"><h3 id="sec-9-2">9.2. Сценарий gateway ГИП</h3>
+<pre><code>export GIP_BASE="https://gip-assistant.ru/api/agent-gateway/agent-tools"
+export GIP_JWT="&lt;сервисный JWT HS256: iss=gip-assistant, aud=gip-backend&gt;"
+
+# 1. Проект → 200 {id, name, code, status}
+curl -sS "$GIP_BASE/projects/$PROJECT_ID" -H "Authorization: Bearer $GIP_JWT"
+
+# 2. Задачи проекта → 200 [AgentToolTaskRead, ...] (до 200)
+curl -sS "$GIP_BASE/projects/$PROJECT_ID/tasks" -H "Authorization: Bearer $GIP_JWT"
+
+# 3. Просроченные RFI → 200 [{id, project_id, title, rfi_due_date, rfi_state}]
+curl -sS "$GIP_BASE/projects/$PROJECT_ID/rfis/overdue" -H "Authorization: Bearer $GIP_JWT"
+
+# 4. Создать задачу: approval_id + Idempotency-Key обязательны → 201
+curl -sS -X POST "$GIP_BASE/projects/$PROJECT_ID/tasks" \
+  -H "Authorization: Bearer $GIP_JWT" -H "Content-Type: application/json" \
+  -H "Idempotency-Key: approval-123-action-1" \
+  -d '{"approval_id": "approval-123", "title": "Новая задача",
+       "description": "описание", "status": "IN_PROGRESS", "deadline": "2027-01-15"}'
+# Без Idempotency-Key → 422 {"detail":"Требуется заголовок Idempotency-Key"}
+# Без approval_id → 422 (список валидации FastAPI)
+
+# 5. Повтор того же ключа с тем же телом → replay: сохранённый ответ, задача не дублируется
+curl -sS -X POST "$GIP_BASE/projects/$PROJECT_ID/tasks" \
+  -H "Authorization: Bearer $GIP_JWT" -H "Content-Type: application/json" \
+  -H "Idempotency-Key: approval-123-action-1" \
+  -d '{"approval_id": "approval-123", "title": "Новая задача",
+       "description": "описание", "status": "IN_PROGRESS", "deadline": "2027-01-15"}'
+# Тот же ключ с другим телом → 409
+#   {"detail":"Idempotency-Key уже использован с другим телом запроса"}
+
+# 6. Изменить задачу → 200 (хотя бы одно поле; title/status не null)
+curl -sS -X PATCH "$GIP_BASE/projects/$PROJECT_ID/tasks/$TASK_ID" \
+  -H "Authorization: Bearer $GIP_JWT" -H "Content-Type: application/json" \
+  -H "Idempotency-Key: approval-124-action-1" \
+  -d '{"approval_id": "approval-124", "title": "Новое название",
+       "status": "DONE", "deadline": "2027-02-01"}'</code></pre></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">28</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>9. Практические примеры · СОД K7</span></div><div class="body"><h3 id="sec-9-3">9.3. Сценарий BFF ГИП (сессия пользователя)</h3>
+<pre><code>export GIP_BFF="https://gip-assistant.ru/api/agent-builder"
+export GIP_JWT="&lt;пользовательский JWT ГИП&gt;"
+
+# 1. Доступность раздела (без СОД) → 200 {"enabled": true, "schema_version": "agent-builder-v1"}
+curl -sS "$GIP_BFF/meta" -H "Authorization: Bearer $GIP_JWT"
+
+# 2. Запуск: BFF сам добавит context {source:"gip", project_external_id, actor_external_id, on_behalf_of}
+curl -sS -X POST "$GIP_BFF/projects/$PROJECT_ID/runs" \
+  -H "Authorization: Bearer $GIP_JWT" -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 8f4c2d1e-run-1" \
+  -d '{"graph_version": 12, "input": {"query": "Проверь просроченные RFI"}}'
+# → 201 {"schema_version":"agent-builder-v1","run":{...}}; повтор ключа → 200 с тем же run
+# Без Idempotency-Key → 422 {"detail":"Требуется заголовок Idempotency-Key"}
+# Проект не привязан → 409 {"detail":"Проект не привязан к СОД","code":"project_not_bound"}
+# Подмена context/project_external_id в теле → 422 (extra="forbid")
+
+# 3. Наблюдение: список запусков проекта, события, трасса
+curl -sS "$GIP_BFF/projects/$PROJECT_ID/runs?status=running" -H "Authorization: Bearer $GIP_JWT"
+curl -sS "$GIP_BFF/projects/$PROJECT_ID/runs/$RUN_ID/events?after_seq=0" -H "Authorization: Bearer $GIP_JWT"
+curl -sS "$GIP_BFF/projects/$PROJECT_ID/runs/$RUN_ID/trace" -H "Authorization: Bearer $GIP_JWT"
+
+# 4. Решение HITL и отмена (инициатор подставляется сервером)
+curl -sS -X POST "$GIP_BFF/projects/$PROJECT_ID/runs/$RUN_ID/resume" \
+  -H "Authorization: Bearer $GIP_JWT" -H "Content-Type: application/json" \
+  -d '{"decision": "approve", "comment": "Согласовано"}'
+curl -sS -X POST "$GIP_BFF/projects/$PROJECT_ID/runs/$RUN_ID/cancel" \
+  -H "Authorization: Bearer $GIP_JWT" -H "Content-Type: application/json" -d '{}'</code></pre></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">29</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>10. Безопасность и ограничения</span></div><div class="body"><h2 id="sec-10">10. Безопасность и ограничения</h2>
+<h3>10.1. Токены и секреты</h3>
+<ul>
+<li>Токены — <b>только в серверном окружении</b> (env), не в репозитории, не в логах и не в браузере. <code>api_token</code> / ключ HITL / <code>approval_id</code> — не секреты в смысле доступа, но <code>approval_id</code> выдаётся только системой одобрения.</li>
+<li><b>Маскирование:</b> ответы К7, события, спаны, трасса и аудит не содержат секретов и текстов промптов/ответов LLM; <code>input</code>/<code>output</code> маскируются на чтении (<code>mask_secrets</code>). В аудит пишутся только <code>token_id</code>/<code>token_prefix</code> и SHA-256 <code>Idempotency-Key</code> — не сырой ключ и не <code>token_hash</code>. Клиент ГИП заменяет значение токена на <code>***</code> в тексте ошибок.</li>
+<li>Ошибки не раскрывают стек, SQL, имена внутренних таблиц и существование чужих объектов; на чужой объект — <code>404</code>, а не <code>403</code>.</li>
+<li>Сервисный JWT ГИП: HS256, <code>iss=gip-assistant</code>, <code>aud=gip-backend</code>, <code>token_use=service</code>, <code>jti</code> в реестре <code>gateway_service_tokens</code> (отзыв и срок проверяются на каждый запрос), эффективные scopes — пересечение claim и реестра. Для минимальных прав выпускайте отдельный токен без <code>gateway:proxy</code>/<code>audit:write</code>.</li>
+</ul>
+<h3>10.2. Границы полномочий агента</h3>
+<ul>
+<li><b>И1:</b> агент не меняет статусы документов и замечаний — только предлагает результат/отчёт.</li>
+<li><b>HITL:</b> решения <code>approve</code>/<code>reject</code>/<code>edit</code> принимает человек; решение фиксируется в событии <code>human.decision</code> и аудите. Истёкший таймаут ожидания → <code>failed</code>/<code>human_timeout</code>.</li>
+<li><b>Запись в ГИП</b> — только через gateway с обязательными <code>approval_id</code> и <code>Idempotency-Key</code>; без одобрения данные не меняются. Удаление задачи не предоставлено (<code>405</code>).</li>
+<li><b>Инструменты должности</b> — fail-closed: вызов вне allowlist → <code>tool_not_allowed</code> и аудит <code>position.tool_denied</code>.</li>
+<li><b>Периметр проекта:</b> gateway и BFF работают только с проектами из <code>SOD_AGENT_BUILDER_PROJECT_MAP</code>; проект вне привязки → <code>404</code> (gateway) или <code>409 project_not_bound</code> (BFF) без вызова/чтения данных.</li>
+<li><b>Аудит:</b> СОД пишет <code>AgentAuditLog</code> (<code>agent.graph.create/update</code>, <code>agent.validate</code>, <code>agent.run.create/cancel/resume</code>, <code>position.run_started/tools_granted/tool_denied</code>); ГИП — <code>agent_tool_audit</code> (кто/что/проект/approval_id/статус, без секретов и сырых тел).</li>
+</ul>
+<h3>10.3. Пилотные лимиты и модель</h3>
+<p>Модель для всех ИИ и графов берётся из настроек компании СОД (<code>/ai/settings/</code>); поле <code>model</code> в узле/политике должности игнорируется. В компании 1 пилота — <code>openai_compatible</code> → Cloud.ru, <code>GigaChat/GigaChat-4-708B-A41</code>, резервная — <code>GigaChat-2-Max</code>, автопереключения нет. Тарифы пилотные нулевые; лимиты должности — стоимость 150, время 1800 с, параллельных задач 3. Пилотная активация 258 навыков (27.12.2026) — не экспертная аттестация; нормативные ориентиры не подтверждены.</p></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">30</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>10. Безопасность и ограничения</span></div><div class="body"><h3>10.4. Известные ограничения</h3>
+<ul>
+<li><code>POST graphs/</code> не идемпотентен; шаблонов своей компании в API <code>templates/</code> нет (только глобальные 27).</li>
+<li>Наблюдение — только опросом (<code>events/</code>, <code>trace/</code>); webhooks и push-уведомлений нет.</li>
+<li><code>parallel_tasks</code> в пилоте фактически не применяется; git-подобного версионирования (ветки/слияния/откат графа) нет — только линейные версии с <code>base_version</code> и <code>409 version_conflict</code>.</li>
+<li>Промпты навыков и ответы LLM через API не отдаются; сырые <code>input</code>/<code>output</code> в трассе отсутствуют.</li>
+<li>Значения <code>error_code</code> запуска (<code>project_required</code>, <code>no_available_skills</code>, <code>position_unknown</code>, <code>invalid_context</code>, <code>tool_not_allowed</code>, <code>cost_unknown</code>) — не HTTP-статусы: проверяйте <code>run.status="failed"</code> и <code>run.error_code</code>.</li>
+</ul></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">31</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>11. Ссылки и версия документа</span></div><div class="body"><h2 id="sec-11">11. Ссылки и версия документа</h2>
+<ul class="links">
+<li><b>Контракт К7 (СОД):</b> <code>docs/SPINE_CONTRACTS_K7_AGENT_BUILDER.md</code> (ред. 1.3, 26.12.2026) — маршруты, коды, идемпотентность, аудит; контекст К0–К6 — <code>docs/SPINE_CONTRACTS_K1_K5.md</code>.</li>
+<li><b>OpenAPI 3.1 (YAML):</b> <code>docs/api/sod-k7-agent-builder-openapi.yaml</code>, <code>docs/api/gip-agent-gateway-tools-openapi.yaml</code>, <code>docs/api/gip-bff-agent-builder-openapi.yaml</code>.</li>
+<li><b>API ГИП:</b> <code>docs/context/API.md</code> (раздел «Конструктор агентов СОД (К7) и сервисные инструменты GIP»), <code>docs/AGENT_BUILDER_INTEGRATION.md</code> (§3 BFF, §4 gateway, §10 независимость СОД, §11 шаблоны), <code>docs/AGENT_BUILDER_GUIDE.md</code>.</li>
+<li><b>Справка СОД «Помощь → ИИ-агенты»:</b> <a href="https://stream-cad.ru/help/ai-agents/">https://stream-cad.ru/help/ai-agents/</a>.</li>
+<li><b>Руководство пользователя «ИИ-агенты СОД»:</b> <a href="ai-agents-sod-user-guide_2026-12-27.html">HTML</a> · <a href="ai-agents-sod-user-guide_2026-12-27.pdf">PDF</a>.</li>
+<li><b>Руководство «ИИ-Институт СОД: администрирование и настройка»:</b> <a href="ai-institute-sod-admin-guide_2026-12-27.html">HTML</a> · <a href="ai-institute-sod-admin-guide_2026-12-27.pdf">PDF</a>.</li>
+<li><b>Машиночитаемые фикстуры К7 (СОД):</b> <code>agent_builder/contracts/k7/</code> (19 JSON + <code>manifest.json</code> с SHA-256).</li>
+</ul>
+<p>Документ сверен с кодом СОД (<code>external_api/urls.py</code>, <code>external_api/views_k7.py</code>, <code>external_api/k7_*.py</code>, <code>agent_builder/services/*</code>) и ГИП (<code>backend/src/adapters/api/routes/agent_gateway_tools.py</code>, <code>agent_builder.py</code>, <code>agent_builder/client.py</code>, <code>application/dto/agent_builder*.py</code>, <code>errors.py</code>) и тестами обеих сторон на 27.12.2026. Реальные вызовы API с токенами и LLM при подготовке не выполнялись.</p>
+<div class="ending"><b>Конец справочника.</b> Версия 1.1 · 27 декабря 2026 · © Белов А. В., 2026.<br>Сведения сверены с кодом СОД и ГИП на 27.12.2026. Пилотная активация навыков — не экспертная аттестация.</div></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">32</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>12. Глоссарий</span></div><div class="body"><h2 id="sec-12">12. Глоссарий простыми словами</h2>
+<p>Для разработчика эти слова — обычная терминология; здесь короткая расшифровка «что это значит» на случай, если справочник читает не только программист.</p>
+<table class="compact"><thead><tr><th>Термин</th><th>Простыми словами</th></tr></thead><tbody><tr><td>API, REST, JSON</td><td>Способ, которым программы обмениваются данными: запрос по адресу, ответ в текстовом формате JSON</td></tr><tr><td>Эндпоинт (маршрут)</td><td>Один адрес API с методом (GET, POST, PUT, PATCH): «куда стучимся»</td></tr><tr><td>Токен (ApiToken, Bearer)</td><td>Электронный «пропуск» программы: передаётся в заголовке Authorization и определяет компанию и права</td></tr><tr><td>Scope (область доступа)</td><td>Право токена на конкретное действие: читать (<code>agent:read</code>), писать графы (<code>agent:write</code>), запускать (<code>agent:run</code>), отвечать на решение человека (<code>agent:resume</code>)</td></tr><tr><td>JWT (HS256)</td><td>Подписанный токен для служебного доступа ГИП: его подпись проверяется общим секретом</td></tr><tr><td>Контур</td><td>Отдельный канал интеграции: СОД K7, gateway ГИП, BFF ГИП</td></tr><tr><td>BFF</td><td>Промежуточный слой на стороне ГИП, который принимает запросы браузера и сам обращается к СОД</td></tr><tr><td>Gateway (шлюз)</td><td>Сервисные «инструменты» ГИП, которые агент СОД может вызывать: прочитать проект, задачи, RFI, создать задачу</td></tr><tr><td>Конверт ошибки</td><td>Единый формат ответа с ошибкой: <code>{status, code, error, details, errors}</code></td></tr><tr><td>schema_version</td><td>Метка версии формата ответа: <code>agent-builder-v1</code></td></tr><tr><td>Идемпотентность, Idempotency-Key</td><td>Защита от дублей: повтор того же запроса с тем же ключом возвращает тот же результат и не создаёт второй запуск (задачу)</td></tr><tr><td>payload_hash, request_hash</td><td>Отпечаток (SHA-256) тела запроса: по нему видно, тот же это запрос или с другим содержимым</td></tr><tr><td>Replay</td><td>Повторный ответ на уже выполненный запрос с тем же ключом: сохранённый результат без новой операции</td></tr><tr><td>HITL (human-in-the-loop)</td><td>Остановка, на которой агент ждёт решения человека: одобрить, отклонить или исправить</td></tr></tbody></table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">33</span></div></section>
+<section class="page"><div class="ph"><span><b>Stream-CAD</b> · Справочник интегратора · API ИИ-агентов (К7)</span><span>12. Глоссарий</span></div><div class="body"><table class="compact"><thead><tr><th>Термин</th><th>Простыми словами</th></tr></thead><tbody><tr><td>Trace (трасса), spans (спаны)</td><td>Подробная история выполнения запуска: шаги, время, токены, модель; сырые промпты не отдаются</td></tr><tr><td>Курсор after_seq</td><td>Номер последнего полученного события: следующий запрос с этим номером вернёт только новые события</td></tr><tr><td>project_external_id</td><td>Идентификатор проекта ГИП, привязанный к проекту СОД; по нему СОД понимает, с каким проектом работает запуск</td></tr><tr><td>approval_id</td><td>Идентификатор одобренного решения человека, без которого шлюз ГИП не изменит задачу</td></tr><tr><td>fail-closed</td><td>Принцип «запрещено, пока не разрешено явно»: неизвестный инструмент или проект не выполняются</td></tr><tr><td>Маскирование (mask_secrets)</td><td>Автозамена секретов и лишних текстов на «***» перед записью в ответы и журналы</td></tr><tr><td>Аудит</td><td>Журнал действий: кто, что, когда и по какому основанию сделал</td></tr><tr><td>Retry, backoff</td><td>Повтор запроса после паузы при временной ошибке (таймаут, 429, 5xx)</td></tr><tr><td>OpenAPI</td><td>Машиночитаемое описание API (YAML): маршруты, поля, ответы и ошибки</td></tr></tbody></table></div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">34</span></div></section>
+</body></html>

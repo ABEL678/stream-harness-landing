@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="d3-title d3-desc">
+  <title id="d3-title">Как устроен ГИП-Ассистент: интерфейс, FastAPI, домен, адаптеры и шлюз инструментов</title>
+  <desc id="d3-desc">Схема устройства ГИП-Ассистента. Сверху React-интерфейс с проектами, задачами, RFI и вкладкой «Агенты». Ниже FastAPI: BFF /api/agent-builder/* для связи с СОД и REST API продукта. Рядом — шлюз agent-tools /api/agent-gateway/agent-tools/* для инструментов ИИ-агента из СОД: сервисный JWT, scopes, approval_id и идемпотентность. Далее домен и сценарии, затем адаптеры: PostgreSQL, S3-хранилище gip-assistant-storage и LLM. ИИ-агенты живут в СОД, ГИП обращается к ним по API К7 как клиент.</desc>
+  <style>
+    text{font-family:'Golos Text',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#17212F;}
+    .h{font-size:26px;font-weight:700;}
+    .sub{font-size:15px;fill:#5C6672;}
+    .layer{fill:#FFFFFF;stroke:#E4E4E0;stroke-width:1.5;}
+    .lh{font-size:17px;font-weight:700;}
+    .lt{font-size:14px;fill:#5C6672;}
+    .ad{fill:#F6F6F4;stroke:#D9DEE8;stroke-width:1.3;}
+    .adtt{font-size:14px;font-weight:600;fill:#17212F;}
+    .ads{font-size:12.5px;fill:#5C6672;}
+    .gw{fill:#EEF2FF;stroke:#2F5BEA;stroke-width:1.6;}
+    .gwh{font-size:15px;font-weight:700;fill:#1E3FA8;}
+    .gwt{font-size:12.5px;fill:#1E3FA8;}
+    .note{font-size:14px;font-weight:600;fill:#17212F;}
+    .arr{stroke:#8A93A1;stroke-width:1.8;fill:none;}
+    .arrb{stroke:#2F5BEA;stroke-width:2;fill:none;}
+  </style>
+  <defs>
+    <marker id="d3-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#8A93A1"/>
+    </marker>
+    <marker id="d3-arrb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#2F5BEA"/>
+    </marker>
+  </defs>
+  <rect width="720" height="620" fill="#F6F6F4"/>
+  <text x="28" y="42" class="h">Как устроен ГИП-Ассистент</text>
+  <text x="28" y="66" class="sub">React + FastAPI + PostgreSQL; ИИ-агенты — в СОД</text>
+
+  <!-- React -->
+  <rect x="24" y="92" width="440" height="70" rx="12" class="layer"/>
+  <rect x="24" y="92" width="7" height="70" rx="3.5" fill="#F0B429"/>
+  <text x="46" y="122" class="lh">React-интерфейс</text>
+  <text x="46" y="146" class="lt">Проекты · задачи · RFI · вкладка «Агенты»</text>
+
+  <!-- FastAPI -->
+  <rect x="24" y="182" width="440" height="108" rx="12" class="layer"/>
+  <rect x="24" y="182" width="7" height="108" rx="3.5" fill="#F0B429"/>
+  <text x="46" y="212" class="lh">FastAPI: BFF и API</text>
+  <rect x="46" y="228" width="196" height="44" rx="8" class="ad"/>
+  <text x="144" y="247" text-anchor="middle" class="adtt">BFF /api/agent-builder/*</text>
+  <text x="144" y="264" text-anchor="middle" class="ads">прокси к СОД по K7</text>
+  <rect x="252" y="228" width="196" height="44" rx="8" class="ad"/>
+  <text x="350" y="247" text-anchor="middle" class="adtt">REST API продукта</text>
+  <text x="350" y="264" text-anchor="middle" class="ads">проекты, задачи, RFI, права</text>
+
+  <!-- Домен -->
+  <rect x="24" y="310" width="440" height="64" rx="12" class="layer"/>
+  <rect x="24" y="310" width="7" height="64" rx="3.5" fill="#F0B429"/>
+  <text x="46" y="338" class="lh">Домен и сценарии</text>
+  <text x="46" y="360" class="lt">Роли, решения, поручения, сроки, аудит</text>
+
+  <!-- Адаптеры -->
+  <rect x="24" y="394" width="440" height="88" rx="12" class="layer"/>
+  <rect x="24" y="394" width="7" height="88" rx="3.5" fill="#F0B429"/>
+  <text x="46" y="422" class="lh">Адаптеры</text>
+  <rect x="46" y="436" width="126" height="34" rx="8" class="ad"/><text x="109" y="458" text-anchor="middle" class="adtt">PostgreSQL</text>
+  <rect x="182" y="436" width="150" height="34" rx="8" class="ad"/><text x="257" y="458" text-anchor="middle" class="adtt">S3-хранилище</text>
+  <rect x="342" y="436" width="106" height="34" rx="8" class="ad"/><text x="395" y="458" text-anchor="middle" class="adtt">LLM</text>
+  <text x="46" y="484" class="ads">S3 bucket gip-assistant-storage · версионирование включено</text>
+
+  <line x1="244" y1="162" x2="244" y2="180" class="arr" marker-end="url(#d3-arr)"/>
+  <line x1="244" y1="290" x2="244" y2="308" class="arr" marker-end="url(#d3-arr)"/>
+  <line x1="244" y1="374" x2="244" y2="392" class="arr" marker-end="url(#d3-arr)"/>
+
+  <!-- Gateway -->
+  <rect x="498" y="182" width="198" height="164" rx="12" class="gw"/>
+  <text x="514" y="210" class="gwh">Шлюз инструментов</text>
+  <text x="514" y="232" class="gwt">/api/agent-gateway/</text>
+  <text x="514" y="250" class="gwt">agent-tools/*</text>
+  <text x="514" y="276" class="gwt">Сервисный JWT, scopes</text>
+  <text x="514" y="294" class="gwt">approval_id +</text>
+  <text x="514" y="312" class="gwt">Idempotency-Key</text>
+  <text x="514" y="334" class="gwt">чтение задач, RFI;</text>
+  <text x="514" y="350" class="gwt" style="font-weight:600">запись задач — по HITL</text>
+
+  <line x1="466" y1="300" x2="496" y2="268" class="arrb" marker-end="url(#d3-arrb)" marker-start="url(#d3-arrb)"/>
+  <text x="484" y="368" text-anchor="middle" class="ads" style="fill:#1E3FA8">вызов из СОД</text>
+
+  <!-- Связь с СОД -->
+  <rect x="498" y="394" width="198" height="88" rx="12" fill="#FFFFFF" stroke="#C9D4F8" stroke-width="1.5"/>
+  <text x="514" y="420" class="gwh">СОД «Стрим-кад»</text>
+  <text x="514" y="442" class="gwt">ИИ-агенты и K7 API —</text>
+  <text x="514" y="460" class="gwt">там; ГИП — клиент</text>
+  <text x="514" y="474" class="gwt">по K7 (27 шаблонов)</text>
+  <line x1="416" y1="250" x2="496" y2="424" class="arrb" marker-end="url(#d3-arrb)"/>
+
+  <rect x="24" y="520" width="672" height="72" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+  <text x="42" y="546" class="note">ГИП работает самостоятельно; связь с СОД включается флагом и необязательна.</text>
+  <text x="42" y="568" class="lt">ИИ-агенты — не код ГИП: они живут в СОД, а ГИП показывает их через вкладку «Агенты»</text>
+  <text x="42" y="584" class="lt">и обращается к ним по API К7.</text>
+</svg>

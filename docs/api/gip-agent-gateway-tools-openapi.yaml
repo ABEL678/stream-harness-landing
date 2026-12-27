@@ -1,0 +1,402 @@
+openapi: 3.1.0
+info:
+  title: ГИП-Ассистент — Сервисные инструменты GIP для агентов СОД (agent-tools)
+  version: "1.0"
+  description: |
+    Сервисная поверхность GIP для агентов СОД: `{GIP_BASE_URL}/api/agent-gateway/agent-tools/…`.
+    Источник фактов — код ГИП: `backend/src/adapters/api/routes/agent_gateway_tools.py`,
+    `backend/src/application/dto/agent_tools.py`, `backend/src/adapters/api/gateway_auth.py`,
+    `backend/src/adapters/security/gateway_token.py`, `docs/AGENT_BUILDER_INTEGRATION.md` §4, `docs/context/API.md`.
+
+    - Авторизация: ТОЛЬКО сервисный JWT HS256 (`Authorization: Bearer <service token>`,
+      `iss=gip-assistant`, `aud=gip-backend`, подпись `GATEWAY_TOKEN_SECRET`, `jti` в реестре
+      `gateway_service_tokens`). Пользовательский JWT GIP здесь не принимается (401/403).
+    - Scopes: `agent-tools:project:read`, `agent-tools:tasks:read`, `agent-tools:tasks:write`,
+      `agent-tools:rfi:read` (пересечение claim-скопов и скопов записи реестра).
+    - Периметр проекта: `project_id` обязан быть в привязке `SOD_AGENT_BUILDER_PROJECT_MAP`
+      (иначе 404 «Объект не найден» без чтения данных; существование не раскрывается).
+    - Пишущие вызовы: обязательны `approval_id` в теле и `Idempotency-Key` (≤100) в заголовке
+      (нет → 422); повтор с тем же телом → сохранённый ответ (replay), другое тело → 409.
+    - Аудит `agent_tool_audit`: кто (сервисный субъект и jti), что (tool, operation, сущность),
+      проект, approval_id, SHA-256 ключа (не сырой), статус; без секретов и сырых тел.
+    - Значения-плейсхолдеры: `$GIP_JWT` (сервисный JWT), `$GIP_BASE`; реальные токены не приводятся.
+servers:
+  - url: https://gip-assistant.ru/api/agent-gateway/agent-tools
+    description: Прод ГИП (префикс /api/agent-gateway/agent-tools)
+tags:
+  - name: agent-tools-read
+    description: Чтение (project:read, tasks:read, rfi:read)
+  - name: agent-tools-write
+    description: Запись задач с HITL (approval_id + Idempotency-Key, tasks:write)
+security:
+  - serviceBearer: []
+paths:
+  /projects/{project_id}:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      tags: [agent-tools-read]
+      operationId: getProject
+      summary: Проект GIP (scope agent-tools:project:read)
+      responses:
+        "200":
+          description: Проект GIP
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentToolProjectRead"
+              example:
+                id: "11111111-1111-1111-1111-111111111111"
+                name: Проект GIP
+                code: P-1
+                status: PD
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /projects/{project_id}/tasks:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      tags: [agent-tools-read]
+      operationId: listTasks
+      summary: Задачи проекта GIP (scope agent-tools:tasks:read; до 200 задач)
+      responses:
+        "200":
+          description: Список задач (пустой — 200 [])
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AgentToolTaskRead"
+              example:
+                - id: "22222222-2222-2222-2222-222222222222"
+                  project_id: "11111111-1111-1111-1111-111111111111"
+                  title: Задача
+                  description: null
+                  status: IN_PROGRESS
+                  deadline: "2026-12-31"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [agent-tools-write]
+      operationId: createTask
+      summary: Создать задачу проекта GIP (scope agent-tools:tasks:write)
+      description: |
+        Обязательны `approval_id` (1…200) в теле и `Idempotency-Key` (≤100) в заголовке
+        (нет → 422). Повтор с тем же ключом и тем же телом (`request_hash` включает
+        `tool`, `approval_id`, `title`, `description`, `status`, `deadline`) → сохранённый
+        ответ (тот же статус, задача не дублируется; аудит `replayed`); другое тело → 409.
+        `status` по умолчанию `NOT_STARTED`; `source="agent_gateway"`.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentToolTaskCreate"
+            example:
+              approval_id: approval-123
+              title: Новая задача
+              description: описание
+              status: IN_PROGRESS
+              deadline: "2027-01-15"
+      responses:
+        "201":
+          description: Задача создана
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentToolTaskRead"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /projects/{project_id}/tasks/{task_id}:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags: [agent-tools-read]
+      operationId: getTask
+      summary: Статус задачи проекта GIP (scope agent-tools:tasks:read)
+      responses:
+        "200":
+          description: Задача
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentToolTaskRead"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    patch:
+      tags: [agent-tools-write]
+      operationId: updateTask
+      summary: Изменить задачу проекта GIP (scope agent-tools:tasks:write)
+      description: |
+        Меняемые поля: `title`, `description`, `status`, `deadline` (только явно переданные;
+        `title`/`status` не могут быть null; хотя бы одно поле — иначе 422). Повтор с тем же
+        ключом и телом → сохранённый ответ (replay); другое тело → 409.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentToolTaskUpdate"
+            example:
+              approval_id: approval-124
+              title: Новое название
+              status: DONE
+              deadline: "2027-02-01"
+      responses:
+        "200":
+          description: Задача изменена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentToolTaskRead"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /projects/{project_id}/rfis/overdue:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      tags: [agent-tools-read]
+      operationId: listOverdueRfis
+      summary: Просроченные RFI проекта GIP (scope agent-tools:rfi:read)
+      responses:
+        "200":
+          description: Список просроченных RFI (пустой — 200 [])
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RfiOverdueRead"
+              example:
+                - id: "33333333-3333-3333-3333-333333333333"
+                  project_id: "11111111-1111-1111-1111-111111111111"
+                  title: RFI
+                  rfi_due_date: "2026-12-01"
+                  rfi_state: OPEN
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    serviceBearer:
+      type: http
+      scheme: bearer
+      description: Сервисный JWT HS256 (iss=gip-assistant, aud=gip-backend, token_use=service), jti в реестре gateway_service_tokens
+  parameters:
+    ProjectId:
+      name: project_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Проект GIP; обязан быть в привязке SOD_AGENT_BUILDER_PROJECT_MAP (иначе 404)
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        maxLength: 100
+      description: Обязательный заголовок пишущих вызовов (≤100 символов)
+  responses:
+    Unauthorized:
+      description: Нет/невалиден/отозван/истёк сервисный JWT (401)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorDetail"
+          example:
+            detail: Требуется авторизация
+    Forbidden:
+      description: 'Нет требуемого scope (403 {"detail": "scope required: ..."})'
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorDetail"
+          example:
+            detail: "scope required: agent-tools:tasks:read"
+    NotFound:
+      description: Проект вне привязки, задача чужая/несуществующая (404 «Объект не найден»)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorDetail"
+          example:
+            detail: Объект не найден
+    Conflict:
+      description: Idempotency-Key уже использован с другим телом (409)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorDetail"
+          example:
+            detail: Idempotency-Key уже использован с другим телом запроса
+    ValidationError:
+      description: Нет Idempotency-Key / нет approval_id / лишние поля (422)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorDetail"
+          examples:
+            no_idempotency_key:
+              value: {detail: Требуется заголовок Idempotency-Key}
+            key_too_long:
+              value: {detail: Idempotency-Key длиннее 100 символов}
+            body_validation:
+              value: {detail: [{loc: [body, approval_id], msg: "Field required", type: missing}]}
+  schemas:
+    ErrorDetail:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                type: object
+    TaskStatus:
+      type: string
+      enum: [NOT_STARTED, IN_PROGRESS, REVIEW, REWORK, DONE, CANCELLED]
+    AgentToolProjectRead:
+      type: object
+      required: [id, name, code]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        code:
+          type: string
+        status:
+          type: [string, "null"]
+          description: Стадия проекта GIP (PP/PD/RD) или null
+    AgentToolTaskRead:
+      type: object
+      required: [id, project_id, title]
+      properties:
+        id:
+          type: string
+          format: uuid
+        project_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: [string, "null"]
+        status:
+          oneOf:
+            - $ref: "#/components/schemas/TaskStatus"
+            - type: "null"
+        deadline:
+          type: [string, "null"]
+          format: date
+    AgentToolTaskCreate:
+      type: object
+      additionalProperties: false
+      required: [approval_id, title]
+      properties:
+        approval_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        title:
+          type: string
+          minLength: 1
+          maxLength: 500
+        description:
+          type: [string, "null"]
+          maxLength: 20000
+        status:
+          oneOf:
+            - $ref: "#/components/schemas/TaskStatus"
+            - type: "null"
+        deadline:
+          type: [string, "null"]
+          format: date
+    AgentToolTaskUpdate:
+      type: object
+      additionalProperties: false
+      required: [approval_id]
+      description: Хотя бы одно из title, description, status, deadline; title/status не могут быть null
+      properties:
+        approval_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        title:
+          type: [string, "null"]
+          minLength: 1
+          maxLength: 500
+        description:
+          type: [string, "null"]
+          maxLength: 20000
+        status:
+          oneOf:
+            - $ref: "#/components/schemas/TaskStatus"
+            - type: "null"
+        deadline:
+          type: [string, "null"]
+          format: date
+    RfiOverdueRead:
+      type: object
+      required: [id, project_id, title, rfi_due_date]
+      properties:
+        id:
+          type: string
+          format: uuid
+        project_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        rfi_due_date:
+          type: string
+          format: date
+        rfi_state:
+          type: [string, "null"]

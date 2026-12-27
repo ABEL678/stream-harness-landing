@@ -1,0 +1,705 @@
+openapi: 3.1.0
+info:
+  title: ГИП-Ассистент — BFF раздела «Агенты» (/api/agent-builder) → К7 СОД
+  version: "1.0"
+  description: |
+    BFF (прокси для фронтенда ГИП): `{GIP_BASE_URL}/api/agent-builder/*` → К7 СОД.
+    Источник фактов — код ГИП: `backend/src/adapters/api/routes/agent_builder.py`,
+    `backend/src/application/dto/agent_builder.py`, `backend/src/application/use_cases/agent_builder_service.py`,
+    `backend/src/adapters/api/errors.py`, `backend/src/adapters/agent_builder/client.py`,
+    `docs/AGENT_BUILDER_INTEGRATION.md` §3, `docs/context/API.md`.
+
+    - Аутентификация — пользовательский JWT GIP (`get_current_user`), доступ к проекту по
+      `project_id` пути (`enforce_ownership`; нет доступа → 404 до вызова СОД), ролевой гейт
+      (`ROLE_GUARD`: OBSERVER только чтение; POST/PUT → 403 до вызова СОД).
+    - Сервер сам подставляет `project_external_id` (из `SOD_AGENT_BUILDER_PROJECT_MAP`),
+      `actor_external_id` (UUID пользователя), `on_behalf_of` (email/имя); проект вне
+      привязки → 409 `project_not_bound` без вызова СОД.
+    - Тела запросов строгие (`extra="forbid"`): `context`, `project_external_id`,
+      `actor_external_id`, `project_id`, `source` в теле → 422.
+    - Сервисный токен СОД в ответы не попадает.
+    - Маппинг ошибок СОД: 401/403 → 403 `agent_builder_forbidden`; 404 → 404
+      `agent_builder_not_found` (`sod_code`); 422 → 422 `agent_builder_validation_error`
+      (`sod_code`, `issues[]`, `reason?`); 409 → 409 `agent_builder_conflict` (`sod_code`,
+      `reason`); таймаут → 504 `agent_builder_timeout`; недоступность → 503
+      `agent_builder_unavailable`; интеграция выключена → 503 `agent_builder_disabled`.
+    - Значения-плейсхолдеры: `$GIP_JWT` (пользовательская сессия/JWT ГИП), `$GIP_BASE`.
+servers:
+  - url: https://gip-assistant.ru/api/agent-builder
+    description: Прод ГИП (префикс /api/agent-builder)
+tags:
+  - name: meta
+    description: Доступность раздела (флаг интеграции)
+  - name: graphs
+    description: Графы СОД (прокси /agent-builder/graphs/)
+  - name: templates
+    description: Шаблоны СОД (прокси /agent-builder/templates/)
+  - name: runs
+    description: Запуски, наблюдение, отмена, HITL (прокси /agent-builder/runs/)
+security:
+  - userBearer: []
+paths:
+  /meta:
+    get:
+      tags: [meta]
+      operationId: bffGetMeta
+      summary: Доступность раздела «Агенты» (без вызова СОД)
+      responses:
+        "200":
+          description: Флаг интеграции
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, schema_version]
+                properties:
+                  enabled:
+                    type: boolean
+                  schema_version:
+                    type: string
+                    const: agent-builder-v1
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /projects/{project_id}/graphs:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      tags: [graphs]
+      operationId: bffListGraphs
+      summary: Графы компании СОД
+      responses:
+        "200":
+          description: Список графов (конверт СОД)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, graphs, count]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  graphs:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  count:
+                    type: integer
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+    post:
+      tags: [graphs]
+      operationId: bffCreateGraph
+      summary: Создать граф в СОД (agent:write)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GraphCreateRequest"
+            example:
+              name: Граф A
+              description: ""
+              mode: workflow
+              graph:
+                id: g-test
+                mode: workflow
+                name: Тестовый граф
+                nodes: []
+                edges: []
+                settings: {}
+                schema_version: 1
+      responses:
+        "201":
+          description: Граф создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GraphResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /projects/{project_id}/graphs/{graph_id}:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - name: graph_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: version
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [graphs]
+      operationId: bffGetGraph
+      summary: Граф СОД с текущей/указанной версией
+      responses:
+        "200":
+          description: Граф с версией
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GraphResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+    put:
+      tags: [graphs]
+      operationId: bffUpdateGraph
+      summary: Сохранить новую версию графа (base_version)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [graph_json, base_version]
+              properties:
+                graph_json:
+                  type: object
+                  additionalProperties: true
+                base_version:
+                  type: integer
+                  minimum: 1
+      responses:
+        "200":
+          description: Новая версия
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GraphResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /projects/{project_id}/templates:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      tags: [templates]
+      operationId: bffListTemplates
+      summary: Встроенные шаблоны графов СОД (27 = 3 + 24 institute)
+      responses:
+        "200":
+          description: Список шаблонов (passthrough СОД, включая metadata)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, templates, count]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  templates:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  count:
+                    type: integer
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /projects/{project_id}/validate:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    post:
+      tags: [graphs]
+      operationId: bffValidateGraph
+      summary: Валидация графа в СОД без сохранения (agent:write)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [graph_json]
+              properties:
+                graph_json:
+                  type: object
+                  additionalProperties: true
+      responses:
+        "200":
+          description: Результат валидации
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, valid, errors, warnings]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  valid:
+                    type: boolean
+                  errors:
+                    type: array
+                    items: {}
+                  warnings:
+                    type: array
+                    items: {}
+                  count:
+                    type: integer
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /projects/{project_id}/runs:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      tags: [runs]
+      operationId: bffListRuns
+      summary: Запуски проекта GIP (фильтр по context.project_external_id)
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: graph
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Список запусков (отфильтрован по проекту)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, runs, count]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  runs:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  count:
+                    type: integer
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+    post:
+      tags: [runs]
+      operationId: bffCreateRun
+      summary: Запустить агента (контекст проекта и инициатора — серверный)
+      description: |
+        `Idempotency-Key` обязателен (нет/длиннее 100 → 422). Укажите `graph_version` ИЛИ
+        пару `graph`+`version` (и только одно из двух; `bool` отвергается). Повтор ключа у
+        СОД → 200 с тем же `run` (BFF отдаёт статус СОД).
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            max_length: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RunCreateRequest"
+            example:
+              graph_version: 12
+              input:
+                query: Проверь просроченные RFI
+      responses:
+        "201":
+          description: Запуск создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunResponse"
+        "200":
+          description: Повтор с тем же ключом — тот же запуск
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /projects/{project_id}/runs/{run_id}:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/RunId"
+    get:
+      tags: [runs]
+      operationId: bffGetRun
+      summary: Статус и детали запуска (только своего проекта)
+      responses:
+        "200":
+          description: Запуск
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /projects/{project_id}/runs/{run_id}/events:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/RunId"
+    get:
+      tags: [runs]
+      operationId: bffListRunEvents
+      summary: События запуска порциями с курсором after_seq
+      parameters:
+        - name: after_seq
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        "200":
+          description: Порция событий
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, run_id, status, is_terminal, events, next_after_seq, has_more]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  run_id: {}
+                  status:
+                    type: [string, "null"]
+                  is_terminal:
+                    type: boolean
+                  events:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  next_after_seq:
+                    type: integer
+                  has_more:
+                    type: boolean
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /projects/{project_id}/runs/{run_id}/trace:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/RunId"
+    get:
+      tags: [runs]
+      operationId: bffGetRunTrace
+      summary: Трасса запуска (маскировано СОД)
+      responses:
+        "200":
+          description: Трасса
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, run_id]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  run_id: {}
+                additionalProperties: true
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /projects/{project_id}/runs/{run_id}/cancel:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/RunId"
+    post:
+      tags: [runs]
+      operationId: bffCancelRun
+      summary: Отменить активный запуск (agent:run)
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+      responses:
+        "200":
+          description: Запуск отменён
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /projects/{project_id}/runs/{run_id}/resume:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/RunId"
+    post:
+      tags: [runs]
+      operationId: bffResumeRun
+      summary: Решение HITL approve/reject/edit (agent:resume)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [decision]
+              properties:
+                decision:
+                  type: string
+                  enum: [approve, reject, edit]
+                data:
+                  type: [object, "null"]
+                  additionalProperties: true
+                comment:
+                  type: [string, "null"]
+                  maxLength: 500
+            example:
+              decision: approve
+              comment: Согласовано
+      responses:
+        "200":
+          description: Запуск после решения
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+components:
+  securitySchemes:
+    userBearer:
+      type: http
+      scheme: bearer
+      description: Пользовательский JWT/сессия ГИП (get_current_user); в браузер сервисный токен СОД не попадает
+  parameters:
+    ProjectId:
+      name: project_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    RunId:
+      name: run_id
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    Unauthorized:
+      description: Требуется аутентификация GIP (401)
+      content:
+        application/json:
+          schema:
+            type: object
+    Forbidden:
+      description: Нет прав/доступа или СОД 401/403 (403; code agent_builder_forbidden)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AgentBuilderErrorResponse"
+    NotFound:
+      description: Объект не найден / не свой проект (404; code agent_builder_not_found, sod_code)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AgentBuilderErrorResponse"
+    Conflict:
+      description: Конфликт состояния/проект не привязан (409; agent_builder_conflict / project_not_bound)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AgentBuilderErrorResponse"
+    ValidationError:
+      description: Ошибка валидации (422; agent_builder_validation_error / FastAPI detail)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AgentBuilderErrorResponse"
+    Unavailable:
+      description: СОД недоступен/интеграция выключена/таймаут (503 agent_builder_unavailable|agent_builder_disabled, 504 agent_builder_timeout)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AgentBuilderErrorResponse"
+  schemas:
+    SchemaVersion:
+      type: string
+      const: agent-builder-v1
+    AgentBuilderErrorResponse:
+      type: object
+      required: [detail, code]
+      properties:
+        detail:
+          type: string
+        code:
+          type: string
+          description: Код BFF (agent_builder_*, project_not_bound)
+        sod_code:
+          type: [string, "null"]
+          description: Код ошибки СОД (для конфликтов/404/422)
+        issues:
+          type: array
+          description: Безопасные замечания валидации (обрезаны, ≤50)
+          items: {}
+        reason:
+          type: [string, "null"]
+    GraphCreateRequest:
+      type: object
+      additionalProperties: false
+      required: [name, graph]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        description:
+          type: [string, "null"]
+        mode:
+          type: [string, "null"]
+        graph:
+          type: object
+          additionalProperties: true
+    GraphResponse:
+      type: object
+      required: [schema_version, graph]
+      properties:
+        schema_version:
+          $ref: "#/components/schemas/SchemaVersion"
+        graph:
+          type: object
+          additionalProperties: true
+        version:
+          type: [integer, "null"]
+    RunCreateRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        graph_version:
+          type: integer
+          minimum: 1
+        graph:
+          type: integer
+          minimum: 1
+        version:
+          type: integer
+          minimum: 1
+        input:
+          type: object
+          default: {}
+          additionalProperties: true
+    RunResponse:
+      type: object
+      required: [schema_version, run]
+      properties:
+        schema_version:
+          $ref: "#/components/schemas/SchemaVersion"
+        run:
+          type: object
+          additionalProperties: true
