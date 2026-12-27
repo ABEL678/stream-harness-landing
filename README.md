@@ -4,6 +4,15 @@
 
 Все утверждения ниже сверены по `index.html` и файлам каталога на дату актуализации; число строк сознательно не фиксируется (ориентир — порядка 1850; фактическое значение на 24.12.2026 после снятия формы — 1845 строк в локальной рабочей ветке `docs/mpi-landing`, HEAD до снятия — `0ed80d0`; не опубликовано).
 
+## Обновление 27–28.12.2026 — актуализированная «Философия комплекса» и простые схемы (ветка `docs/philosophy-plain-diagrams`)
+
+Работа выполнена локально от `main` @ `f280a76` в ветке `docs/philosophy-plain-diagrams`; коммит, push и деплой не выполнялись (до отдельного подтверждения).
+
+- **Новый исходник и PDF философии.** Исходник — `проект/материалы/stream-harness-philosophy_2026-12-27.html` (A4, Golos Text из `docs/fonts/`, не публикуется); пересобран `docs/stream-harness-philosophy.pdf` — **4 страницы, 297 768 Б (0,3 МБ)**, дата документа **27.12.2026**. Убрано «ГИП-Ассистент — в разработке» (в колонтитулах и финальной строке), добавлены статус «ГИП-Ассистент работает (gip-assistant.ru)», необязательный канал обмена данными (API) и общее файловое хранилище S3 (файл хранится один раз; в базах — идентификатор файла и контрольная сумма), строка «Изменения: 27.12.2026 — актуализирован статус продуктов, добавлены ИИ-агенты и общее хранилище», раздел 5 «ИИ-агенты Института: внутри СОД, не третий продукт» (28 должностей, 258 навыков + 6 старых, 27 шаблонов, пилот с 27.12.2026, модель компании в настройках ИИ, пилотная активация ≠ экспертная аттестация, 1223 ориентира требуют проверки специалистами, ИИ не меняет статусы документов и не заменяет ГИПа/нормоконтроль), расширены инвариант 1 и анти-объём (CAD, не универсальная СЭД/файлохранилище); «контур» и «инвариант» пояснены при первом употреблении.
+- **Схемы и подписи простым языком.** Все 8 SVG (`docs/diagrams/d1…d4*.svg`, десктоп и мобильные) переписаны без внутренних имён модулей, техстека и API-жаргона; alt/figcaption в `index.html` переписаны; под каждой схемой добавлено `<details class="tech-details diagram-tech">` «Для ИТ-специалиста» (4 шт.; всего `<details>` на странице — 21). Замены: «Обмен K7 API» → «Канал обмена данными (API)», «РВИ» → «Запросы на изменения», «ключ объекта…» → «идентификатор файла и контрольная сумма», «storage / external_api / agent_builder / institute / ai_checks / waves» → человеческие названия, «Bootstrap + HTMX · React-остров…» → «Веб-страницы в браузере · встроенный визуальный редактор схем агентов», «FastAPI: BFF и API» → «Сервер приложения ГИП», «HITL» → «с подтверждением человека», «Трасса» → «Журнал действий» и др. Полная таблица замен — в `проект/отчёты/Отчёт_философия_и_простые_схемы_2026-12-27.md`.
+- **Ссылки на лендинге.** Футер: «Философия комплекса (PDF, 0,3 МБ)», `title` — «Философия комплекса — PDF, 4 страницы, скачать». `schema-note` у D1 и абзацы в S4/S5 рядом со схемами очищены от K7/трассы; технические детали — только в `<details>`.
+- **Проверки:** `scripts/check_links.py`, `check_faq_sync.py` (14/14), `check_no_js.py` — OK; `git diff --check` — чисто; HTML-парсер — стек тегов пуст, 37 `id` без дублей; все 8 SVG — XML валиден, `title`/`desc`/`role="img"`, запрещённых токенов нет, переполнений/наложений текста нет; headless Chrome (CDP) на 360/390/768/1024/1440 — `scrollWidth == clientWidth`, все 14 `<img>` загружены, на ≤640 показываются мобильные SVG, на 768+ — десктопные, 4 тех-примечания раскрываются; PDF — 4 стр., текст извлекается, шрифты встроены (Type3, как у руководств), «в разработке» — 0. Превью — `проект/отчёты/превью_простых_схем_2026-12-27/` и `проект/отчёты/превью_философии_2026-12-27/`.
+
 ## Обновление 27.12.2026 — ИИ-агенты Института в СОД (пилотная активация)
 
 Решением владельца страница актуализирована под фактические возможности ИИ-агентов Института на 27.12.2026 (ветка `feat/landing-ai-agents-2026-12-27` от `main` @ `d888a67`).
@@ -74,7 +83,7 @@
 | `og-image.png` | превью ссылки, 1200×630 — это и есть `og:image` |
 | `icons/` | `favicon.ico`, `icon-192.png`, `icon-512.png` |
 | `screenshots/` | **22 файла: 10 PNG и 12 WebP.** PNG: 8 скриншотов секций 1600×900 (`07_roles_dashboard`, `10_tasks_registry`, `11_tasks_matrix`, `12_rfi_card`, `13_mail_registry`, `14_pdo_dashboard`, `16_share_link`, `17_project_participants`), крупный главный экран `viewer-remarks.png` 1600×900 и служебный `print-form.png` 804×463. WebP: 12 файлов, в том числе `viewer-remarks.webp`, `ai-search.webp`, `issues-list.webp`, `versions-compare.webp`. `og-image.png` в каталог не входит. **`ai-search.webp` остаётся в каталоге, но на странице не используется (0 вхождений в `index.html`)** — оба показа убраны по L-05 до нового чистого реального снимка |
-| `docs/` | 7 PDF (~13,0 МБ): `stream-cad-presentation.pdf`, `gip-assistant-presentation.pdf`, `stream-cad-user-guide.pdf`, `stream-harness-philosophy.pdf`, `ai-agents-sod-user-guide_2026-12-27.pdf` (15 стр., v1.1), `ai-institute-sod-admin-guide_2026-12-27.pdf` (20 стр., v1.1), `api-agent-builder-reference_2026-12-27.pdf` (34 стр., v1.1); 3 HTML-руководства `ai-agents-sod-user-guide_2026-12-27.html`, `ai-institute-sod-admin-guide_2026-12-27.html`, `api-agent-builder-reference_2026-12-27.html`; `docs/api/` — 3 YAML OpenAPI 3.1 (`sod-k7-agent-builder-openapi.yaml`, `gip-agent-gateway-tools-openapi.yaml`, `gip-bff-agent-builder-openapi.yaml`); `docs/diagrams/` — 8 SVG-схем: горизонтальные `d1-complex-map.svg`, `d2-sod-architecture.svg`, `d3-gip-architecture.svg`, `d4-decision-path.svg` и вертикальные мобильные версии для ≤640px `d1-complex-map-mobile.svg`, `d2-sod-architecture-mobile.svg`, `d3-gip-architecture-mobile.svg`, `d4-decision-path-mobile.svg`; `fonts/` — 2 woff2 для HTML |
+| `docs/` | 7 PDF (~13,9 МБ): `stream-cad-presentation.pdf`, `gip-assistant-presentation.pdf`, `stream-cad-user-guide.pdf`, `stream-harness-philosophy.pdf` (4 стр., 297 768 Б / 0,3 МБ, 27.12.2026), `ai-agents-sod-user-guide_2026-12-27.pdf` (15 стр., v1.1), `ai-institute-sod-admin-guide_2026-12-27.pdf` (20 стр., v1.1), `api-agent-builder-reference_2026-12-27.pdf` (34 стр., v1.1); 3 HTML-руководства `ai-agents-sod-user-guide_2026-12-27.html`, `ai-institute-sod-admin-guide_2026-12-27.html`, `api-agent-builder-reference_2026-12-27.html`; `docs/api/` — 3 YAML OpenAPI 3.1 (`sod-k7-agent-builder-openapi.yaml`, `gip-agent-gateway-tools-openapi.yaml`, `gip-bff-agent-builder-openapi.yaml`); `docs/diagrams/` — 8 SVG-схем (обновлены 27–28.12.2026, простым языком, с тех-примечаниями в `index.html`): горизонтальные `d1-complex-map.svg`, `d2-sod-architecture.svg`, `d3-gip-architecture.svg`, `d4-decision-path.svg` и вертикальные мобильные версии для ≤640px `d1-complex-map-mobile.svg`, `d2-sod-architecture-mobile.svg`, `d3-gip-architecture-mobile.svg`, `d4-decision-path-mobile.svg`; `fonts/` — 2 woff2 для HTML |
 
 **Не публикуется** — служебное и исходники:
 
@@ -84,7 +93,7 @@
 | `ТЗ_Лендинг_пересмотр_концепции_ред1.docx` | та же редакция, сборка из `.md` — то, что отправляют на согласование |
 | `README.md` | этот файл |
 | `проект\отчёты\` | рабочие отчёты, ревизии, приёмки, аудиты |
-| `проект\материалы\` | терминологические исследования и правки презентации |
+| `проект\материалы\` | терминологические исследования и правки презентации; исходник философии `stream-harness-philosophy_2026-12-27.html` (A4, Golos Text из `docs/fonts/`, в публикацию не входит) |
 | `проект\архив\` | старая версия `stream-cad-landing`, `stream-cad-landing.zip`, дубли картинок |
 | `Онтология продукта\`, `Stream-cad\`, `GIP-Assistant\`, `Презентация\`, `Презентация_ГИП-Ассистент\`, `Руководство пользователя\` | исходные материалы продуктов: источник, не публиковать |
 | `.work\`, `.dsh\` | локальные каталоги агентов |
@@ -135,7 +144,7 @@ location ~* \.(png|webp|ico|js|css|xml|txt|webmanifest)$ {
 
 1. **Комплект файлов на сервере**
    - [ ] В корне лежат: `index.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, `og-image.png`.
-   - [ ] Каталоги `icons/` (3 файла), `screenshots/` (22 файла: 10 PNG, 12 WebP), `docs/` (6 PDF, 2 HTML-руководства, `fonts/`) скопированы целиком.
+   - [ ] Каталоги `icons/` (3 файла), `screenshots/` (22 файла: 10 PNG, 12 WebP), `docs/` (7 PDF, 3 HTML-руководства, `api/`, `diagrams/` — 8 обновлённых SVG, `fonts/`) скопированы целиком. `docs/stream-harness-philosophy.pdf` — 4 страницы, 0,3 МБ (27.12.2026).
    - [ ] `robots.txt` открывается и закрывает `/.work/`, `/.dsh/`, `/проект/`; ссылка `Sitemap` ведёт на существующий файл.
    - [ ] `ТЗ_*.md`, `ТЗ_*.docx`, `README.md`, `проект\` на сервер не попали — `robots.txt` их не закрывает, полагаться на него нельзя.
 2. **Пути и ассеты**

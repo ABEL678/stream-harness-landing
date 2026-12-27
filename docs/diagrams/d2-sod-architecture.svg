@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="d2-title d2-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 670" role="img" aria-labelledby="d2-title d2-desc">
   <title id="d2-title">Как устроен СОД «Стрим-кад»: слои от интерфейса до базы данных</title>
-  <desc id="d2-desc">Схема слоёв СОД «Стрим-кад». Сверху интерфейс на Bootstrap и HTMX, редактор графов на React. Ниже приложения: storage, external_api с API К7, agent_builder, institute, ai_checks и waves. Ещё ниже домен и сервисы с правилами и правами ролей, и внизу PostgreSQL с проектами, документами, версиями, замечаниями и запусками. Справа показаны внешние связи: языковая модель из настроек компании (Cloud.ru GigaChat-4-708B-A41), S3-синхронизация и почта.</desc>
+  <desc id="d2-desc">Схема слоёв СОД «Стрим-кад». Сверху веб-страницы в браузере и встроенный визуальный редактор схем агентов. Ниже приложения: документы, версии и замечания; обмен с ГИП; конструктор агентов (схемы и запуски); ИИ-помощники (должности, навыки, назначения); ИИ-проверки документов; циклы и задачи. Ещё ниже правила и логика работы (права, проверки, расчёты, сценарии) и база данных (PostgreSQL) с проектами, документами, версиями, замечаниями, запусками и журналами. Справа внешние связи: ИИ-модель компании (напр. GigaChat-4 (Cloud.ru), запасная — GigaChat-2-Max), обмен через S3-хранилище (файл хранится один раз, в базе — идентификатор и контрольная сумма) и почта.</desc>
   <style>
     text{font-family:'Golos Text',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#17212F;}
     .h{font-size:26px;font-weight:700;}
     .sub{font-size:15px;fill:#5C6672;}
     .layer{fill:#FFFFFF;stroke:#E4E4E0;stroke-width:1.5;}
     .lh{font-size:17px;font-weight:700;}
-    .lt{font-size:14px;fill:#5C6672;}
+    .lt{font-size:13.5px;fill:#5C6672;}
     .chip{fill:#F6F6F4;stroke:#D9DEE8;stroke-width:1.2;}
-    .chipt{font-size:14px;font-weight:600;fill:#17212F;}
+    .chipt{font-size:12px;font-weight:600;fill:#17212F;}
     .ext{fill:#FFF9EA;stroke:#F0B429;stroke-width:1.4;}
-    .extt{font-size:14px;font-weight:600;fill:#6B4E0B;}
-    .exts{font-size:12.5px;fill:#6B4E0B;}
+    .extt{font-size:13px;font-weight:700;fill:#6B4E0B;}
+    .exts{font-size:12px;fill:#6B4E0B;}
     .arr{stroke:#8A93A1;stroke-width:1.8;fill:none;}
   </style>
   <defs>
@@ -21,66 +21,78 @@
       <path d="M1 1 L9 5 L1 9 Z" fill="#8A93A1"/>
     </marker>
   </defs>
-  <rect width="720" height="620" fill="#F6F6F4"/>
+  <rect width="720" height="670" fill="#F6F6F4"/>
   <text x="28" y="42" class="h">Как устроен СОД «Стрим-кад»</text>
   <text x="28" y="66" class="sub">От экрана до базы данных — понятными слоями</text>
 
   <!-- 1 Интерфейс -->
-  <rect x="24" y="92" width="470" height="72" rx="12" class="layer"/>
-  <rect x="24" y="92" width="7" height="72" rx="3.5" fill="#2F5BEA"/>
-  <text x="46" y="122" class="lh">Интерфейс</text>
-  <text x="46" y="146" class="lt">Bootstrap + HTMX · React-остров редактора графов</text>
+  <rect x="24" y="92" width="430" height="88" rx="12" class="layer"/>
+  <rect x="24" y="92" width="7" height="88" rx="3.5" fill="#2F5BEA"/>
+  <text x="46" y="120" class="lh">Интерфейс</text>
+  <text x="46" y="142" class="lt">Веб-страницы в браузере</text>
+  <text x="46" y="160" class="lt">встроенный визуальный редактор схем агентов</text>
 
   <!-- 2 Приложения -->
-  <rect x="24" y="184" width="470" height="132" rx="12" class="layer"/>
-  <rect x="24" y="184" width="7" height="132" rx="3.5" fill="#2F5BEA"/>
-  <text x="46" y="214" class="lh">Приложения</text>
-  <rect x="46" y="230" width="138" height="34" rx="8" class="chip"/><text x="115" y="252" text-anchor="middle" class="chipt">storage</text>
-  <rect x="190" y="230" width="138" height="34" rx="8" class="chip"/><text x="259" y="252" text-anchor="middle" class="chipt">external_api · K7</text>
-  <rect x="334" y="230" width="146" height="34" rx="8" class="chip"/><text x="407" y="252" text-anchor="middle" class="chipt">agent_builder</text>
-  <rect x="46" y="272" width="138" height="34" rx="8" class="chip"/><text x="115" y="294" text-anchor="middle" class="chipt">institute</text>
-  <rect x="190" y="272" width="138" height="34" rx="8" class="chip"/><text x="259" y="294" text-anchor="middle" class="chipt">ai_checks</text>
-  <rect x="334" y="272" width="146" height="34" rx="8" class="chip"/><text x="407" y="294" text-anchor="middle" class="chipt">waves</text>
+  <rect x="24" y="196" width="430" height="194" rx="12" class="layer"/>
+  <rect x="24" y="196" width="7" height="194" rx="3.5" fill="#2F5BEA"/>
+  <text x="46" y="224" class="lh">Приложения</text>
+  <rect x="46" y="238" width="198" height="38" rx="8" class="chip"/>
+  <text x="145" y="262" text-anchor="middle" class="chipt">Документы, версии и замечания</text>
+  <rect x="250" y="238" width="198" height="38" rx="8" class="chip"/>
+  <text x="349" y="262" text-anchor="middle" class="chipt">Обмен с ГИП</text>
 
-  <!-- 3 Домен -->
-  <rect x="24" y="336" width="470" height="72" rx="12" class="layer"/>
-  <rect x="24" y="336" width="7" height="72" rx="3.5" fill="#2F5BEA"/>
-  <text x="46" y="366" class="lh">Домен и сервисы</text>
-  <text x="46" y="390" class="lt">Правила работы, права ролей, проверки, расчёты, сценарии</text>
+  <rect x="46" y="282" width="198" height="46" rx="8" class="chip"/>
+  <text x="145" y="301" text-anchor="middle" class="chipt">Конструктор агентов</text>
+  <text x="145" y="318" text-anchor="middle" class="chipt">(схемы и запуски)</text>
+  <rect x="250" y="282" width="198" height="46" rx="8" class="chip"/>
+  <text x="349" y="301" text-anchor="middle" class="chipt">ИИ-помощники:</text>
+  <text x="349" y="318" text-anchor="middle" class="chipt" style="font-size:11.5px">должности, навыки, назначения</text>
+
+  <rect x="46" y="334" width="198" height="36" rx="8" class="chip"/>
+  <text x="145" y="357" text-anchor="middle" class="chipt">ИИ-проверки документов</text>
+  <rect x="250" y="334" width="198" height="36" rx="8" class="chip"/>
+  <text x="349" y="357" text-anchor="middle" class="chipt">Циклы и задачи</text>
+
+  <!-- 3 Правила и логика -->
+  <rect x="24" y="406" width="430" height="84" rx="12" class="layer"/>
+  <rect x="24" y="406" width="7" height="84" rx="3.5" fill="#2F5BEA"/>
+  <text x="46" y="434" class="lh">Правила и логика работы</text>
+  <text x="46" y="458" class="lt">Права, проверки, расчёты, сценарии</text>
 
   <!-- 4 БД -->
-  <rect x="24" y="428" width="470" height="72" rx="12" class="layer"/>
-  <rect x="24" y="428" width="7" height="72" rx="3.5" fill="#2F5BEA"/>
-  <text x="46" y="458" class="lh">PostgreSQL</text>
-  <text x="46" y="482" class="lt">Проекты, документы, версии, замечания, запуски, журналы</text>
+  <rect x="24" y="506" width="430" height="72" rx="12" class="layer"/>
+  <rect x="24" y="506" width="7" height="72" rx="3.5" fill="#2F5BEA"/>
+  <text x="46" y="534" class="lh">База данных (PostgreSQL)</text>
+  <text x="46" y="556" class="lt" style="font-size:13px">Проекты, документы, версии, замечания, запуски, журналы</text>
 
   <!-- стрелки слоёв -->
-  <line x1="259" y1="164" x2="259" y2="182" class="arr" marker-end="url(#d2-arr)"/>
-  <line x1="259" y1="316" x2="259" y2="334" class="arr" marker-end="url(#d2-arr)"/>
-  <line x1="259" y1="408" x2="259" y2="426" class="arr" marker-end="url(#d2-arr)"/>
+  <line x1="239" y1="180" x2="239" y2="194" class="arr" marker-end="url(#d2-arr)"/>
+  <line x1="239" y1="390" x2="239" y2="404" class="arr" marker-end="url(#d2-arr)"/>
+  <line x1="239" y1="490" x2="239" y2="504" class="arr" marker-end="url(#d2-arr)"/>
 
   <!-- внешние -->
-  <text x="536" y="108" class="lh">Внешние связи</text>
-  <rect x="516" y="126" width="180" height="88" rx="12" class="ext"/>
-  <text x="530" y="152" class="extt">LLM компании</text>
-  <text x="530" y="174" class="exts">настройки /ai/settings/</text>
-  <text x="530" y="194" class="exts">Cloud.ru GigaChat-4-708B-A41</text>
-  <text x="530" y="210" class="exts" style="font-size:11.5px">резерв: GigaChat-2-Max</text>
+  <text x="478" y="108" class="lh">Внешние связи</text>
+  <rect x="478" y="124" width="218" height="96" rx="12" class="ext"/>
+  <text x="492" y="146" class="extt">ИИ-модель компании</text>
+  <text x="492" y="166" class="exts">выбирается в настройках ИИ</text>
+  <text x="492" y="184" class="exts">напр. GigaChat-4 (Cloud.ru);</text>
+  <text x="492" y="202" class="exts">запасная — GigaChat-2-Max</text>
 
-  <rect x="516" y="232" width="180" height="82" rx="12" class="ext"/>
-  <text x="530" y="258" class="extt">S3-синхронизация</text>
-  <text x="530" y="280" class="exts">файлы — один раз в S3,</text>
-  <text x="530" y="298" class="exts">в базе — ключ и сумма</text>
+  <rect x="478" y="232" width="218" height="100" rx="12" class="ext"/>
+  <text x="492" y="254" class="extt">Обмен через S3-хранилище</text>
+  <text x="492" y="274" class="exts">файл хранится один раз,</text>
+  <text x="492" y="292" class="exts">в базе — идентификатор</text>
+  <text x="492" y="310" class="exts">и контрольная сумма</text>
 
-  <rect x="516" y="332" width="180" height="70" rx="12" class="ext"/>
-  <text x="530" y="358" class="extt">Почта</text>
-  <text x="530" y="380" class="exts">письма и уведомления</text>
+  <rect x="478" y="344" width="218" height="68" rx="12" class="ext"/>
+  <text x="492" y="368" class="extt">Почта</text>
+  <text x="492" y="390" class="exts">письма и уведомления</text>
 
-  <line x1="494" y1="300" x2="514" y2="290" class="arr" marker-end="url(#d2-arr)"/>
-  <line x1="494" y1="372" x2="514" y2="372" class="arr" marker-end="url(#d2-arr)"/>
-  <line x1="494" y1="238" x2="514" y2="170" class="arr" marker-end="url(#d2-arr)"/>
+  <line x1="454" y1="172" x2="476" y2="172" class="arr" marker-end="url(#d2-arr)"/>
+  <line x1="454" y1="282" x2="476" y2="282" class="arr" marker-end="url(#d2-arr)"/>
+  <line x1="454" y1="378" x2="476" y2="378" class="arr" marker-end="url(#d2-arr)"/>
 
-  <rect x="24" y="536" width="672" height="56" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
-  <text x="42" y="560" class="lt">Модель ИИ выбирается одна на компанию — в настройках ИИ; поля модели в графах не используются.</text>
-  <text x="42" y="580" class="lt">Тарифы пилотные нулевые. СОД работает самостоятельно, без ГИП-Ассистента.</text>
+  <rect x="24" y="594" width="672" height="54" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+  <text x="42" y="616" class="lt" style="font-size:13px">ИИ-модель одна на компанию, выбирается в настройках ИИ; стоимость — пилотная (нулевая);</text>
+  <text x="42" y="636" class="lt" style="font-size:13px">СОД работает и без ГИП-Ассистента.</text>
 </svg>

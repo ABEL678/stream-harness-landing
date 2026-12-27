@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" role="img" aria-labelledby="d1m-title d1m-desc">
-  <title id="d1m-title">Карта комплекса (мобильная версия): СОД «Стрим-кад», ГИП-Ассистент и общее хранилище S3</title>
-  <desc id="d1m-desc">Вертикальная схема для узких экранов. Сверху СОД «Стрим-кад»: документы, версии, замечания, задания, РВИ и ИИ-агенты Института. Ниже обмен по API К7: статусы, события, структуры и задания, сами файлы не передаются, связь необязательная. Затем ГИП-Ассистент: цель, решение, задача, действие; работает и без СОД. Внизу общее объектное хранилище S3: файл хранится один раз, в базах ключ объекта и контрольная сумма. Каждый продукт работает отдельно.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 790" role="img" aria-labelledby="d1m-title d1m-desc">
+  <title id="d1m-title">Карта комплекса (мобильная версия): СОД «Стрим-кад», ГИП-Ассистент и общее файловое хранилище</title>
+  <desc id="d1m-desc">Вертикальная схема для узких экранов. Сверху СОД «Стрим-кад»: документы, версии, замечания, задания, запросы на изменения и ИИ-помощники Института (28 должностей, 258 навыков, пилот с 27.12.2026, решение остаётся за человеком). Ниже канал обмена данными (API): статусы, события, структуры и задания, сами файлы не передаются, связь необязательная. Затем ГИП-Ассистент: цель, решение, задача, действие; работает и без СОД. Внизу общее файловое хранилище (S3): файл хранится один раз, в базах — идентификатор файла и контрольная сумма. Каждый продукт работает отдельно.</desc>
   <style>
     text{font-family:'Golos Text',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#17212F;}
     .h{font-size:20px;font-weight:700;}
@@ -9,7 +9,7 @@
     .box{fill:#FFFFFF;stroke:#E4E4E0;stroke-width:1.4;}
     .prod{fill:#FFFFFF;stroke:#E4E4E0;stroke-width:1.4;}
     .bh{font-size:16px;font-weight:700;}
-    .bt{font-size:13px;fill:#3D4A5C;}
+    .bt{font-size:12.5px;fill:#3D4A5C;}
     .bt2{font-size:12.5px;fill:#17212F;}
     .sm{font-size:11.5px;fill:#5C6672;}
     .midbox{fill:#EEF2FF;stroke:#C9D4F8;stroke-width:1.4;}
@@ -30,45 +30,50 @@
       <path d="M1 1 L9 5 L1 9 Z" fill="#8A93A1"/>
     </marker>
   </defs>
-  <rect width="360" height="760" fill="#F6F6F4"/>
+  <rect width="360" height="790" fill="#F6F6F4"/>
   <text x="18" y="34" class="h">Карта комплекса</text>
   <text x="18" y="55" class="sub">Два самостоятельных продукта и необязательная связь</text>
 
   <!-- СОД -->
-  <rect x="16" y="70" width="328" height="188" rx="12" class="prod"/>
+  <rect x="16" y="70" width="328" height="212" rx="12" class="prod"/>
   <rect x="16" y="70" width="328" height="6" rx="3" fill="#2F5BEA"/>
-  <text x="32" y="102" class="bh">СОД «Стрим-кад»</text>
-  <text x="32" y="126" class="bt">Документы: версии и замечания</text>
-  <text x="32" y="148" class="bt">Задания разделам, РВИ, сроки</text>
-  <text x="32" y="170" class="bt">Готовность комплекта и предъявление</text>
-  <rect x="32" y="184" width="296" height="60" rx="9" class="pill"/>
-  <text x="46" y="207" class="pillt">ИИ-агенты Института · пилот</text>
-  <text x="46" y="227" class="bt2">помогают человеку; решает человек</text>
+  <text x="32" y="100" class="bh">СОД «Стрим-кад»</text>
+  <text x="32" y="124" class="bt">Документы: версии и замечания</text>
+  <text x="32" y="146" class="bt" style="font-size:12.5px">Задания разделам, запросы на изменения, сроки</text>
+  <text x="32" y="166" class="bt">Готовность комплекта и предъявление</text>
+  <rect x="32" y="182" width="296" height="86" rx="9" class="pill"/>
+  <text x="46" y="204" class="pillt">ИИ-помощники Института (28 должностей,</text>
+  <text x="46" y="221" class="pillt">258 навыков) · пилот с 27.12.2026</text>
+  <text x="46" y="240" class="bt2" style="font-size:12px">помогают человеку на своих стадиях</text>
+  <text x="46" y="257" class="bt2" style="font-size:12px">решение остаётся за человеком</text>
 
-  <!-- Обмен K7 -->
-  <line x1="180" y1="262" x2="180" y2="288" stroke="#2F5BEA" stroke-width="2" marker-end="url(#d1m-arr)" marker-start="url(#d1m-arr)"/>
-  <rect x="16" y="292" width="328" height="88" rx="10" class="midbox"/>
-  <text x="180" y="316" text-anchor="middle" class="mid">Обмен K7 API</text>
-  <text x="180" y="338" text-anchor="middle" class="mid2">статусы, события, структуры, задания</text>
-  <text x="180" y="360" text-anchor="middle" class="mid3">сами файлы не передаются · связь необязательна</text>
+  <!-- Канал обмена -->
+  <line x1="180" y1="284" x2="180" y2="308" stroke="#2F5BEA" stroke-width="2" marker-end="url(#d1m-arr)" marker-start="url(#d1m-arr)"/>
+  <rect x="16" y="312" width="328" height="102" rx="10" class="midbox"/>
+  <text x="180" y="336" text-anchor="middle" class="mid">Канал обмена данными (API)</text>
+  <text x="180" y="358" text-anchor="middle" class="mid2">статусы, события, структуры, задания</text>
+  <text x="180" y="378" text-anchor="middle" class="mid3">сами файлы не передаются</text>
+  <text x="180" y="396" text-anchor="middle" class="mid3">связь необязательна</text>
 
   <!-- ГИП -->
-  <rect x="16" y="396" width="328" height="170" rx="12" class="prod"/>
-  <rect x="16" y="396" width="328" height="6" rx="3" fill="#F0B429"/>
-  <text x="32" y="428" class="bh">ГИП-Ассистент</text>
-  <text x="32" y="446" class="sm">gip-assistant.ru · работает</text>
-  <text x="32" y="472" class="bt2">Цель → Решение → Задача → Действие</text>
-  <text x="32" y="496" class="bt">Видит готовность комплекта и состав работ</text>
-  <text x="32" y="518" class="bt">Работает и без СОД: ручной ввод и Excel</text>
+  <line x1="180" y1="414" x2="180" y2="438" stroke="#2F5BEA" stroke-width="2" marker-end="url(#d1m-arr)" marker-start="url(#d1m-arr)"/>
+  <rect x="16" y="442" width="328" height="148" rx="12" class="prod"/>
+  <rect x="16" y="442" width="328" height="6" rx="3" fill="#F0B429"/>
+  <text x="32" y="472" class="bh">ГИП-Ассистент</text>
+  <text x="32" y="490" class="sm">gip-assistant.ru · работает</text>
+  <text x="32" y="516" class="bt2">Цель → Решение → Задача → Действие</text>
+  <text x="32" y="540" class="bt">Видит готовность комплекта и состав работ</text>
+  <text x="32" y="562" class="bt">Работает и без СОД: ручной ввод и Excel</text>
 
   <!-- S3 -->
-  <line x1="180" y1="570" x2="180" y2="604" stroke="#8A93A1" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#d1m-arrg)"/>
-  <rect x="16" y="608" width="328" height="88" rx="12" class="box"/>
-  <text x="32" y="636" class="s3h">Общее объектное хранилище (S3)</text>
-  <text x="32" y="660" class="s3t">Файлы обоих продуктов лежат здесь один раз;</text>
-  <text x="32" y="680" class="s3t">в базах — ключ объекта и контрольная сумма</text>
+  <line x1="180" y1="590" x2="180" y2="616" stroke="#8A93A1" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#d1m-arrg)"/>
+  <rect x="16" y="620" width="328" height="100" rx="12" class="box"/>
+  <text x="32" y="648" class="s3h">Общее файловое хранилище (S3)</text>
+  <text x="32" y="670" class="s3t">Файлы обоих продуктов лежат здесь один раз;</text>
+  <text x="32" y="688" class="s3t">в базах — идентификатор файла</text>
+  <text x="32" y="706" class="s3t">и контрольная сумма</text>
 
   <!-- Итог -->
-  <rect x="16" y="714" width="328" height="34" rx="9" fill="#FFFFFF" stroke="#E4E4E0"/>
-  <text x="180" y="736" text-anchor="middle" class="note">Каждый продукт работает отдельно</text>
+  <rect x="16" y="736" width="328" height="34" rx="9" fill="#FFFFFF" stroke="#E4E4E0"/>
+  <text x="180" y="758" text-anchor="middle" class="note">Каждый продукт работает отдельно</text>
 </svg>

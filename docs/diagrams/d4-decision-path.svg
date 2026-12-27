@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 680" role="img" aria-labelledby="d4-title d4-desc">
-  <title id="d4-title">Путь решения и место ИИ-агента: предлагает ИИ — решает человек</title>
-  <desc id="d4-desc">Схема показывает путь от цели до предъявления: цель, решение ГИПа, задача или задание, версия документа, замечание, готовность, предъявление. Справа врезка «ИИ-агент помогает»: должность, навыки по стадии и разделам проекта, ответ или отчёт с источниками, трасса, проверка и утверждение человеком. Внизу подчёркнуто: предлагает ИИ — решает человек; решение и подпись остаются за человеком. Остановка решения человека: одобрить, отклонить или исправить.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 714" role="img" aria-labelledby="d4-title d4-desc">
+  <title id="d4-title">Путь решения и место ИИ-помощника: предлагает ИИ — решает человек</title>
+  <desc id="d4-desc">Схема показывает путь от цели до предъявления: цель, решение ГИПа, задача или задание, версия документа, замечание, готовность, предъявление. Справа врезка «ИИ-помощник помогает»: должность, навыки, ответ или отчёт с источниками, журнал действий, проверка и утверждение человеком. Внизу подчёркнуто: предлагает ИИ — решает человек; решение и подпись остаются за человеком. Человек проверяет и утверждает: одобрить, отклонить или исправить.</desc>
   <style>
     text{font-family:'Golos Text',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;fill:#17212F;}
     .h{font-size:26px;font-weight:700;}
@@ -11,7 +11,7 @@
     .num{fill:#2F5BEA;}
     .numt{font-size:15px;font-weight:700;fill:#FFFFFF;}
     .st{font-size:16px;font-weight:600;fill:#17212F;}
-    .ss{font-size:13px;fill:#5C6672;}
+    .ss{font-size:12.5px;fill:#5C6672;}
     .ai{fill:#FFF9EA;stroke:#F0B429;stroke-width:1.5;}
     .aih{font-size:17px;font-weight:700;fill:#6B4E0B;}
     .airow{fill:#FFFFFF;stroke:#E9D08A;stroke-width:1.2;}
@@ -20,16 +20,16 @@
     .arr{stroke:#8A93A1;stroke-width:1.8;fill:none;}
     .banner{fill:#0F1A2B;}
     .bannert{font-size:17px;font-weight:700;fill:#FFFFFF;}
-    .banner2{font-size:14px;fill:#C9D4F8;}
+    .banner2{font-size:13.5px;fill:#C9D4F8;}
   </style>
   <defs>
     <marker id="d4-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M1 1 L9 5 L1 9 Z" fill="#8A93A1"/>
     </marker>
   </defs>
-  <rect width="720" height="680" fill="#F6F6F4"/>
-  <text x="28" y="42" class="h">Путь решения и место ИИ-агента</text>
-  <text x="28" y="66" class="sub">Где в работе проекта помогает агент, а где решает человек</text>
+  <rect width="720" height="714" fill="#F6F6F4"/>
+  <text x="28" y="42" class="h">Путь решения и место ИИ-помощника</text>
+  <text x="28" y="66" class="sub">Где в работе проекта помогает помощник, а где решает человек</text>
 
   <!-- Левая колонка: путь решения -->
   <text x="28" y="104" class="sec">Путь решения</text>
@@ -76,44 +76,47 @@
   <line x1="199" y1="400" x2="199" y2="406" class="arr" marker-end="url(#d4-arr)"/>
   <line x1="199" y1="458" x2="199" y2="464" class="arr" marker-end="url(#d4-arr)"/>
 
-  <!-- Правая колонка: ИИ-агент -->
-  <text x="410" y="104" class="sec">ИИ-агент помогает</text>
-  <rect x="400" y="118" width="296" height="396" rx="14" class="ai"/>
-  <rect x="420" y="136" width="256" height="46" rx="9" class="airow"/>
-  <text x="434" y="155" class="ait">Должность</text>
-  <text x="434" y="172" class="ais">кто это: например, инженер по ПЖ</text>
+  <!-- Правая колонка: ИИ-помощник -->
+  <text x="410" y="104" class="sec">ИИ-помощник помогает</text>
+  <rect x="400" y="118" width="296" height="438" rx="14" class="ai"/>
 
-  <rect x="420" y="194" width="256" height="62" rx="9" class="airow"/>
-  <text x="434" y="213" class="ait">Навыки</text>
-  <text x="434" y="231" class="ais">подгружаются по стадии и разделам</text>
-  <text x="434" y="247" class="ais">проекта и её активным выдачам</text>
+  <rect x="420" y="132" width="256" height="64" rx="9" class="airow"/>
+  <text x="434" y="152" class="ait">Должность</text>
+  <text x="434" y="170" class="ais">кто это: например, инженер</text>
+  <text x="434" y="186" class="ais">по железнодорожным путям</text>
 
-  <rect x="420" y="268" width="256" height="62" rx="9" class="airow"/>
-  <text x="434" y="287" class="ait">Ответ или отчёт с источниками</text>
-  <text x="434" y="305" class="ais">черновик: документы, листы, цитаты;</text>
-  <text x="434" y="321" class="ais">статусы документов не меняются</text>
+  <rect x="420" y="210" width="256" height="80" rx="9" class="airow"/>
+  <text x="434" y="229" class="ait">Навыки</text>
+  <text x="434" y="246" class="ais">что умеет помощник; подбираются</text>
+  <text x="434" y="262" class="ais">по стадии и разделам проекта и</text>
+  <text x="434" y="278" class="ais">назначенным ему навыкам</text>
 
-  <rect x="420" y="342" width="256" height="62" rx="9" class="airow"/>
-  <text x="434" y="361" class="ait">Трасса</text>
-  <text x="434" y="379" class="ais">видно: что подгружено, какие шаги,</text>
-  <text x="434" y="395" class="ais">модель, время, оценка стоимости</text>
+  <rect x="420" y="304" width="256" height="68" rx="9" class="airow"/>
+  <text x="434" y="323" class="ait">Ответ или отчёт с источниками</text>
+  <text x="434" y="340" class="ais">черновик: документы, листы, цитаты;</text>
+  <text x="434" y="356" class="ais">статусы документов не меняются</text>
 
-  <rect x="420" y="416" width="256" height="82" rx="9" fill="#FFFFFF" stroke="#2F5BEA" stroke-width="1.6"/>
-  <text x="434" y="438" class="ait" style="fill:#1E3FA8">Человек проверяет и утверждает</text>
-  <text x="434" y="456" class="ais">остановка «решение человека»:</text>
-  <text x="434" y="472" class="ais">одобрить · отклонить · исправить</text>
-  <text x="434" y="488" class="ais" style="font-weight:600;fill:#1E3FA8">решение и подпись — за человеком</text>
+  <rect x="420" y="386" width="256" height="68" rx="9" class="airow"/>
+  <text x="434" y="405" class="ait">Журнал действий</text>
+  <text x="434" y="422" class="ais">видно: что подгружено, какие шаги,</text>
+  <text x="434" y="438" class="ais">модель, время, оценка стоимости</text>
 
-  <line x1="548" y1="182" x2="548" y2="192" class="arr" marker-end="url(#d4-arr)"/>
-  <line x1="548" y1="256" x2="548" y2="266" class="arr" marker-end="url(#d4-arr)"/>
-  <line x1="548" y1="330" x2="548" y2="340" class="arr" marker-end="url(#d4-arr)"/>
-  <line x1="548" y1="404" x2="548" y2="414" class="arr" marker-end="url(#d4-arr)"/>
+  <rect x="420" y="468" width="256" height="72" rx="9" fill="#FFFFFF" stroke="#2F5BEA" stroke-width="1.6"/>
+  <text x="434" y="489" class="ait" style="fill:#1E3FA8">Человек проверяет и утверждает</text>
+  <text x="434" y="506" class="ais">одобрить · отклонить · исправить</text>
+  <text x="434" y="523" class="ais" style="font-weight:600;fill:#1E3FA8">решение и подпись — за человеком</text>
+
+  <line x1="548" y1="198" x2="548" y2="208" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="548" y1="292" x2="548" y2="302" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="548" y1="374" x2="548" y2="384" class="arr" marker-end="url(#d4-arr)"/>
+  <line x1="548" y1="456" x2="548" y2="466" class="arr" marker-end="url(#d4-arr)"/>
 
   <!-- Баннер -->
-  <rect x="24" y="544" width="672" height="52" rx="12" class="banner"/>
-  <text x="360" y="568" text-anchor="middle" class="bannert">Предлагает ИИ — решает человек</text>
-  <text x="360" y="588" text-anchor="middle" class="banner2">агент только предлагает результат; подпись и утверждение остаются за человеком</text>
+  <rect x="24" y="574" width="672" height="52" rx="12" class="banner"/>
+  <text x="360" y="598" text-anchor="middle" class="bannert">Предлагает ИИ — решает человек</text>
+  <text x="360" y="618" text-anchor="middle" class="banner2">помощник только предлагает результат; подпись и утверждение — за человеком</text>
 
-  <rect x="24" y="612" width="672" height="44" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
-  <text x="360" y="639" text-anchor="middle" class="ss" style="font-size:13.5px">Пилот с 27.12.2026: навыки активированы в пилотном режиме, это не экспертная аттестация; 1223 ориентира не подтверждены.</text>
+  <rect x="24" y="640" width="672" height="54" rx="10" fill="#FFFFFF" stroke="#E4E4E0"/>
+  <text x="360" y="660" text-anchor="middle" class="ss" style="font-size:12.5px">Пилот с 27.12.2026: навыки включены в пробном режиме, без экспертной проверки;</text>
+  <text x="360" y="679" text-anchor="middle" class="ss" style="font-size:12.5px">часть справочных норм (1223 ориентира) требует проверки специалистом.</text>
 </svg>
