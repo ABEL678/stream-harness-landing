@@ -6,7 +6,7 @@
 
 | Путь | Состав |
 | --- | --- |
-| `index.html` | 95 КБ, вся страница |
+| `index.html` | ~160 КБ (162 695 байт на 27.12.2026), вся страница |
 | `robots.txt`, `sitemap.xml`, `site.webmanifest` | 0,6 / 0,3 / 0,5 КБ |
 | `og-image.png` | 33 КБ, 1200×630, превью ссылки |
 | `icons/` | 3 файла: `favicon.ico`, `icon-192.png`, `icon-512.png` |
