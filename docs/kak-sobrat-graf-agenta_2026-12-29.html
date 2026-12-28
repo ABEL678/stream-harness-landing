@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как собрать граф агента — СОД «Стрим-кад»</title>
+<meta name="description" content="Пошаговая инструкция: как создать и настроить граф ИИ-агента в СОД «Стрим-кад» — два способа создания, режимы workflow/agent/multi-agent, комбинации узлов, поля, ограничения и примеры запуска.">
+<link rel="canonical" href="https://landing.stream-cad.ru/docs/kak-sobrat-graf-agenta_2026-12-29.html">
+<style>
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{--navy:#12233f;--navy2:#1b355d;--ink:#17263b;--muted:#5d708a;--line:#d8e1ee;--soft:#f4f7fb;--gold:#c88a12;--red:#b42318;--green:#166534;--blue:#1d4ed8;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#eef2f7;color:var(--ink);}
+body{font-family:'Golos Text','Segoe UI',Arial,sans-serif;font-size:10.2pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.sheet{max-width:980px;margin:0 auto;background:#fff;padding:34px 40px 30px;}
+header.doc-head{border-bottom:3px solid var(--gold);padding-bottom:16px;margin-bottom:22px;}
+.doc-kicker{font-size:8.4pt;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px;}
+h1{font-size:29pt;line-height:1.08;letter-spacing:-.6px;color:var(--navy);margin:0 0 10px;font-weight:700;}
+.lead{font-size:11pt;color:#33475f;margin:0 0 8px;max-width:760px;}
+.doc-meta{font-size:8.4pt;color:var(--muted);margin:8px 0 0;}
+h2{font-size:18pt;line-height:1.15;color:var(--navy);margin:30px 0 12px;padding-top:6px;border-top:1px solid var(--line);font-weight:700;}
+h2:first-of-type{border-top:none;padding-top:0;}
+h3{font-size:12.5pt;line-height:1.25;color:var(--navy2);margin:20px 0 8px;font-weight:600;}
+p{margin:0 0 10px;}
+ul,ol{margin:0 0 12px 22px;padding:0;}
+li{margin:0 0 5px;}
+a{color:var(--navy2);text-decoration:underline;text-underline-offset:2px;}
+code{font-family:Consolas,'Courier New',monospace;font-size:9pt;color:var(--navy2);background:#eef3fa;padding:1px 4px;border-radius:2px;word-break:break-word;}
+pre{font-family:Consolas,'Courier New',monospace;font-size:9pt;line-height:1.45;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin:10px 0 14px;white-space:pre-wrap;word-break:break-word;}
+.note{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;margin:14px 0;font-size:9.6pt;color:#33475f;}
+.warn{background:#fff5f3;border-left:4px solid var(--red);padding:12px 14px;margin:14px 0;font-size:9.6pt;color:#5e2a25;}
+.ok{background:#f0fdf4;border-left:4px solid var(--green);padding:12px 14px;margin:14px 0;font-size:9.6pt;color:#14532d;}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 18px;}
+.toc h2{font-size:13pt;border:none;margin:0 0 6px;padding:0;}
+.toc ol{columns:2;column-gap:28px;margin:0 0 0 18px;font-size:9.6pt;}
+.toc a{text-decoration:none;}
+.toc a:hover{text-decoration:underline;}
+.table-wrap{width:100%;overflow-x:auto;margin:8px 0 16px;}
+table{width:100%;border-collapse:collapse;font-size:9.1pt;line-height:1.4;min-width:620px;}
+th{background:#eaf0f8;color:var(--navy);text-align:left;font-weight:600;padding:8px 9px;border:1px solid var(--line);}
+td{padding:8px 9px;border:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#fafcff;}
+.figure{margin:12px 0 18px;border:1px solid #cfdae8;border-radius:6px;background:#f7f9fc;padding:12px 12px 8px;}
+.figure svg{display:block;width:100%;height:auto;}
+.figure figcaption{font-size:8.7pt;line-height:1.4;color:var(--muted);padding-top:8px;}
+.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fig-grid .figure{margin:0;}
+.small{font-size:8.8pt;color:var(--muted);}
+.steps{counter-reset:step;list-style:none;margin-left:0;}
+.steps li{counter-increment:step;position:relative;padding-left:34px;margin-bottom:9px;}
+.steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:9pt;display:flex;align-items:center;justify-content:center;font-weight:600;}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;background:#eef3fa;color:var(--navy2);font-size:8.4pt;font-weight:600;}
+.doc-footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;font-size:8.8pt;color:var(--muted);}
+.doc-footer a{margin-right:10px;}
+@media (max-width:760px){
+  .sheet{padding:22px 16px 24px;}
+  h1{font-size:23pt;}
+  h2{font-size:16pt;}
+  .toc ol{columns:1;}
+  .fig-grid{grid-template-columns:1fr;}
+  table{min-width:560px;font-size:8.8pt;}
+}
+@media print{
+  html,body{background:#fff;}
+  .sheet{max-width:none;margin:0;padding:0;}
+  @page{size:A4;margin:16mm 14mm 15mm;}
+  h2{page-break-after:avoid;}
+  table{page-break-inside:auto;}
+  tr{page-break-inside:avoid;}
+  .figure{page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="doc-head">
+  <div class="doc-kicker">Stream-CAD · ИИ-агенты · конструктор графов</div>
+  <h1>Как собрать граф агента<br>в СОД «Стрим-кад»</h1>
+  <p class="lead">Короткая инструкция для того, кто впервые открыл конструктор: что выбрать, чем отличаются режимы, какие комбинации узлов дают какой результат и что делать при ошибке.</p>
+  <p class="doc-meta">Версия 1.0 · 29 декабря 2026 · пилотная активация (не экспертная аттестация) · сверено с кодом СОД «Стрим-кад»</p>
+</header>
+
+<nav class="toc" aria-label="Содержание">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#create">Два способа создать граф</a></li>
+    <li><a href="#modes">Режимы графа</a></li>
+    <li><a href="#combos">Узлы и комбинации</a></li>
+    <li><a href="#fields">Что писать в поля</a></li>
+    <li><a href="#limits">Ограничения и ошибки</a></li>
+    <li><a href="#examples">Примеры «собери и запусти»</a></li>
+    <li><a href="#after">Что делать после запуска</a></li>
+  </ol>
+</nav>
+
+<p><b>Что такое граф.</b> Граф — это схема работы агента: шаги-«узлы» и стрелки-связи между ними. Узел <code>LLM</code> — это шаг с запросом к нейросети (модели ИИ); узел <code>tool</code> — вызов инструмента; узел <code>human-in-the-loop</code> (HITL) — пауза и ожидание решения человека.</p>
+
+<h2 id="create">1. Два способа создать граф</h2>
+<p>Откройте раздел «ИИ-агенты» → «Графы агентов» (<code>/agent-builder/graphs/</code>). На странице есть блок «Какой вариант выбрать?» и кнопки создания.</p>
+<div class="fig-grid">
+  <div class="note">
+    <p><b>Из шаблона.</b> Выберите шаблон в списке и нажмите «Создать из шаблона».</p>
+    <ul>
+      <li><b>3 встроенных шаблона:</b> «Чат-бот поддержки», «RAG-агент», «Подтверждение человеком».</li>
+      <li><b>24 шаблона должностей</b> «Агент должности: …» — их id начинается с <code>institute:</code>.</li>
+    </ul>
+    <p class="small">Шаблон должности автоматически привязывается к должности и имеет вид <code>start → LLM → end</code> — без инструментов, guardrail (ограждения-проверки) и HITL. Запускают его с карточки должности с выбором проекта.</p>
+  </div>
+  <div class="note">
+    <p><b>Пустой граф.</b> Нажмите «Создать граф» — откроется редактор с узлами <code>start → end</code>.</p>
+    <ul>
+      <li>Добавляйте узлы из палитры и соединяйте стрелками.</li>
+      <li>Справа в инспекторе задавайте лимиты и параметры узлов.</li>
+      <li>Поле «Сохранить» создаёт <b>новую версию графа</b>; старые версии остаются доступны.</li>
+    </ul>
+  </div>
+</div>
+<p>Ошибки валидации показываются в редакторе <b>до сохранения</b> и блокируют сохранение и запуск. Несохранённый черновик хранится локально в браузере — при открытии его можно «Восстановить» или «Отбросить».</p>
+
+<h2 id="modes">2. Режимы графа</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Режим</th><th>Что делает</th><th>Когда выбирать</th><th>Что получится</th></tr></thead>
+  <tbody>
+    <tr><td><b>workflow</b></td><td>Идёт по нарисованным связям. LLM отвечает один раз в своём узле.</td><td>Нужен предсказуемый порядок шагов</td><td>Ответ по промпту, фиксированный вызов инструмента, ветка router</td></tr>
+    <tr><td><b>agent</b></td><td>Нейросеть сама выбирает: вызвать инструмент или завершить. Цикл ограничен <code>max_steps</code>.</td><td>Нужно, чтобы агент сам искал данные и решал, что вызвать</td><td>Агент с инструментами; при превышении шагов — <code>budget_exceeded</code></td></tr>
+    <tr><td><b>multi-agent</b></td><td>То же плюс передача работы другому LLM-агенту через <code>handoffs</code>. Ограничено <code>max_handoffs</code>.</td><td>Несколько ролей: исследователь → писатель → проверяющий</td><td>Передача по объявленному порту; необъявленная — <code>invalid_handoff</code></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="warn"><b>Режим не добавляет инструменты сам.</b> В <code>agent</code> нужно указать <code>tools</code> у LLM-узла; в <code>multi-agent</code> — объявить <code>handoffs</code> с целями и портами. Если инструмента нет в списке узла или в allowlist должности, вызов будет заблокирован.</div>
+
+<figure class="figure">
+  <svg viewBox="0 0 760 360" role="img" aria-labelledby="decider-title decider-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="decider-title">Схема выбора режима и узлов графа агента</title>
+    <desc id="decider-desc">Если нужен один ответ без инструментов — workflow и LLM. Если модель сама выбирает инструмент — режим agent и tools. Если нужен строго заданный вызов инструмента — workflow и tool-узел. Если несколько агентов с передачей работы — multi-agent и handoffs. Для ветвления — router, для подтверждения человека — human-in-the-loop, для проверки — guardrail.</desc>
+    <rect x="1" y="1" width="758" height="358" rx="10" fill="#ffffff" stroke="#cfdae8"/>
+    <text x="24" y="30" font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#12233f">Схема-решалка: что вам нужно?</text>
+    <g font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="13.5" fill="#17263b">
+      <rect x="24" y="52" width="345" height="66" rx="8" fill="#f4f7fb" stroke="#d8e1ee"/>
+      <text x="40" y="79" font-weight="600">Нужен один ответ без инструментов?</text>
+      <text x="40" y="101" fill="#1b355d">→ workflow + LLM</text>
+
+      <rect x="391" y="52" width="345" height="66" rx="8" fill="#f4f7fb" stroke="#d8e1ee"/>
+      <text x="407" y="79" font-weight="600">Нужно, чтобы модель сама выбирала инструмент?</text>
+      <text x="407" y="101" fill="#1b355d">→ agent + tools</text>
+
+      <rect x="24" y="132" width="345" height="66" rx="8" fill="#f4f7fb" stroke="#d8e1ee"/>
+      <text x="40" y="159" font-weight="600">Нужен строго заданный вызов инструмента?</text>
+      <text x="40" y="181" fill="#1b355d">→ workflow + tool-узел</text>
+
+      <rect x="391" y="132" width="345" height="66" rx="8" fill="#f4f7fb" stroke="#d8e1ee"/>
+      <text x="407" y="159" font-weight="600">Нужно несколько агентов с передачей работы?</text>
+      <text x="407" y="181" fill="#1b355d">→ multi-agent + handoffs</text>
+
+      <rect x="24" y="212" width="224" height="60" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="40" y="238" font-weight="600">Нужно ветвление?</text>
+      <text x="40" y="259" fill="#1d4ed8">→ router</text>
+
+      <rect x="268" y="212" width="224" height="60" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+      <text x="284" y="238" font-weight="600">Нужно подтверждение человека?</text>
+      <text x="284" y="259" fill="#92400e">→ human-in-the-loop</text>
+
+      <rect x="512" y="212" width="224" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="528" y="238" font-weight="600">Нужно проверять вход / выход?</text>
+      <text x="528" y="259" fill="#991b1b">→ guardrail</text>
+    </g>
+    <text x="24" y="304" font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#5d708a">Правила: start → … → end; для цикла нужен max_steps или stop_rule; для опасного инструмента — guardrail или HITL.</text>
+    <text x="24" y="328" font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="12.5" fill="#5d708a">Режим задаётся графом или шаблоном; инструменты и порты перечисляются явно в полях узлов.</text>
+  </svg>
+  <figcaption>Схема выбора режима и узлов. Используйте её как быстрый чек-лист перед сборкой графа.</figcaption>
+</figure>
+
+<h2 id="combos">3. Узлы и комбинации: что собрал → что произойдёт → что проверить</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Что собрал</th><th>Что произойдёт</th><th>Что проверить</th></tr></thead>
+  <tbody>
+    <tr><td><code>start → LLM → end</code></td><td>Один ответ модели, без инструментов</td><td>Заполнены <code>prompt</code> и лимиты</td></tr>
+    <tr><td><code>start → LLM → router → две ветки → end</code></td><td>Выбор ветки по условию; если ни одно не подошло — <code>no_matching_edge</code></td><td>Нужна ветка <code>default</code> (условие <code>true</code>)</td></tr>
+    <tr><td><code>start → LLM → tool → LLM → end</code></td><td>Инструмент вызывается строго в этом месте</td><td>Инструмент в allowlist должности, иначе <code>tool_not_allowed</code></td></tr>
+    <tr><td><code>start → guardrail → tool → end</code></td><td>Проверка перед инструментом</td><td>Опасный инструмент без guardrail/HITL не сохранится: <code>missing_guardrail</code></td></tr>
+    <tr><td><code>start → LLM → human-in-the-loop → end</code></td><td>Запуск встаёт на паузу; человек выбирает «Одобрить», «Отклонить», «Отредактировать»</td><td>Отказ — <code>human_rejected</code>, таймаут — <code>human_timeout</code></td></tr>
+    <tr><td><code>memory</code></td><td>Читает/пишет/дописывает данные в память запуска (<code>read</code>/<code>write</code>/<code>append</code>)</td><td>Это не замена проектной базе; задайте <code>key</code> и операцию</td></tr>
+    <tr><td>Цикл в графе</td><td>Повтор шагов до ограничителя</td><td>Нужны <code>max_steps</code> или <code>stop_rule</code>, иначе <code>unbounded_cycle</code></td></tr>
+    <tr><td>Режим <code>agent</code> + <code>tools</code> у LLM</td><td>Модель сама выбирает инструмент или завершение</td><td>Список инструментов разрешён; лимит <code>max_steps</code></td></tr>
+    <tr><td>Режим <code>multi-agent</code> + <code>handoffs</code></td><td>Передача работы только по объявленному порту</td><td>Иначе <code>invalid_handoff</code>; превышение — <code>budget_exceeded</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Четыре типовые схемы</h3>
+<div class="fig-grid">
+  <figure class="figure">
+    <svg viewBox="0 0 340 120" role="img" aria-label="Схема start → LLM → end: простой ответ модели без инструментов" xmlns="http://www.w3.org/2000/svg">
+      <title>start → LLM → end</title>
+      <rect x="1" y="1" width="338" height="118" rx="8" fill="#fff" stroke="#cfdae8"/>
+      <g font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="14" y="38" width="74" height="42" rx="8" fill="#ecfdf5" stroke="#16a34a"/><text x="51" y="64" fill="#166534" font-weight="600">start</text>
+        <rect x="132" y="38" width="76" height="42" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="170" y="64" fill="#1d4ed8" font-weight="600">LLM</text>
+        <rect x="252" y="38" width="74" height="42" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="289" y="64" fill="#334155" font-weight="600">end</text>
+        <path d="M88 59 H130" stroke="#5d708a" stroke-width="2" marker-end="url(#arr1)"/>
+        <path d="M208 59 H250" stroke="#5d708a" stroke-width="2" marker-end="url(#arr1)"/>
+      </g>
+      <text x="170" y="103" font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#5d708a">один ответ по промпту, без инструментов</text>
+      <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#5d708a"/></marker></defs>
+    </svg>
+    <figcaption>Простой ответ: заполните <code>prompt</code> и лимиты.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <svg viewBox="0 0 340 120" role="img" aria-label="Схема LLM → tool → LLM: модель вызывает инструмент и получает наблюдение" xmlns="http://www.w3.org/2000/svg">
+      <title>LLM → tool → LLM</title>
+      <rect x="1" y="1" width="338" height="118" rx="8" fill="#fff" stroke="#cfdae8"/>
+      <g font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="14" y="38" width="76" height="42" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="52" y="64" fill="#1d4ed8" font-weight="600">LLM</text>
+        <rect x="132" y="38" width="76" height="42" rx="8" fill="#fff7ed" stroke="#d97706"/><text x="170" y="64" fill="#92400e" font-weight="600">tool</text>
+        <rect x="250" y="38" width="76" height="42" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="288" y="64" fill="#1d4ed8" font-weight="600">LLM</text>
+        <path d="M90 59 H130" stroke="#5d708a" stroke-width="2" marker-end="url(#arr2)"/>
+        <path d="M208 59 H248" stroke="#5d708a" stroke-width="2" marker-end="url(#arr2)"/>
+      </g>
+      <text x="170" y="103" font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#5d708a">инструмент строго в этом месте; имя — в allowlist</text>
+      <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#5d708a"/></marker></defs>
+    </svg>
+    <figcaption>Фиксированный вызов инструмента в <code>workflow</code>; в <code>agent</code> модель сама решает, когда его вызвать.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <svg viewBox="0 0 340 120" role="img" aria-label="Схема LLM → human-in-the-loop → end: запуск останавливается и ждёт решения человека" xmlns="http://www.w3.org/2000/svg">
+      <title>LLM → human-in-the-loop → end</title>
+      <rect x="1" y="1" width="338" height="118" rx="8" fill="#fff" stroke="#cfdae8"/>
+      <g font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">
+        <rect x="10" y="34" width="60" height="46" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="40" y="62" fill="#1d4ed8" font-weight="600">LLM</text>
+        <rect x="96" y="34" width="124" height="46" rx="8" fill="#fffbeb" stroke="#d97706"/><text x="158" y="54" fill="#92400e" font-weight="600">human-in-the-loop</text><text x="158" y="70" fill="#92400e" font-size="10">пауза и решение</text>
+        <rect x="246" y="34" width="62" height="46" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="277" y="62" fill="#334155" font-weight="600">end</text>
+        <path d="M70 57 H94" stroke="#5d708a" stroke-width="2" marker-end="url(#arr3)"/>
+        <path d="M220 57 H244" stroke="#5d708a" stroke-width="2" marker-end="url(#arr3)"/>
+      </g>
+      <text x="170" y="103" font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#5d708a">approve / reject / edit; отказ — human_rejected</text>
+      <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#5d708a"/></marker></defs>
+    </svg>
+    <figcaption>Человек подтверждает действие: одобрить, отклонить или отредактировать данные.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <svg viewBox="0 0 340 120" role="img" aria-label="Схема multi-agent handoff: первый LLM-агент передаёт работу второму через объявленный порт" xmlns="http://www.w3.org/2000/svg">
+      <title>multi-agent handoff</title>
+      <rect x="1" y="1" width="338" height="118" rx="8" fill="#fff" stroke="#cfdae8"/>
+      <g font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle">
+        <rect x="14" y="30" width="112" height="50" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="70" y="52" fill="#1d4ed8" font-weight="600">LLM-исследователь</text><text x="70" y="69" fill="#1d4ed8" font-size="10">handoffs: порт to_writer</text>
+        <rect x="214" y="30" width="112" height="50" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="270" y="52" fill="#1d4ed8" font-weight="600">LLM-писатель</text><text x="270" y="69" fill="#1d4ed8" font-size="10">принимает работу</text>
+        <path d="M126 55 H212" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr4)"/>
+      </g>
+      <text x="170" y="103" font-family="Golos Text, Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#5d708a">передача только по объявленному порту; иначе invalid_handoff</text>
+      <defs><marker id="arr4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#7c3aed"/></marker></defs>
+    </svg>
+    <figcaption>Несколько ролей в режиме <code>multi-agent</code>; лимит передач — <code>max_handoffs</code>.</figcaption>
+  </figure>
+</div>
+
+<h2 id="fields">4. Что писать в поля</h2>
+<ul>
+  <li><b>LLM-узел:</b> <code>prompt</code> — что нейросеть должна сделать; <code>system_prompt</code> — роль и ограничения; <code>tools</code> — список имён инструментов, которыми она может пользоваться; <code>max_steps</code> — сколько шагов она может сделать; <code>handoffs</code> — кому и через какой порт можно передать работу (только для <code>multi-agent</code>).</li>
+  <li><b>tool-узел:</b> <code>tool_name</code> — имя инструмента; <code>input_schema</code> — какие входные данные он ждёт (JSON-схема); <code>dangerous</code> / <code>requires_approval</code> — нужен ли guardrail или HITL перед вызовом.</li>
+  <li><b>router:</b> условия на исходящих рёбрах (поле «Условие» у связи); ветка по умолчанию задаётся условием <code>true</code> / <code>default</code>.</li>
+  <li><b>guardrail:</b> правило (<code>rule</code> или список <code>rules</code>), стадия (<code>input</code> / <code>output</code> / <code>tool</code>) и действие (<code>block</code> / <code>mask</code>). Примеры правил: <code>injection_defense</code>, <code>max_length</code>, <code>forbidden_patterns</code>.</li>
+  <li><b>human-in-the-loop:</b> <code>message</code> — что показать человеку; <code>options</code> — варианты решения (<code>approve</code>, <code>reject</code>, <code>edit</code>); <code>approval_timeout_ms</code> — таймаут ожидания.</li>
+  <li><b>memory:</b> <code>key</code> — ключ памяти; <code>operation</code> — <code>read</code> (чтение), <code>write</code> (запись) или <code>append</code> (дописывание).</li>
+  <li><b>limits:</b> <code>max_steps</code>, <code>max_tokens</code>, <code>timeout_ms</code>, <code>retries</code>, <code>max_handoffs</code>, <code>max_cost</code>, <code>stop_rule</code>.</li>
+</ul>
+<div class="note"><b>Подсказки в редакторе.</b> В инспекторе у полей есть краткие пояснения и примеры; в палитре узлов — «Что делает этот узел»; в блоке «Шпаргалка: режимы и комбинации» — те же таблицы и схема выбора.</div>
+
+<h2 id="limits">5. Ограничения и ошибки</h2>
+<ul>
+  <li><b>Модель — одна на компанию</b> в <code>/ai/settings/</code>; модель в LLM-узле и поля «Основная/резервная модель» должности не применяются; автоматического переключения на резервную модель нет.</li>
+  <li><b>Лимиты шаблона должности:</b> <code>max_steps=20</code>, <code>max_tokens=20 000</code> (а не 100 000), <code>timeout_ms=60 000</code>, <code>retries=1</code>. У графа по умолчанию <code>max_tokens=100 000</code>, но фактический потолок шаблона должности — 20 000.</li>
+  <li><code>max_steps</code>/<code>max_tokens</code> берутся из графа; <code>timeout_ms</code>/<code>max_cost</code> — более строгий из графа и должности; <code>parallel_tasks</code> в пилоте не применяется (исполнение однопоточное).</li>
+  <li><b>Инструменты:</b> <code>search_project_documents</code> и <code>calculator</code>; <code>http_request</code> и <code>mcp-*</code> должностям сейчас не выдаются. Инструмент должен быть в allowlist должности.</li>
+  <li><b>Запуск агента должности</b> возможен только при активной аттестованной выдаче навыка и привязанном графе; иначе <code>no_available_skills</code> / <code>graph_not_bound</code>.</li>
+  <li><b>Агент только предлагает результат:</b> не меняет статусы документов, не подписывает и не выпускает документацию; решение остаётся за человеком.</li>
+  <li><code>cost_unknown</code> — в контуре координатора при заданном лимите и неизвестном тарифе; в рантайме графов <code>max_cost</code> считается только по известной стоимости.</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Ошибка</th><th>Что случилось</th><th>Что сделать</th></tr></thead>
+  <tbody>
+    <tr><td><code>missing_guardrail</code></td><td>Опасный инструмент доступен от старта без проверки</td><td>Поставьте перед ним узел <code>guardrail</code> или <code>human-in-the-loop</code></td></tr>
+    <tr><td><code>tool_not_allowed</code></td><td>Инструмент не разрешён должности или узлу</td><td>Укажите только инструменты из allowlist; в режиме <code>agent</code> проверьте <code>tools</code> у LLM-узла</td></tr>
+    <tr><td><code>invalid_handoff</code></td><td>Передача работы не объявлена или ведёт на несуществующий узел</td><td>Добавьте получателя и порт в <code>handoffs</code>; проверьте id узла-получателя</td></tr>
+    <tr><td><code>no_matching_edge</code></td><td>Ни одно условие ветвления не подошло</td><td>Добавьте ветку по умолчанию с условием <code>true</code></td></tr>
+    <tr><td><code>unbounded_cycle</code></td><td>В графе есть цикл без ограничителя</td><td>Задайте <code>max_steps</code> или <code>stop_rule</code> у одного из узлов цикла</td></tr>
+    <tr><td><code>budget_exceeded</code></td><td>Достигнут лимит шагов, токенов, времени, стоимости или передач</td><td>Увеличьте лимит в графе или сократите задачу</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="examples">6. Примеры «собери и запусти»</h2>
+<h3>1. Простой ответ</h3>
+<p>Соберите <code>start → LLM → end</code>; в LLM-узле укажите <code>prompt</code>: «Ответь на вопрос по проекту: {{ query }}» и сохраните версию. Запустите с входом <code>{"query": "Какие разделы есть в проекте?"}</code>.</p>
+<h3>2. Поиск по документам</h3>
+<p>Режим <code>agent</code>; у LLM-узла <code>tools: ["search_project_documents"]</code>, <code>max_steps: 8</code>; промпт: «Найди ответ в документах проекта и укажи документ и лист». Запустите с <code>{"query": "Найди требования к огнестойкости"}</code>.</p>
+<h3>3. Проверка человеком</h3>
+<p>Соберите <code>start → LLM → human-in-the-loop → end</code>; в HITL укажите <code>message</code> («Подтвердите отправку ответа клиенту»), <code>options</code> (<code>approve</code>, <code>reject</code>, <code>edit</code>) и при необходимости <code>approval_timeout_ms</code>. На паузе примите «Одобрить», «Отклонить» или «Отредактировать»; отказ даст <code>human_rejected</code>, таймаут — <code>human_timeout</code>.</p>
+<h3>4. Ветвление</h3>
+<p>Соберите <code>start → LLM → router</code> с двумя ветками и веткой по умолчанию (условие <code>true</code>). Если ни одно условие не подошло, запуск завершится <code>no_matching_edge</code>.</p>
+<h3>5. Multi-agent</h3>
+<p>Режим <code>multi-agent</code>, два LLM-узла; у первого объявите <code>handoffs</code> на второй с портом. Передача на необъявленный порт или несуществующий узел даст <code>invalid_handoff</code>; превышение <code>max_handoffs</code> — <code>budget_exceeded</code>.</p>
+
+<h2 id="after">7. Что делать после запуска</h2>
+<ol class="steps">
+  <li><b>Статус.</b> Откройте «Запуски» (<code>/agent-builder/runs/</code>) — видно статус, время, токены и ошибку.</li>
+  <li><b>Трасса.</b> Нажмите на запуск — события, шаги, подсветка узлов; для агентов должностей — <code>/institute/observability/position-runs/</code> и трасса «должность → навык → инструмент».</li>
+  <li><b>HITL.</b> Если запуск на паузе, примите решение: «Одобрить», «Отклонить» или «Отредактировать» (JSON в поле «Данные»). Отказ — <code>human_rejected</code>, таймаут — <code>human_timeout</code>.</li>
+  <li><b>Решение человека.</b> Агент готовит черновик и след; проверка, подпись и статусы документов остаются за человеком.</li>
+</ol>
+
+<footer class="doc-footer">
+  <p><b>Полезные ссылки:</b>
+    <a href="ai-agents-sod-user-guide_2026-12-27.html">«ИИ-агенты СОД: руководство пользователя»</a>
+    <a href="ai-institute-sod-admin-guide_2026-12-27.html">«ИИ-Институт СОД: администрирование»</a>
+    <a href="api-agent-builder-reference_2026-12-27.html">«API ИИ-агентов: справочник интегратора»</a>
+    <a href="https://stream-cad.ru/help/ai-agents/">Справка в СОД: «Как создать агента?»</a>
+  </p>
+  <p>Версия 1.0 · 29 декабря 2026 · Stream-CAD. Пилотная активация, не экспертная аттестация. Сведения сверены с кодом СОД «Стрим-кад».</p>
+</footer>
+</div>
+</body>
+</html>
