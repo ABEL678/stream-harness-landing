@@ -6,12 +6,12 @@
 
 | Путь | Состав |
 | --- | --- |
-| `index.html` | ~205 КБ (205 070 байт на 28.12.2026), вся страница |
+| `index.html` | ~207 КБ (207 509 байт на 28.12.2026), вся страница |
 | `robots.txt`, `sitemap.xml`, `site.webmanifest` | 0,6 / 0,3 / 0,5 КБ |
 | `og-image.png` | 33 КБ, 1200×630, превью ссылки |
 | `icons/` | 3 файла: `favicon.ico`, `icon-192.png`, `icon-512.png` |
 | `screenshots/` | 32 файла (20 PNG 1600×900, 12 WebP, `print-form.png`) |
-| `docs/` | 7 PDF, ~13,9 МБ: `stream-cad-presentation`, `gip-assistant-presentation`, `stream-cad-user-guide` (42 стр., 3 288 961 Б / 3,3 МБ, 28.12.2026), `stream-harness-philosophy` (4 стр., 290 277 Б / 0,3 МБ, 27.12.2026; исходник — `проект/материалы/stream-harness-philosophy_2026-12-27.html`, не копируется), `ai-agents-sod-user-guide_2026-12-27` (14 стр., v1.1), `ai-institute-sod-admin-guide_2026-12-27` (20 стр., v1.1), `api-agent-builder-reference_2026-12-27` (34 стр., v1.1); 3 HTML-руководства (`ai-agents-sod-user-guide_2026-12-27.html`, `ai-institute-sod-admin-guide_2026-12-27.html`, `api-agent-builder-reference_2026-12-27.html`); `docs/api/` — 3 YAML OpenAPI 3.1 (`sod-k7-agent-builder-openapi.yaml`, `gip-agent-gateway-tools-openapi.yaml`, `gip-bff-agent-builder-openapi.yaml`); `docs/diagrams/` — 8 SVG-схем (`d1-complex-map.svg`, `d1-complex-map-mobile.svg`, `d2-sod-architecture.svg`, `d2-sod-architecture-mobile.svg`, `d3-gip-architecture.svg`, `d3-gip-architecture-mobile.svg`, `d4-decision-path.svg`, `d4-decision-path-mobile.svg`; обновлены 27–28.12.2026); `fonts/` (2 woff2) |
+| `docs/` | 7 PDF, ~17,4 МБ: `stream-cad-presentation`, `gip-assistant-presentation`, `stream-cad-user-guide` (42 стр., 3 288 961 Б / 3,3 МБ, 28.12.2026), `stream-harness-philosophy` (4 стр., 290 277 Б / 0,3 МБ, 27.12.2026; исходник — `проект/материалы/stream-harness-philosophy_2026-12-27.html`, не копируется), `ai-agents-sod-user-guide_2026-12-27` (14 стр., 821 089 Б / 0,8 МБ, v1.2), `ai-institute-sod-admin-guide_2026-12-27` (24 стр., 1 093 690 Б / 1,1 МБ, v1.2), `api-agent-builder-reference_2026-12-27` (34 стр., 1 847 026 Б / 1,8 МБ, v1.2); 3 HTML-руководства (`ai-agents-sod-user-guide_2026-12-27.html`, `ai-institute-sod-admin-guide_2026-12-27.html`, `api-agent-builder-reference_2026-12-27.html`); `docs/api/` — 3 YAML OpenAPI 3.1 (`sod-k7-agent-builder-openapi.yaml`, `gip-agent-gateway-tools-openapi.yaml`, `gip-bff-agent-builder-openapi.yaml`); `docs/diagrams/` — 8 SVG-схем (`d1-complex-map.svg`, `d1-complex-map-mobile.svg`, `d2-sod-architecture.svg`, `d2-sod-architecture-mobile.svg`, `d3-gip-architecture.svg`, `d3-gip-architecture-mobile.svg`, `d4-decision-path.svg`, `d4-decision-path-mobile.svg`; обновлены 27–28.12.2026); `fonts/` (2 woff2) |
 
 ## Не копировать
 
