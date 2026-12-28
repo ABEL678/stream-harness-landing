@@ -1,6 +1,6 @@
 name: deploy
 
-# Деплой статики лендинга на свой сервер (217.28.221.254).
+# Деплой статики лендинга на свой сервер (адрес задаётся секретом SSH_HOST).
 # Триггеры: push в main и ручной запуск (workflow_dispatch).
 # Схема: rsync в новый каталог релиза /var/www/releases/stream-harness-landing-<sha>,
 # затем атомарная подмена симлинка /var/www/stream-harness-landing и ротация (последние 5).
@@ -45,14 +45,14 @@ jobs:
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
           SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_HOST: ${{ secrets.SSH_HOST || '217.28.221.254' }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
           SSH_HOSTS: ${{ secrets.SSH_HOSTS }}
         run: |
           set -euo pipefail
 
           missing=""
-          for name in SSH_KEY SSH_USER; do
+          for name in SSH_KEY SSH_USER SSH_HOST; do
             if [ -z "${!name:-}" ]; then missing="$missing $name"; fi
           done
           if [ -n "$missing" ]; then
@@ -100,7 +100,7 @@ jobs:
           # Каталоги релизов создаёт владелец публикации (даёт доступ nginx на чтение).
           ssh landing-deploy "mkdir -p '$RELEASES_DIR'"
 
-          # Публикуется только белый список: страница, статика, 4 PDF из docs/ (на них есть ссылки в index.html).
+          # Публикуется только белый список: страница, статика и документы из docs/ (PDF, HTML-руководства, OpenAPI, схемы, шрифты).
           # Всё служебное (.git, .github, .work, .dsh, .expert-routing, node_modules, исходники, отчёты)
           # в список не входит и дополнительно отсекается --exclude.
           # --delete чистит каталог релиза при повторной выкладке того же sha;

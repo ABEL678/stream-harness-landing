@@ -1,12 +1,12 @@
 # Деплой лендинга: GitHub Actions → свой сервер
 
-Автоматическая выкладка статики лендинга на сервер **217.28.221.254** по push в `main`
+Автоматическая выкладка статики лендинга на сервер (**`<SERVER_HOST>`**, `${DEPLOY_ROOT}`, `${RELEASES_DIR}`, `${LINK_PATH}`, `${NGINX_SITE_CONF}` — параметры вашей инфраструктуры; реальные значения в публичный репозиторий не записываются) по push в `main`
 (и вручную через `workflow_dispatch`). Workflow: [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml).
 
-Целевой каталог: `/var/www/stream-harness-landing` — **симлинк** на каталог релиза
-`/var/www/releases/stream-harness-landing-<sha>`, который отдаёт nginx.
+Целевой каталог: `${LINK_PATH}` — **симлинк** на каталог релиза
+`${RELEASES_DIR}/stream-harness-landing-<sha>`, который отдаёт nginx.
 Сервер одновременно обслуживает SOD-project: его конфиги и сервисы этот деплой не затрагивает —
-работает только в `/var/www/releases/` и на симлинке `/var/www/stream-harness-landing`.
+работает только в `${RELEASES_DIR}/` и на симлинке `${LINK_PATH}`.
 
 ## ✅ Релизный гейт L-04 — СНЯТ (статус: ЗАКРЫТ, 24.12.2026)
 
@@ -14,7 +14,7 @@
 
 **Что сделано в ветке.** Ранее решения были внесены в двух ветках от `aef897f` и слиты в `docs/mpi-landing` без конфликтов: `e25eb5d` — merge `docs/mpi-landing-p0-page` (коммит `d25c1be`; `README.md`, `index.html`), `1620efe` — merge `docs/mpi-landing-p0-spec` (коммит `7aa5cbb`; `ТЗ_Лендинг_пересмотр_концепции_ред6.md` и `.docx`); затем `0ed80d0` — обновление релизного гейта по решениям 24.12.2026. Исходные ветки не переписывались, `main` и другие worktree не изменялись. Коммит снятия формы — `docs(landing): remove public form and close L-02 gate via option B` (HEAD `docs/mpi-landing`; изменены `index.html`, `README.md`, `deploy/README.md`); предыдущий HEAD `0ed80d03402febe466b60b09b86483234644bcdc` сохраняет черновик формы в истории.
 
-**Почему `main` = автопубликация.** Начало этого файла (строка 3): «Автоматическая выкладка статики лендинга на сервер **217.28.221.254** по push в `main` (и вручную через `workflow_dispatch`)». Конфиг [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml): `on: push: branches: [main]` и `workflow_dispatch`. Поэтому любое слияние `docs/mpi-landing` в `main` (или push в `main`) публикует черновик на `landing.stream-cad.ru`. Белый список публикации включает `index.html`; сам `deploy/README.md` и `_analysis` на сервер не попадают (см. «Что публикуется»).
+**Почему `main` = автопубликация.** Начало этого файла (строка 3): «Автоматическая выкладка статики лендинга на сервер **<SERVER_HOST>** по push в `main` (и вручную через `workflow_dispatch`)». Конфиг [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml): `on: push: branches: [main]` и `workflow_dispatch`. Поэтому любое слияние `docs/mpi-landing` в `main` (или push в `main`) публикует черновик на `landing.stream-cad.ru`. Белый список публикации включает `index.html`; сам `deploy/README.md` и `_analysis` на сервер не попадают (см. «Что публикуется»).
 
 **Порядок снятия гейта (выполнено 24.12.2026):**
 
@@ -69,10 +69,13 @@
 
 Решения по спорным путям:
 
-- **`docs/` — публикуется.** В `index.html` есть ссылки на все 4 PDF из `docs/`
+- **`docs/` — публикуется.** В `index.html` есть ссылки на все 7 PDF из `docs/`
   (`stream-cad-presentation.pdf`, `gip-assistant-presentation.pdf`, `stream-cad-user-guide.pdf`,
-  `stream-harness-philosophy.pdf`). Их убирать нельзя: кнопки «презентация»/«руководство» на странице
-  перестанут работать. Суммарно ~9,6 МБ; PDF уже сжаты, gzip для них в nginx не нужен.
+  `stream-harness-philosophy.pdf`, `ai-agents-sod-user-guide_2026-12-27.pdf`,
+  `ai-institute-sod-admin-guide_2026-12-27.pdf`, `api-agent-builder-reference_2026-12-27.pdf`),
+  а также на 3 HTML-руководства, 3 YAML OpenAPI, 8 SVG-схем и 2 шрифта. Их убирать нельзя:
+  кнопки «презентация»/«руководство» и API-документация на странице перестанут работать.
+  PDF уже сжаты, gzip для них в nginx не нужен.
 - **`screenshots/` — публикуется целиком.** Страница ссылается на `.webp`-версии и `print-form.png`;
   лежащие рядом `.png`-дубли не используются страницей, но занимают ~1 МБ и оставлены, чтобы не
   ломать будущие правки страницы и `scripts/check_links.py` (он сверяет ссылки по репозиторию).
@@ -89,8 +92,8 @@ Settings → Secrets and variables → Actions → **New repository secret**. Т
 
 | Секрет | Обязателен | Что положить |
 | --- | --- | --- |
-| `SSH_HOST` | нет | IP сервера: `217.28.221.254`. Если не задан — workflow берёт этот же IP по умолчанию |
-| `SSH_USER` | **да** | пользователь деплоя (SSH-вход по ключу, право писать в `/var/www/releases`) |
+| `SSH_HOST` | **да** | адрес сервера (`<SERVER_HOST>`), задаётся владельцем в секретах |
+| `SSH_USER` | **да** | пользователь деплоя (SSH-вход по ключу, право писать в `${RELEASES_DIR}`) |
 | `SSH_KEY` | **да** | приватный SSH-ключ целиком, вместе со строками `-----BEGIN/END OPENSSH PRIVATE KEY-----` |
 | `SSH_HOSTS` | нет (настоятельно рекомендуется) | содержимое `known_hosts`: строки ключей сервера. Без него workflow делает `ssh-keyscan` без проверки и печатает предупреждение |
 | `SSH_PORT` | нет | порт SSH, по умолчанию `22` |
@@ -103,8 +106,8 @@ ssh-keygen -t ed25519 -C github-landing-deploy -f landing_deploy -N ""
 # публичную часть — в authorized_keys пользователя деплоя на сервере:
 cat landing_deploy.pub >> ~deploy/.ssh/authorized_keys
 # секрет SSH_KEY — содержимое landing_deploy (весь файл)
-# секрет SSH_HOSTS — ключи сервера:
-ssh-keyscan -p 22 217.28.221.254
+# секрет SSH_HOSTS — ключи сервера (подставьте адрес из SSH_HOST):
+ssh-keyscan -p 22 "$SSH_HOST"
 ```
 
 Значений в репозитории нет и быть не должно: workflow читает только `secrets.*`.
@@ -115,33 +118,33 @@ ssh-keyscan -p 22 217.28.221.254
 
 ```bash
 # 1. дерево релизов
-sudo mkdir -p /var/www/releases
-sudo chown deploy:www-data /var/www/releases      # deploy = SSH_USER, www-data — группа nginx
-sudo chmod 755 /var/www/releases                  # nginx должен входить и читать
+sudo mkdir -p ${RELEASES_DIR}
+sudo chown deploy:www-data ${RELEASES_DIR}      # deploy = SSH_USER, www-data — группа nginx
+sudo chmod 755 ${RELEASES_DIR}                  # nginx должен входить и читать
 
 # 2. если на месте симлинка уже лежит настоящий каталог от старой ручной выкладки —
 #    отодвинуть его (имя на выбор), он мешает атомарной подмене:
-[ -d /var/www/stream-harness-landing ] && [ ! -L /var/www/stream-harness-landing ] \
-  && sudo mv /var/www/stream-harness-landing /var/www/stream-harness-landing.old
+[ -d ${LINK_PATH} ] && [ ! -L ${LINK_PATH} ] \
+  && sudo mv ${LINK_PATH} ${LINK_PATH}.old
 
 # 3. проверить, что пользователь деплоя пишет в releases и читает своё:
-sudo -u deploy touch /var/www/releases/.probe && rm /var/www/releases/.probe
+sudo -u deploy touch ${RELEASES_DIR}/.probe && rm ${RELEASES_DIR}/.probe
 ```
 
 Первый симлинк создаст сам workflow при первом деплое. Если нужно поставить его руками
 (например, до первого push в `main`):
 
 ```bash
-sudo ln -sfn /var/www/releases/stream-harness-landing-<sha> /var/www/stream-harness-landing.new
-sudo mv -Tf /var/www/stream-harness-landing.new /var/www/stream-harness-landing
-readlink /var/www/stream-harness-landing
+sudo ln -sfn ${RELEASES_DIR}/stream-harness-landing-<sha> ${LINK_PATH}.new
+sudo mv -Tf ${LINK_PATH}.new ${LINK_PATH}
+readlink ${LINK_PATH}
 ```
 
 Требуется Linux с GNU `coreutils` (`readlink -f`, `mv -T`) и GNU `find` (`-printf`) — есть в Debian/Ubuntu.
 
 ## nginx
 
-Добавить **отдельный** файл конфигурации (например `/etc/nginx/sites-available/stream-harness-landing.conf`),
+Добавить **отдельный** файл конфигурации (например `${NGINX_SITE_CONF}`),
 не править конфиги SOD-project:
 
 ```nginx
@@ -149,7 +152,7 @@ server {
     listen 80;
     server_name landing.stream-cad.ru;
 
-    root /var/www/stream-harness-landing;
+    root ${LINK_PATH};
     index index.html;
 
     location / { try_files $uri $uri/ =404; }
@@ -189,15 +192,15 @@ curl -sS -o /dev/null -w '%{http_code}\n' -H "Host: landing.stream-cad.ru" http:
 с Host-заголовком workflow выполняет и сам в шаге «Проверить результат», с предупреждением, если nginx
 ещё не настроен — деплой из-за этого не падает.
 
-Снаружи, не дожидаясь DNS: `curl --resolve landing.stream-cad.ru:80:217.28.221.254 http://landing.stream-cad.ru/`
-(для HTTPS — `--resolve landing.stream-cad.ru:443:217.28.221.254`).
+Снаружи, не дожидаясь DNS: `curl --resolve landing.stream-cad.ru:80:<SERVER_HOST> http://landing.stream-cad.ru/`
+(для HTTPS — `--resolve landing.stream-cad.ru:443:<SERVER_HOST>`).
 
 ## Как устроена атомарность и ротация
 
-1. `rsync` заливает белый список в **новый** каталог `/var/www/releases/stream-harness-landing-<sha>`
+1. `rsync` заливает белый список в **новый** каталог `${RELEASES_DIR}/stream-harness-landing-<sha>`
    (`--delete`, права нормализуются `--chmod=D755,F644`). Живой сайт в это время не меняется.
 2. Затем атомарная подмена симлинка: временный симлинк `…/stream-harness-landing.new.<pid>` в том же
-   `/var/www` + `mv -Tf` (одна операция `rename(2)`). nginx видит либо старую, либо новую версию, не смесь.
+   `${DEPLOY_ROOT}` + `mv -Tf` (одна операция `rename(2)`). nginx видит либо старую, либо новую версию, не смесь.
 3. После переключения — ротация: остаются последние **5** релизов по времени, лишние удаляются;
    текущий релиз не удаляется, даже если он старше по времени.
 4. Упавший `rsync` оставляет недоделанный каталог релиза, но симлинк не переключает — сайт жив;
@@ -210,11 +213,11 @@ curl -sS -o /dev/null -w '%{http_code}\n' -H "Host: landing.stream-cad.ru" http:
 релиз (мгновенно, без пересборки):
 
 ```bash
-ls -lt /var/www/releases | head            # список релизов, свежий сверху
+ls -lt ${RELEASES_DIR} | head            # список релизов, свежий сверху
 # switch на нужный релиз:
-sudo ln -sfn /var/www/releases/stream-harness-landing-<нужный-sha> /var/www/stream-harness-landing.new
-sudo mv -Tf /var/www/stream-harness-landing.new /var/www/stream-harness-landing
-readlink /var/www/stream-harness-landing   # проверить
+sudo ln -sfn ${RELEASES_DIR}/stream-harness-landing-<нужный-sha> ${LINK_PATH}.new
+sudo mv -Tf ${LINK_PATH}.new ${LINK_PATH}
+readlink ${LINK_PATH}   # проверить
 curl -sS -o /dev/null -w '%{http_code}\n' -H "Host: landing.stream-cad.ru" http://127.0.0.1/
 ```
 
@@ -232,5 +235,5 @@ curl -sS -o /dev/null -w '%{http_code}\n' -H "Host: landing.stream-cad.ru" http:
 
 - [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) — сам деплой.
 - [`.github/workflows/checks.yml`](../.github/workflows/checks.yml) — проверки статики (идут на push в main отдельно).
-- `DEPLOY.md` — описание ручной выкладки с более старым путём `/var/www/landing`; после включения
+- `DEPLOY.md` — описание ручной выкладки с более старым путём `${LINK_PATH}`; после включения
   workflow актуальна эта инструкция, старый файл оставлен как история.

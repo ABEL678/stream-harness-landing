@@ -1,8 +1,11 @@
 openapi: 3.1.0
 info:
   title: СОД «Стрим-кад» — Конструктор агентов К7 (внешний API)
-  version: "agent-builder-v1"
+  version: "1.1"
   description: |
+    Версия документа OpenAPI — 1.1 (27.12.2026), единая для трёх спецификаций комплекта;
+    версия формата ответов в поле `schema_version` остаётся `agent-builder-v1`.
+
     Внешний REST API К7 «Конструктор агентов» СОД `{SPINE_BASE_URL}/api/v1/agent-builder/…`
     (server-to-server для ГИП-Ассистента и партнёров). Источник фактов — код СОД:
     `external_api/urls.py`, `external_api/views_k7.py`, `external_api/k7_*.py`,
@@ -72,6 +75,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
     post:
       tags: [graphs]
       operationId: k7CreateGraph
@@ -115,6 +124,8 @@ paths:
                   version:
                     type: integer
                     example: 1
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -123,6 +134,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /agent-builder/graphs/{graph_id}/:
     parameters:
       - name: graph_id
@@ -190,6 +207,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
     put:
       tags: [graphs]
       operationId: k7SaveGraphVersion
@@ -228,6 +251,8 @@ paths:
                     $ref: "#/components/schemas/GraphDetail"
                   version:
                     type: integer
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -238,6 +263,12 @@ paths:
           $ref: "#/components/responses/StateConflict"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /agent-builder/templates/:
     get:
       tags: [templates]
@@ -269,6 +300,12 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /agent-builder/validate/:
     post:
       tags: [validate]
@@ -324,12 +361,20 @@ paths:
                         path: nodes
                     warnings: []
                     count: 1
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
           $ref: "#/components/responses/Forbidden"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /agent-builder/runs/:
     get:
       tags: [runs]
@@ -374,6 +419,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
     post:
       tags: [runs]
       operationId: k7CreateRun
@@ -413,6 +464,18 @@ paths:
                 actor_external_id: user-uuid-1
                 on_behalf_of: ivan@example.com
       responses:
+        "200":
+          description: Повтор с тем же Idempotency-Key и тем же телом — тот же запуск
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [schema_version, run]
+                properties:
+                  schema_version:
+                    $ref: "#/components/schemas/SchemaVersion"
+                  run:
+                    $ref: "#/components/schemas/RunExternal"
         "201":
           description: Запуск создан (queued)
           content:
@@ -451,18 +514,8 @@ paths:
                     project_external_id: gip-project-a
                     actor_external_id: user-uuid-1
                     on_behalf_of: ivan@example.com
-        "200":
-          description: Повтор с тем же Idempotency-Key и тем же телом — тот же запуск
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [schema_version, run]
-                properties:
-                  schema_version:
-                    $ref: "#/components/schemas/SchemaVersion"
-                  run:
-                    $ref: "#/components/schemas/RunExternal"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -473,6 +526,12 @@ paths:
           $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /agent-builder/runs/{run_id}/:
     parameters:
       - name: run_id
@@ -504,6 +563,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /agent-builder/runs/{run_id}/events/:
     parameters:
       - name: run_id
@@ -580,6 +645,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /agent-builder/runs/{run_id}/trace/:
     parameters:
       - name: run_id
@@ -607,6 +678,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /agent-builder/runs/{run_id}/cancel/:
     parameters:
       - name: run_id
@@ -644,6 +721,8 @@ paths:
                     $ref: "#/components/schemas/SchemaVersion"
                   run:
                     $ref: "#/components/schemas/RunExternal"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -654,6 +733,12 @@ paths:
           $ref: "#/components/responses/StateConflict"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /agent-builder/runs/{run_id}/resume/:
     parameters:
       - name: run_id
@@ -724,6 +809,8 @@ paths:
                     project_external_id: gip-project-a
                     actor_external_id: user-uuid-1
                     on_behalf_of: ivan@example.com
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -734,6 +821,12 @@ paths:
           $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/Unavailable"
 components:
   securitySchemes:
     bearerAuth:
@@ -789,12 +882,19 @@ components:
                 error: Проект не найден.
                 errors: {non_field_errors: ["Проект не найден."]}
     Conflict:
-      description: Конфликт состояния/идемпотентности (409)
+      description: Конфликт состояния/идемпотентности (409 state_conflict | idempotency_conflict | human_timeout)
       content:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorEnvelope"
           examples:
+            state_conflict:
+              value:
+                status: error
+                code: state_conflict
+                error: "Возобновить можно только запуск в paused_human (сейчас 'queued')."
+                details: {reason: run_not_paused}
+                errors: {non_field_errors: ["Возобновить можно только запуск в paused_human (сейчас 'queued')."]}
             idempotency_conflict:
               value:
                 status: error
@@ -815,12 +915,28 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorEnvelope"
-          example:
-            status: error
-            code: state_conflict
-            error: "Возобновить можно только запуск в paused_human (сейчас 'queued')."
-            details: {reason: run_not_paused}
-            errors: {non_field_errors: ["Возобновить можно только запуск в paused_human (сейчас 'queued')."]}
+          examples:
+            run_not_paused:
+              value:
+                status: error
+                code: state_conflict
+                error: "Возобновить можно только запуск в paused_human (сейчас 'queued')."
+                details: {reason: run_not_paused}
+                errors: {non_field_errors: ["Возобновить можно только запуск в paused_human (сейчас 'queued')."]}
+            run_terminal:
+              value:
+                status: error
+                code: state_conflict
+                error: "Нельзя отменить запуск в терминальном статусе 'succeeded'."
+                details: {reason: run_terminal}
+                errors: {non_field_errors: ["Нельзя отменить запуск в терминальном статусе 'succeeded'."]}
+            version_conflict:
+              value:
+                status: error
+                code: state_conflict
+                error: "Версия графа устарела: base_version=1, текущая=2."
+                details: {reason: version_conflict, current_version: 2}
+                errors: {non_field_errors: ["Версия графа устарела: base_version=1, текущая=2."]}
     ValidationError:
       description: Ошибка схемы запроса/валидации графа (422)
       content:
@@ -861,6 +977,51 @@ components:
                 error: "Допустимые решения: approve, reject, edit."
                 details: {reason: invalid_human_decision, field: decision}
                 errors: {decision: ["Ожидается approve/reject/edit."]}
+    BadRequest:
+      description: Нечитаемое тело/неверный Content-Type или общий сбой схемы (400 validation_error)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            status: error
+            code: validation_error
+            error: Не удалось разобрать тело запроса.
+            details: {reason: invalid_body}
+            errors: {non_field_errors: ["Не удалось разобрать тело запроса."]}
+    RateLimited:
+      description: Превышен предел частоты обращений (429 rate_limited)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            status: error
+            code: rate_limited
+            error: Превышен предел частоты обращений.
+            errors: {detail: Превышен предел частоты обращений.}
+    InternalError:
+      description: Внутренняя ошибка сервера (500 internal_error)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            status: error
+            code: internal_error
+            error: Внутренняя ошибка сервера.
+            errors: {detail: Внутренняя ошибка сервера.}
+    Unavailable:
+      description: Сервис недоступен (503 unavailable)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+          example:
+            status: error
+            code: unavailable
+            error: Сервис недоступен.
+            errors: {detail: Сервис недоступен.}
   schemas:
     SchemaVersion:
       type: string

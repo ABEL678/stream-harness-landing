@@ -1,8 +1,10 @@
 openapi: 3.1.0
 info:
   title: ГИП-Ассистент — Сервисные инструменты GIP для агентов СОД (agent-tools)
-  version: "1.0"
+  version: "1.1"
   description: |
+    Версия документа OpenAPI — 1.1 (27.12.2026), единая для трёх спецификаций комплекта.
+
     Сервисная поверхность GIP для агентов СОД: `{GIP_BASE_URL}/api/agent-gateway/agent-tools/…`.
     Источник фактов — код ГИП: `backend/src/adapters/api/routes/agent_gateway_tools.py`,
     `backend/src/application/dto/agent_tools.py`, `backend/src/adapters/api/gateway_auth.py`,
@@ -190,6 +192,16 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+    delete:
+      tags: [agent-tools-write]
+      operationId: deleteTaskNotAllowed
+      summary: Удаление задачи не предоставлено (405)
+      description: |
+        Операция DELETE для задачи не предоставлена: маршрут отвечает `405 Method Not Allowed`
+        (`{"detail": "Method Not Allowed"}`); задача не удаляется, данные не меняются.
+      responses:
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
   /projects/{project_id}/rfis/overdue:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -212,6 +224,8 @@ paths:
                   title: RFI
                   rfi_due_date: "2026-12-01"
                   rfi_state: OPEN
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -274,6 +288,22 @@ components:
             $ref: "#/components/schemas/ErrorDetail"
           example:
             detail: Idempotency-Key уже использован с другим телом запроса
+    BadRequest:
+      description: 'Ошибка сервиса при чтении просроченных RFI (400; {"detail": "…"})'
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorDetail"
+          example:
+            detail: Некорректные данные для расчёта просроченных RFI
+    MethodNotAllowed:
+      description: 'Удаление задачи не предоставлено (405; {"detail": "Method Not Allowed"})'
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorDetail"
+          example:
+            detail: Method Not Allowed
     ValidationError:
       description: Нет Idempotency-Key / нет approval_id / лишние поля (422)
       content:

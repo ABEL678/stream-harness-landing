@@ -1,8 +1,11 @@
 openapi: 3.1.0
 info:
   title: ГИП-Ассистент — BFF раздела «Агенты» (/api/agent-builder) → К7 СОД
-  version: "1.0"
+  version: "1.1"
   description: |
+    Версия документа OpenAPI — 1.1 (27.12.2026), единая для трёх спецификаций комплекта;
+    версия формата ответов в поле `schema_version` остаётся `agent-builder-v1`.
+
     BFF (прокси для фронтенда ГИП): `{GIP_BASE_URL}/api/agent-builder/*` → К7 СОД.
     Источник фактов — код ГИП: `backend/src/adapters/api/routes/agent_builder.py`,
     `backend/src/application/dto/agent_builder.py`, `backend/src/application/use_cases/agent_builder_service.py`,
@@ -91,8 +94,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
     post:
       tags: [graphs]
       operationId: bffCreateGraph
@@ -130,8 +137,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
   /projects/{project_id}/graphs/{graph_id}:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -163,8 +174,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
     put:
       tags: [graphs]
       operationId: bffUpdateGraph
@@ -201,8 +216,12 @@ paths:
           $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
   /projects/{project_id}/templates:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -234,8 +253,12 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
   /projects/{project_id}/validate:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -284,8 +307,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
   /projects/{project_id}/runs:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -330,8 +357,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
     post:
       tags: [runs]
       operationId: bffCreateRun
@@ -346,7 +377,7 @@ paths:
           required: true
           schema:
             type: string
-            max_length: 100
+            maxLength: 100
       requestBody:
         required: true
         content:
@@ -358,14 +389,14 @@ paths:
               input:
                 query: Проверь просроченные RFI
       responses:
-        "201":
-          description: Запуск создан
+        "200":
+          description: Повтор с тем же ключом — тот же запуск
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/RunResponse"
-        "200":
-          description: Повтор с тем же ключом — тот же запуск
+        "201":
+          description: Запуск создан
           content:
             application/json:
               schema:
@@ -380,8 +411,12 @@ paths:
           $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
   /projects/{project_id}/runs/{run_id}:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -405,8 +440,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
   /projects/{project_id}/runs/{run_id}/events:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -456,8 +495,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
   /projects/{project_id}/runs/{run_id}/trace:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -487,8 +530,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
   /projects/{project_id}/runs/{run_id}/cancel:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -521,8 +568,12 @@ paths:
           $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
   /projects/{project_id}/runs/{run_id}/resume:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -569,8 +620,12 @@ paths:
           $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/ValidationError"
+        "502":
+          $ref: "#/components/responses/BadGateway"
         "503":
           $ref: "#/components/responses/Unavailable"
+        "504":
+          $ref: "#/components/responses/Timeout"
 components:
   securitySchemes:
     userBearer:
@@ -623,7 +678,19 @@ components:
           schema:
             $ref: "#/components/schemas/AgentBuilderErrorResponse"
     Unavailable:
-      description: СОД недоступен/интеграция выключена/таймаут (503 agent_builder_unavailable|agent_builder_disabled, 504 agent_builder_timeout)
+      description: СОД недоступен/интеграция выключена (503 agent_builder_unavailable|agent_builder_disabled)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AgentBuilderErrorResponse"
+    Timeout:
+      description: Таймаут СОД (504; code agent_builder_timeout)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AgentBuilderErrorResponse"
+    BadGateway:
+      description: Прочий сбой контура (502; code agent_builder_error)
       content:
         application/json:
           schema:

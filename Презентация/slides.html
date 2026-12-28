@@ -3,22 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stream-CAD — среда общих данных</title>
+<title>Stream-CAD — среда общих данных и ИИ-агенты Института</title>
 <style>
 @font-face{
   font-family:'Golos Text';
   font-style:normal;
-  font-weight:400 700;
+  font-weight:400;
   font-display:block;
-  src:url('fonts/golos-text-cyrillic.woff2') format('woff2');
+  src:url('fonts/golos-text-cyrillic-400.ttf') format('truetype');
   unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
 @font-face{
   font-family:'Golos Text';
   font-style:normal;
-  font-weight:400 700;
+  font-weight:600;
   font-display:block;
-  src:url('fonts/golos-text-latin.woff2') format('woff2');
+  src:url('fonts/golos-text-cyrillic-600.ttf') format('truetype');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:'Golos Text';
+  font-style:normal;
+  font-weight:700;
+  font-display:block;
+  src:url('fonts/golos-text-cyrillic-700.ttf') format('truetype');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:'Golos Text';
+  font-style:normal;
+  font-weight:400;
+  font-display:block;
+  src:url('fonts/golos-text-latin-400.ttf') format('truetype');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Golos Text';
+  font-style:normal;
+  font-weight:600;
+  font-display:block;
+  src:url('fonts/golos-text-latin-600.ttf') format('truetype');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Golos Text';
+  font-style:normal;
+  font-weight:700;
+  font-display:block;
+  src:url('fonts/golos-text-latin-700.ttf') format('truetype');
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 :root{
@@ -192,7 +224,13 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
 .solution .card h3{font-size:16px;}
 .solution .card p{font-size:12.5px;}
 .solution .num{font-size:11px;color:var(--gold);letter-spacing:1.8px;font-weight:600;margin-bottom:8px;}
-.solution-shot{margin-top:14px;}
+.solution-band{
+  margin-top:12px;border:1px solid rgba(240,180,41,.34);background:rgba(240,180,41,.07);
+  border-radius:12px;padding:11px 15px;font-size:12.5px;color:#d5deeb;
+  display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+}
+.solution-band b{color:var(--gold);font-weight:600;}
+.solution-shot{margin-top:12px;}
 .solution-shot .shot img{height:212px;object-fit:cover;object-position:top;}
 
 /* common split */
@@ -262,9 +300,49 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
 }
 .demo-strip b{color:var(--gold);font-weight:600;}
 
+/* institute / agents */
+.inst-slide .kicker{margin-bottom:8px;}
+.inst-slide h2{font-size:44px;}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;}
+.stat{
+  border:1px solid var(--line);border-radius:14px;padding:22px 20px;
+  background:linear-gradient(160deg,rgba(19,35,61,.82),rgba(13,25,44,.76));
+}
+.stat .big-number{font-size:36px;}
+.stat .stat-label{margin-top:8px;font-size:13px;}
+.stat .stat-label b{color:#e7effc;font-weight:600;}
+.inst-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;}
+.inst-cols .card{padding:21px 22px;}
+.inst-cols .card h3{font-size:18px;margin-bottom:10px;}
+.inst-cols .card .bullets{gap:8px;}
+.inst-cols .card .bullet{font-size:13px;line-height:1.42;}
+.inst-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.inst-tabs .chip{font-size:11px;padding:7px 9px;}
+.inst-note{
+  margin-top:14px;border:1px solid rgba(240,180,41,.28);background:rgba(240,180,41,.06);
+  border-radius:12px;padding:13px 16px;font-size:13px;line-height:1.44;color:#c8d5e6;
+}
+.inst-note b{color:var(--gold);font-weight:600;}
+.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px;}
+.status-col{border:1px solid var(--line);border-radius:16px;padding:28px 28px;background:linear-gradient(160deg,rgba(19,35,61,.82),rgba(13,25,44,.76));}
+.status-col h3{font-size:20px;margin-bottom:12px;}
+.status-col.ok{border-color:rgba(79,209,161,.36);}
+.status-col.ok h3{color:#9df0d1;}
+.status-col.warn{border-color:rgba(240,180,41,.36);}
+.status-col.warn h3{color:#ffd77a;}
+.status-col .bullets{gap:10px;}
+.status-col .bullet{font-size:14px;line-height:1.5;}
+.status-col .bullet .dot{background:var(--green);}
+.status-col.warn .bullet .dot{background:var(--gold);}
+.agent-model{
+  margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#c3d0e2;
+}
+.agent-model span{border:1px solid var(--line);background:rgba(16,30,53,.66);border-radius:8px;padding:8px 10px;}
+.agent-model b{color:#ffd77a;font-weight:600;}
+
 /* final */
-.final{justify-content:center;}
-.final .body{display:flex;align-items:center;}
+.final{display:flex;flex-direction:column;}
+.final .body{flex:1;display:flex;align-items:center;}
 .final-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;width:100%;}
 .final h2{font-size:68px;line-height:1.02;}
 .final .lead{font-size:22px;margin-top:16px;}
@@ -309,23 +387,24 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">СРЕДА ОБЩИХ ДАННЫХ</div></div></div>
-    <div class="slide-no"><b>01</b> / 13</div>
+    <div class="slide-no"><b>01</b> / 15</div>
   </div>
   <div class="cover-grid">
     <div class="cover-copy">
       <div class="kicker">Среда общих данных</div>
       <h1>Stream-CAD</h1>
-      <p class="cover-sub">Среда общих данных для проектной документации</p>
-      <p class="cover-lead">Замечания на чертеже, версии, РВИ по ГОСТ, задания, почта К10 и ИИ-поиск — в одном окне. Работает в браузере, без отдельного интеграционного проекта.</p>
+      <p class="cover-sub">СОД «Стрим-кад»: комплект документов и ИИ-агенты Института</p>
+      <p class="cover-lead">Замечания на чертеже, версии, РВИ по ГОСТ, задания, почта К10 и ИИ-поиск — в одном окне. Плюс штат ИИ-агентов Института по должностям и навыкам — пилотная активация с 27.12.2026. Работает в браузере, без отдельного интеграционного проекта.</p>
       <div class="cover-facts">
         <span>Работает в браузере</span>
         <span>Без интеграционного проекта</span>
         <span>Старт с одного проекта</span>
+        <span>ИИ-агенты Института — пилот</span>
       </div>
     </div>
     <div class="cover-shot">
       <figure class="shot">
-        <img src="screenshots/01_document_viewer_issues.png" alt="Экран Stream-CAD: чертёж с маркером замечания">
+        <img src="../screenshots/01_document_viewer_issues.png" alt="Экран Stream-CAD: чертёж с маркером замечания">
         <figcaption>DEMO-2026 · 2345-12-АР-01 · маркер замечания №18 · итог B</figcaption>
       </figure>
     </div>
@@ -335,7 +414,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
     <span><b>Документы:</b> 2345-12-АР-01 · v1/v2</span>
     <span><b>РВИ:</b> 3-26 (номер демонстрационный)</span>
   </div>
-  <div class="cover-modules"><span>Замечания</span><span>Версии</span><span>РВИ</span><span>Задания</span><span>Почта К10</span><span>ИИ-поиск</span></div>
+  <div class="cover-modules"><span>Замечания</span><span>Версии</span><span>РВИ</span><span>Задания</span><span>Почта К10</span><span>ИИ-поиск</span><span>ИИ-агенты Института</span></div>
   <div class="foot"><span>Stream-CAD · СОД для проектной документации</span><span class="line"></span><span>2026</span></div>
 </section>
 
@@ -344,7 +423,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ПРОБЛЕМА</div></div></div>
-    <div class="slide-no"><b>02</b> / 13</div>
+    <div class="slide-no"><b>02</b> / 15</div>
   </div>
   <div class="body">
     <div class="kicker">Что происходит сейчас</div>
@@ -381,23 +460,24 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">РЕШЕНИЕ</div></div></div>
-    <div class="slide-no"><b>03</b> / 13</div>
+    <div class="slide-no"><b>03</b> / 15</div>
   </div>
   <div class="body">
     <div class="kicker">Одно окно</div>
-    <h2 style="font-size:50px">Шесть функций, которые работают вместе</h2>
-    <p class="lead" style="max-width:930px;margin-top:10px">Не «ещё один диск», а среда, где документ, замечание, версия, разрешение на изменение и коммуникация связаны между собой.</p>
+    <h2 style="font-size:50px">Шесть функций и штат ИИ-агентов — вместе</h2>
+    <p class="lead" style="max-width:960px;margin-top:10px">Не «ещё один диск», а среда, где документ, замечание, версия, разрешение на изменение и коммуникация связаны между собой. Институт ИИ-агентов — штат внутри СОД, а не третий продукт.</p>
     <div class="solution-grid">
       <div class="card"><div class="num">01</div><h3>Замечания</h3><p>Маркер на PDF, 7 статусов, сроки, ответственные, блокирующие замечания.</p></div>
       <div class="card"><div class="num">02</div><h3>Версии</h3><p>v1…vN с причиной изменения, состав изменений, сравнение трёх режимов.</p></div>
       <div class="card"><div class="num">03</div><h3>РВИ</h3><p>Формы 9/9а, реестр обозначений, подлинники с SHA-256, печать и PDF.</p></div>
-      <div class="card"><div class="num">04</div><h3>Задания</h3><p>Раздел → раздел, 9 статусов, приоритеты, вложения, чек-лист, матрица.</p></div>
+      <div class="card"><div class="num">04</div><h3>Задания</h3><p>Раздел › раздел, 9 статусов, приоритеты, вложения, чек-лист, матрица.</p></div>
       <div class="card"><div class="num">05</div><h3>Почта К10</h3><p>Реестр писем, категории, конвертация в задание или документ, дашборд ПДО.</p></div>
-      <div class="card"><div class="num">06</div><h3>ИИ-поиск</h3><p>Справка по документам и базе знаний — с указанием источника и листа.</p></div>
+      <div class="card"><div class="num">06</div><h3>ИИ-поиск и агенты</h3><p>Справка с источниками и Институт ИИ-агентов: 28 должностей, 258 навыков, 27 шаблонов.</p></div>
     </div>
+    <div class="solution-band"><b>Пилот с 27.12.2026:</b><span>28 должностей-агентов</span><span>264 навыка (258 v2 + 6 старых)</span><span>27 шаблонов графов</span><span>решение и подпись — за человеком</span></div>
     <div class="solution-shot">
       <figure class="shot">
-        <img src="screenshots/06_project_structure.png" alt="Структура проекта DEMO-2026 в Stream-CAD">
+        <img src="../screenshots/06_project_structure.png" alt="Структура проекта DEMO-2026 в Stream-CAD">
         <figcaption>DEMO-2026: семь разделов, из них четыре с документами; состояния и версии — в одной структуре.</figcaption>
       </figure>
     </div>
@@ -410,7 +490,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ЗАМЕЧАНИЯ</div></div></div>
-    <div class="slide-no"><b>04</b> / 13</div>
+    <div class="slide-no"><b>04</b> / 15</div>
   </div>
   <div class="body">
     <div class="split">
@@ -431,16 +511,16 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
       </div>
       <div class="shot-grid">
         <figure class="shot shot-main">
-          <img src="screenshots/01_document_viewer_issues.png" alt="Чертёж с маркером замечания и панелью замечаний">
+          <img src="../screenshots/01_document_viewer_issues.png" alt="Чертёж с маркером замечания и панелью замечаний">
           <figcaption>01 · 2345-12-АР-01: маркер №18 на листе, панель замечаний, версия v2.</figcaption>
         </figure>
         <div class="shot-row">
           <figure class="shot">
-            <img src="screenshots/02_issues_registry.png" alt="Реестр замечаний проекта">
+            <img src="../screenshots/02_issues_registry.png" alt="Реестр замечаний проекта">
             <figcaption>02 · реестр: 6 замечаний, Excel.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="screenshots/15_notifications.png" alt="Уведомления Stream-CAD">
+            <img src="../screenshots/15_notifications.png" alt="Уведомления Stream-CAD">
             <figcaption>15 · уведомления по заданиям и замечаниям.</figcaption>
           </figure>
         </div>
@@ -455,7 +535,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ВЕРСИИ</div></div></div>
-    <div class="slide-no"><b>05</b> / 13</div>
+    <div class="slide-no"><b>05</b> / 15</div>
   </div>
   <div class="body">
     <div class="split left-wide">
@@ -464,7 +544,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
         <h2>Версии с причиной, а не «финал_2»</h2>
         <div class="rule"></div>
         <p class="lead">Каждая загрузка — новая версия. У неё есть причина, состав изменений и место в журнале.</p>
-        <div class="version-line"><span class="vbox">v1</span><span class="varrow">→</span><span class="vbox">v2 · текущая</span><span class="chip gold" style="margin-left:2px">Замечание</span></div>
+        <div class="version-line"><span class="vbox">v1</span><span class="varrow">›</span><span class="vbox">v2 · текущая</span><span class="chip gold" style="margin-left:2px">Замечание</span></div>
         <div class="small">Причина: Замечание / Задание / Запрос на информацию / Другое.</div>
         <div class="bullets">
           <div class="bullet"><span class="dot"></span><span>Состав изменений, затронутые листы, основание изменения — РВИ.</span></div>
@@ -478,10 +558,10 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
       </div>
       <div style="display:flex;flex-direction:column;justify-content:center">
         <figure class="shot" style="width:100%">
-          <img src="screenshots/03_versions_compare.png" alt="Сравнение версий v2 и v1 в Stream-CAD">
+          <img src="../screenshots/03_versions_compare.png" alt="Сравнение версий v2 и v1 в Stream-CAD">
           <figcaption>03 · 2345-12-АР-01: сравнение v2 и v1, режим «Рядом»; цель сравнения — v1.</figcaption>
         </figure>
-        <div class="demo-strip" style="margin-top:14px"><b>В демо:</b><span>v1 → v2</span><span>причина «Замечание»</span><span>итог B</span></div>
+        <div class="demo-strip" style="margin-top:14px"><b>В демо:</b><span>v1 › v2</span><span>причина «Замечание»</span><span>итог B</span></div>
       </div>
     </div>
   </div>
@@ -493,7 +573,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">РВИ</div></div></div>
-    <div class="slide-no"><b>06</b> / 13</div>
+    <div class="slide-no"><b>06</b> / 15</div>
   </div>
   <div class="body">
     <div class="split" style="grid-template-columns:470px 1fr;gap:30px">
@@ -501,7 +581,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
         <div class="kicker">Разрешения на внесение изменений</div>
         <h2 style="font-size:40px">РВИ по ГОСТ Р 21.101-2026</h2>
         <div class="rule"></div>
-        <p class="lead" style="font-size:15px">Формы 9/9а приложения К. Черновик → утверждение → обозначение из реестра организации → печатная форма и PDF.</p>
+        <p class="lead" style="font-size:15px">Формы 9/9а приложения К. Черновик › утверждение › обозначение из реестра организации › печатная форма и PDF.</p>
         <div class="chips">
           <span class="chip">Черновик</span><span class="chip green">Утверждено</span><span class="chip red">Аннулировано</span>
         </div>
@@ -513,16 +593,16 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
       </div>
       <div class="rvi-grid">
         <figure class="shot shot-main">
-          <img src="screenshots/04_rvi_form9_print.png" alt="Печатная форма РВИ 3-26, форма 9">
+          <img src="../screenshots/04_rvi_form9_print.png" alt="Печатная форма РВИ 3-26, форма 9">
           <figcaption>04 · форма 9 (первый лист) / 9а (последующие), A4.</figcaption>
         </figure>
         <div class="rvi-small">
           <figure class="shot">
-            <img src="screenshots/04b_rvi_form9_stamp.png" alt="Нижний штамп формы РВИ">
+            <img src="../screenshots/04b_rvi_form9_stamp.png" alt="Нижний штамп формы РВИ">
             <figcaption>04b · нижний штамп и таблица согласования.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="screenshots/08_rvi_registry.png" alt="Реестр РВИ">
+            <img src="../screenshots/08_rvi_registry.png" alt="Реестр РВИ">
             <figcaption>08 · реестр: обозначение, проект, документы, статус.</figcaption>
           </figure>
         </div>
@@ -538,7 +618,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ПЕЧАТЬ И ЭКСПОРТ</div></div></div>
-    <div class="slide-no"><b>07</b> / 13</div>
+    <div class="slide-no"><b>07</b> / 15</div>
   </div>
   <div class="body">
     <div class="kicker">Печатные формы и выгрузки</div>
@@ -565,9 +645,9 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
       </div>
       <div class="export">
         <div class="form-badge">МАТРИЦА ЗАДАНИЙ</div>
-        <h3>Сводка «источник → цель»</h3>
+        <h3>Сводка «источник › цель»</h3>
         <p>Матрица заданий между разделами в XLSX и PDF; видно пары, просрочки и завершение.</p>
-        <div class="filetype">XLSX / PDF</div><div class="ghost">↗</div>
+        <div class="filetype">XLSX / PDF</div><div class="ghost">MX</div>
       </div>
     </div>
     <div class="demo-strip"><b>DEMO-2026:</b><span>2345-12-АР-01 · v1/v2</span><span>РВИ 3-26 (номер демонстрационный)</span><span>форма 10 · PDF с маркапами · Excel</span></div>
@@ -581,13 +661,13 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ЗАДАНИЯ И RFI</div></div></div>
-    <div class="slide-no"><b>08</b> / 13</div>
+    <div class="slide-no"><b>08</b> / 15</div>
   </div>
   <div class="body">
     <div class="split" style="grid-template-columns:500px 1fr;gap:28px">
       <div class="copy">
         <div class="kicker">Задания между разделами</div>
-        <h2 style="font-size:40px">Раздел → раздел, без устных договорённостей</h2>
+        <h2 style="font-size:40px">Раздел › раздел, без устных договорённостей</h2>
         <div class="rule"></div>
         <p class="lead" style="font-size:15px">Инициатор фиксирует задание, исполнитель принимает, ГИП видит матрицу и просрочки.</p>
         <div class="task-chips">
@@ -596,18 +676,18 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
         <div class="chips"><span class="chip">Низкий</span><span class="chip">Обычный</span><span class="chip gold">Высокий</span><span class="chip red">Критический</span></div>
         <div class="bullets" style="gap:7px">
           <div class="bullet"><span class="dot"></span><span>Входные данные и результаты — вложениями; чек-лист.</span></div>
-          <div class="bullet"><span class="dot"></span><span>Матрица «источник → цель», экспорт XLSX/PDF.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Матрица «источник › цель», экспорт XLSX/PDF.</span></div>
           <div class="bullet"><span class="dot"></span><span>RFI: контроль срока ответа, статусы, эскалация.</span></div>
         </div>
       </div>
       <div class="shot-grid">
         <figure class="shot shot-main">
-          <img src="screenshots/10_tasks_registry.png" alt="Реестр заданий DEMO-2026">
+          <img src="../screenshots/10_tasks_registry.png" alt="Реестр заданий DEMO-2026">
           <figcaption>10 · реестр заданий: фильтры, статусы, просрочка.</figcaption>
         </figure>
         <div class="shot-row">
-          <figure class="shot"><img src="screenshots/11_tasks_matrix.png" alt="Матрица заданий источник — цель"><figcaption>11 · матрица источник → цель.</figcaption></figure>
-          <figure class="shot"><img src="screenshots/12_rfi_card.png" alt="Карточка RFI с историей"><figcaption>12 · карточка RFI: поля, статусы, история.</figcaption></figure>
+          <figure class="shot"><img src="../screenshots/11_tasks_matrix.png" alt="Матрица заданий источник — цель"><figcaption>11 · матрица источник › цель.</figcaption></figure>
+          <figure class="shot"><img src="../screenshots/12_rfi_card.png" alt="Карточка RFI с историей"><figcaption>12 · карточка RFI: поля, статусы, история.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -620,7 +700,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ПОЧТА К10</div></div></div>
-    <div class="slide-no"><b>09</b> / 13</div>
+    <div class="slide-no"><b>09</b> / 15</div>
   </div>
   <div class="body">
     <div class="split" style="grid-template-columns:500px 1fr;gap:28px">
@@ -628,7 +708,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
         <div class="kicker">Внешняя корреспонденция</div>
         <h2 style="font-size:42px">Письмо становится задачей, а не теряется во «Входящих»</h2>
         <div class="rule"></div>
-        <p class="lead" style="font-size:15px">Реестр К10 с категориями и статусами; конвертация «письмо → задание» и «письмо → документ».</p>
+        <p class="lead" style="font-size:15px">Реестр К10 с категориями и статусами; конвертация «письмо › задание» и «письмо › документ».</p>
         <div class="bullets" style="gap:7px">
           <div class="bullet"><span class="dot"></span><span>Категории: запрос ИРД, передача документов, договоры, замечания, информационное.</span></div>
           <div class="bullet"><span class="dot"></span><span>Конвертация в задание или регистрация документа — из карточки письма.</span></div>
@@ -638,11 +718,11 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
       </div>
       <div class="shot-grid">
         <figure class="shot shot-main">
-          <img src="screenshots/13_mail_registry.png" alt="Реестр почты К10">
+          <img src="../screenshots/13_mail_registry.png" alt="Реестр почты К10">
           <figcaption>13 · реестр К10: категории и статусы.</figcaption>
         </figure>
         <figure class="shot" style="width:30%">
-          <img src="screenshots/14_pdo_dashboard.png" alt="Дашборд ПДО">
+          <img src="../screenshots/14_pdo_dashboard.png" alt="Дашборд ПДО">
           <figcaption>14 · дашборд ПДО: объём, просрочка, контроль категорий.</figcaption>
         </figure>
       </div>
@@ -655,49 +735,8 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
 <section class="slide s10">
   <div class="grid-bg"></div>
   <div class="top">
-    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ИИ-КОНТУР</div></div></div>
-    <div class="slide-no"><b>10</b> / 13</div>
-  </div>
-  <div class="body">
-    <div class="split" style="grid-template-columns:500px 1fr;gap:28px">
-      <div class="copy">
-        <div class="kicker">ИИ-поиск по документации</div>
-        <h2 style="font-size:40px">Ответ в виде «Справки» — с указанием документа и листа</h2>
-        <div class="rule"></div>
-        <p class="lead" style="font-size:15px">Вопрос по документам проекта и базе знаний; ответ, источники, выводы и рекомендации — в одном экране.</p>
-        <div class="structure">
-          <div>Вопрос</div><div>Ответ</div><div>Источники</div><div>Выводы</div><div>Рекомендации</div><div>Скачать PDF</div>
-        </div>
-        <div class="bullets" style="gap:7px;margin-top:6px">
-          <div class="bullet"><span class="dot"></span><span>Источники: документ, раздел, лист, цитата, score.</span></div>
-          <div class="bullet"><span class="dot"></span><span>Модели GigaChat-2 / Max / 3-Pro; история запросов.</span></div>
-          <div class="bullet"><span class="dot"></span><span>Отчёты ГИПу: PDF и DOCX по подтверждённым замечаниям.</span></div>
-        </div>
-      </div>
-      <div class="shot-grid">
-        <figure class="shot shot-main">
-          <img src="screenshots/05_ai_search_answer.png" alt="ИИ-поиск: справка с источниками">
-          <figcaption>05 · «Справка»: вопрос, ответ, источники с листом, история.</figcaption>
-        </figure>
-        <div class="shot-row">
-          <figure class="shot" style="width:30%"><img src="screenshots/09_ai_knowledge_base.png" alt="База знаний проекта"><figcaption>09 · база знаний: индексация и чанки.</figcaption></figure>
-          <div class="card" style="flex:1;padding:14px 15px;display:flex;flex-direction:column;justify-content:center">
-            <div class="kicker" style="font-size:10px;margin-bottom:7px">Источник</div>
-            <div style="font-size:13px;line-height:1.35">2345-12-АР-01 — План 1 этажа<br><span class="muted">Лист 1 · цитата · score</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span>ИИ-контур</span><span class="line"></span><span>05 · 09</span></div>
-</section>
-
-<!-- 11 -->
-<section class="slide s11">
-  <div class="grid-bg"></div>
-  <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">РОЛИ И ПРАВА</div></div></div>
-    <div class="slide-no"><b>11</b> / 13</div>
+    <div class="slide-no"><b>10</b> / 15</div>
   </div>
   <div class="body">
     <div class="split" style="grid-template-columns:470px 1fr;gap:28px">
@@ -717,12 +756,12 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
       </div>
       <div class="shot-grid">
         <figure class="shot shot-main">
-          <img src="screenshots/07_roles_dashboard.png" alt="Панель управления: роли и права">
+          <img src="../screenshots/07_roles_dashboard.png" alt="Панель управления: роли и права">
           <figcaption>07 · «Панель управления»: роли и права участников.</figcaption>
         </figure>
         <div class="shot-row">
-          <figure class="shot"><img src="screenshots/17_project_participants.png" alt="Участники проекта и роли"><figcaption>17 · роли в проекте.</figcaption></figure>
-          <figure class="shot"><img src="screenshots/16_share_link.png" alt="Создание share-ссылки на документ"><figcaption>16 · share-ссылка на документ.</figcaption></figure>
+          <figure class="shot"><img src="../screenshots/17_project_participants.png" alt="Участники проекта и роли"><figcaption>17 · роли в проекте.</figcaption></figure>
+          <figure class="shot"><img src="../screenshots/16_share_link.png" alt="Создание share-ссылки на документ"><figcaption>16 · share-ссылка на документ.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -730,40 +769,186 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
   <div class="foot"><span>Роли и права</span><span class="line"></span><span>07 · 17 · 16</span></div>
 </section>
 
-<!-- 12 -->
-<section class="slide">
+<!-- 11 -->
+<section class="slide s11">
   <div class="grid-bg"></div>
   <div class="top">
-    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">КАК ЭТО РАБОТАЕТ</div></div></div>
-    <div class="slide-no"><b>12</b> / 13</div>
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ИИ-ПОИСК</div></div></div>
+    <div class="slide-no"><b>11</b> / 15</div>
   </div>
   <div class="body">
-    <div class="kicker">Цикл документа</div>
-    <h2 style="font-size:52px">От замечания до архива — один поток</h2>
-    <p class="lead" style="max-width:1000px;margin-top:12px">Каждый шаг оставляет след: кто, когда, на каком основании и что именно изменилось.</p>
-    <div class="flow">
-      <div class="step"><div class="n">01</div><h3>Замечание</h3><p>Маркер на листе, статус, ответственный, срок.</p></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="n">02</div><h3>Версия</h3><p>Причина изменения, состав, затронутые листы.</p></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="n">03</div><h3>РВИ</h3><p>Форма 9/9а, обозначение, утверждение.</p></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="n">04</div><h3>Печать</h3><p>Форма по ГОСТ, PDF с маркапами, Excel.</p></div>
-      <div class="arrow">→</div>
-      <div class="step"><div class="n">05</div><h3>Архив</h3><p>История, подлинники, статусы и решения.</p></div>
+    <div class="split" style="grid-template-columns:500px 1fr;gap:28px">
+      <div class="copy">
+        <div class="kicker">ИИ-поиск по документации</div>
+        <h2 style="font-size:40px">Ответ в виде «Справки» — с указанием документа и листа</h2>
+        <div class="rule"></div>
+        <p class="lead" style="font-size:15px">Вопрос по документам проекта и базе знаний; ответ, источники, выводы и рекомендации — в одном экране.</p>
+        <div class="structure">
+          <div>Вопрос</div><div>Ответ</div><div>Источники</div><div>Выводы</div><div>Рекомендации</div><div>Скачать PDF</div>
+        </div>
+        <div class="bullets" style="gap:7px;margin-top:6px">
+          <div class="bullet"><span class="dot"></span><span>Источники: документ, раздел, лист, цитата, score.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Модель — из настроек компании: Cloud.ru GigaChat/GigaChat-4-708B-A41, резерв GigaChat-2-Max.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Отчёты ГИПу: PDF и DOCX по подтверждённым замечаниям.</span></div>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot shot-main">
+          <img src="../screenshots/05_ai_search_answer.png" alt="ИИ-поиск: справка с источниками">
+          <figcaption>05 · «Справка»: вопрос, ответ, источники с листом, история.</figcaption>
+        </figure>
+        <div class="shot-row">
+          <figure class="shot" style="width:30%"><img src="../screenshots/09_ai_knowledge_base.png" alt="База знаний проекта"><figcaption>09 · база знаний: индексация и чанки.</figcaption></figure>
+          <div class="card" style="flex:1;padding:14px 15px;display:flex;flex-direction:column;justify-content:center">
+            <div class="kicker" style="font-size:10px;margin-bottom:7px">Источник</div>
+            <div style="font-size:13px;line-height:1.35">2345-12-АР-01 — План 1 этажа<br><span class="muted">Лист 1 · цитата · score</span></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="demo-strip"><b>В демо-проекте:</b><span>2345-12-АР-01 · версии v1/v2 · итог B</span><span>РВИ 3-26 (номер демонстрационный) · форма 9</span><span>замечание №18 на листе</span></div>
-    <div class="pullquote">Один поток — <b>одна история изменений</b>.</div>
   </div>
-  <div class="foot"><span>Как это работает</span><span class="line"></span><span>Stream-CAD</span></div>
+  <div class="foot"><span>ИИ-поиск</span><span class="line"></span><span>05 · 09</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide inst-slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">ИИ-АГЕНТЫ ИНСТИТУТА</div></div></div>
+    <div class="slide-no"><b>12</b> / 15</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Штат ИИ-агентов внутри СОД · пилот с 27.12.2026</div>
+    <h2>Агент по должности: 28 должностей, 264 навыка, 27 шаблонов</h2>
+    <p class="lead" style="font-size:17px;max-width:1250px;margin-top:8px">Институт ИИ-агентов — не третий продукт, а штат внутри СОД «Стрим-кад». Один агент — одна должность: профиль, политика, навыки. Пилотная активация, не экспертная аттестация.</p>
+    <div class="stat-grid">
+      <div class="stat"><div class="big-number">28</div><div class="stat-label"><b>должностей-агентов:</b> 12 сохранены, 1 переименована, 3 объединены, 12 новых</div></div>
+      <div class="stat"><div class="big-number">264</div><div class="stat-label"><b>навыка:</b> 258 v2 + 6 старых; ПП 54 · ПД 99 · РД 105; 37 дисциплин × стадии × 5 функций</div></div>
+      <div class="stat"><div class="big-number">27</div><div class="stat-label"><b>шаблонов графов:</b> 3 встроенных («Чат-бот поддержки», «RAG-агент», «Подтверждение человеком») + 24 <span style="color:#b8caff">institute:&lt;код&gt;</span></div></div>
+      <div class="stat"><div class="big-number">304</div><div class="stat-label"><b>выдачи:</b> 300 active + 4 pending; 260 активных — пилотные v2, старые — 40 active + 4 pending</div></div>
+    </div>
+    <div class="inst-cols">
+      <div class="card">
+        <h3>Что в навыке и должности</h3>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span>24 должности с навыками и графами; 4 должности без навыков — шаблона и запуска не получают.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Карточка навыка: назначение, метод, чек-лист, критерии приёмки, нормативные ориентиры, примеры, источники.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Навыки подгружаются рантаймом по стадии, фактическим разделам проекта и активным выдачам должности.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>7 вкладок раздела «ИИ-агенты Института»</h3>
+        <div class="inst-tabs">
+          <span class="chip">Графы</span><span class="chip">Запуски</span><span class="chip blue">Агенты</span><span class="chip blue">Выдачи</span><span class="chip">Навыки</span><span class="chip">Находки</span><span class="chip">Наблюдаемость</span>
+        </div>
+        <div class="small" style="margin-top:10px">Витрина 28/28 должностей; в БД 34 Position (28 канонических + 6 legacy), 24 графа должностей созданы и привязаны. Аттестация — человеческое действие: approve / issue / attest / suspend / revoke.</div>
+      </div>
+    </div>
+    <div class="inst-note"><b>Честно:</b> 258 навыков v2 переведены в approved пилотной активацией владельца 27.12.2026 (eval_ref <span style="color:#b8caff">pilot://v2/&lt;код&gt;</span>) — это не экспертная аттестация; 1223 нормативных ориентира помечены «НЕ подтверждён» и требуют проверки. ИИ предлагает — человек проверяет и утверждает.</div>
+    <div class="inst-note" style="margin-top:10px;border-color:rgba(59,107,240,.30);background:rgba(59,107,240,.06)"><b style="color:#b8caff">Запуск из карточки должности:</b> выбор проекта, стадии и раздела › агент подгружает применимые активные навыки › готовит черновик с опорой на документы проекта. В трассе видно, какие навыки подгружены и какие шаги выполнены.</div>
+  </div>
+  <div class="foot"><span>ИИ-агенты Института</span><span class="line"></span><span>Пилот в СОД · 27.12.2026</span></div>
 </section>
 
 <!-- 13 -->
+<section class="slide inst-slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">КАК РАБОТАЕТ АГЕНТ</div></div></div>
+    <div class="slide-no"><b>13</b> / 15</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Конструктор графов, модель и границы полномочий</div>
+    <h2>«ИИ предлагает — человек проверяет и утверждает»</h2>
+    <div class="inst-cols" style="margin-top:16px">
+      <div class="card">
+        <h3>Конструктор графов: 27 шаблонов</h3>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span>8 типов узлов: start/end, llm, tool, router, guardrail, human-in-the-loop, memory.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Режимы: workflow, agent, multi-agent; граф сохраняется как неизменяемая версия.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Шаблон должности — workflow «start › LLM(роль-промпт должности) › end»; навыки подключает рантайм.</span></div>
+          <div class="bullet"><span class="dot"></span><span>HITL: одобрить / отклонить / исправить данные. Секреты в графе запрещены.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Модель, тарифы и лимиты должности</h3>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span>Модель — из настроек компании <span style="color:#b8caff">/ai/settings/</span>: openai_compatible › Cloud.ru, <b>GigaChat/GigaChat-4-708B-A41</b>; резерв — <b>GigaChat-2-Max</b> (автопереключения нет).</span></div>
+          <div class="bullet"><span class="dot"></span><span>Поле модели в узле графа и политике должности игнорируется; тарифы пилотные нулевые.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Лимиты: стоимость <b>150</b> (денежный лимит), время <b>1800 с</b>, параллельных задач <b>3</b>.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Инструменты: минимальный набор</h3>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span><span style="color:#b8caff">search_project_documents</span> (RAG по документам проекта) — 24 должностям с навыками.</span></div>
+          <div class="bullet"><span class="dot"></span><span><span style="color:#b8caff">calculator</span> — только «Расчётчик» и «Инженер-сметчик».</span></div>
+          <div class="bullet"><span class="dot"></span><span><span style="color:#b8caff">http_request</span> и любые <span style="color:#b8caff">mcp-*</span> не выдаются (fail-closed); вызов вне allowlist › <span style="color:#b8caff">tool_not_allowed</span>.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Границы полномочий агента</h3>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span>Только предлагает результат или отчёт: проектное решение, расчёт, перечень замечаний.</span></div>
+          <div class="bullet"><span class="dot"></span><span>Не меняет статусы документов, замечаний и задач, не утверждает и не отзывает выдачи, не подписывает и не выпускает документацию.</span></div>
+          <div class="bullet"><span class="dot"></span><span>1223 нормативных ориентира не подтверждены — ссылаться на них как на норму агент не вправе.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="agent-model">
+      <span>Модель компании: <b>Cloud.ru · GigaChat/GigaChat-4-708B-A41</b></span>
+      <span>Резерв политики: <b>GigaChat-2-Max</b></span>
+      <span>Лимит стоимости: <b>150</b> (денежный)</span>
+      <span>Время: <b>1800 с</b></span>
+      <span>Параллельных задач: <b>3</b></span>
+    </div>
+    <div class="inst-note" style="margin-top:12px"><b>Трасса и наблюдаемость:</b> в трассе запуска видны должность, навык, <span style="color:#b8caff">prompt_ref</span>, инструмент, модель, длительность и токены; спаны node / llm / tool / guardrail / human. Сырые промпты, ответы LLM и секреты не показываются. Есть экспорт CSV запусков должностей.</div>
+  </div>
+  <div class="foot"><span>Как работает агент должности</span><span class="line"></span><span>Конструктор · модель · лимиты</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="top">
+    <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">СТАТУС И ОГРАНИЧЕНИЯ</div></div></div>
+    <div class="slide-no"><b>14</b> / 15</div>
+  </div>
+  <div class="body">
+    <div class="kicker">Честный статус</div>
+    <h2 style="font-size:46px">Что уже работает, а что — пилот и ограничения</h2>
+    <div class="status-grid">
+      <div class="status-col ok">
+        <h3>Уже работает</h3>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span><b>СОД «Стрим-кад»:</b> замечания, версии, РВИ 9/9а, задания и RFI, почта К10, ИИ-поиск — в браузере, без отдельного интеграционного проекта.</span></div>
+          <div class="bullet"><span class="dot"></span><span><b>ГИП-Ассистент работает</b> — <span style="color:#9df0d1">gip-assistant.ru</span>: цель › решение › задача › действие.</span></div>
+          <div class="bullet"><span class="dot"></span><span><b>Интеграция СОД — ГИП включена:</b> вкладка «Агенты», те же 27 шаблонов, запуск, трасса и решения человека. ГИП — необязательный клиент.</span></div>
+          <div class="bullet"><span class="dot"></span><span><b>ИИ-агенты Института в СОД:</b> 28 должностей, 258 навыков, 24 графа должностей — пилотная активация с 27.12.2026; работают без ГИП-Ассистента.</span></div>
+        </div>
+      </div>
+      <div class="status-col warn">
+        <h3>Пилот и ограничения</h3>
+        <div class="bullets">
+          <div class="bullet"><span class="dot"></span><span><b>Не экспертная аттестация:</b> 258 навыков одобрены в пилотном режиме, впереди валидация владельцами; 1223 нормативных ориентира помечены «НЕ подтверждён».</span></div>
+          <div class="bullet"><span class="dot"></span><span><b>Решение и подпись — за человеком:</b> автоматический нормоконтроль не выполняется, статусы документов агент не меняет.</span></div>
+          <div class="bullet"><span class="dot"></span><span><b>Ограничения рантайма:</b> узлы графа исполняются последовательно (лимит «3 параллельных» не применяется); резервная модель при ошибке автоматически не переключается; ручного перезапуска из панелей наблюдаемости нет.</span></div>
+          <div class="bullet"><span class="dot"></span><span><b>В разработке:</b> процесс «сверка замечаний», обмен с любыми сторонними СОД/CDE (нативная интеграция со Стрим-кад работает).</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="inst-note" style="margin-top:16px"><b>Статус продуктов:</b> СОД «Стрим-кад» — рабочая среда общих данных; ГИП-Ассистент — работающий продукт (<span style="color:#b8caff">gip-assistant.ru</span>), связан с СОД по API; ИИ-агенты Института — штат внутри СОД в режиме пилотной активации с 27.12.2026 (не третий продукт).</div>
+    <div class="demo-strip" style="margin-top:12px"><b>Что впереди:</b><span>валидация навыков владельцами</span><span>проверка 1223 нормативных ориентиров</span><span>процесс «сверка замечаний»</span><span>адаптеры к сторонним СОД/CDE</span></div>
+  </div>
+  <div class="foot"><span>Статус и ограничения</span><span class="line"></span><span>27.12.2026</span></div>
+</section>
+
+<!-- 15 -->
 <section class="slide final">
   <div class="grid-bg"></div>
   <div class="top">
     <div class="brand"><div class="mark">SC</div><div><div class="brand-name">STREAM-CAD</div><div class="brand-sub">СТАРТ</div></div></div>
-    <div class="slide-no"><b>13</b> / 13</div>
+    <div class="slide-no"><b>15</b> / 15</div>
   </div>
   <div class="body">
     <div class="final-grid">
@@ -775,6 +960,8 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
           <span>Замечания и версии — на чертеже</span>
           <span>РВИ и печатные формы — по ГОСТ</span>
           <span>Задания, почта и ИИ-поиск — в том же окне</span>
+          <span>ИИ-агенты Института — пилот в СОД с 27.12.2026</span>
+          <span>ГИП-Ассистент работает — gip-assistant.ru</span>
         </div>
       </div>
       <div class="final-card">
@@ -782,7 +969,7 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
         <div class="mail">info@stream-cad.ru</div>
         <div class="mail-sub">Единственный контакт на этом слайде</div>
         <div style="height:1px;background:rgba(240,180,41,.25);margin:18px 0"></div>
-        <div class="small">Покажем DEMO-2026: замечания, версии, РВИ 3-26 (номер демонстрационный), задания, почту К10 и ИИ-поиск.</div>
+        <div class="small">Покажем DEMO-2026: замечания, версии, РВИ 3-26 (номер демонстрационный), задания, почту К10, ИИ-поиск и пилот ИИ-агентов Института. ГИП-Ассистент — <span style="color:#ffd77a">gip-assistant.ru</span>.</div>
       </div>
     </div>
   </div>
@@ -791,6 +978,3 @@ h3{font-size:21px;line-height:1.18;font-weight:600;letter-spacing:-.2px;}
 
 </body>
 </html>
-
-
-
