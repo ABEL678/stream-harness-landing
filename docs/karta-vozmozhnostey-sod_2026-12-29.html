@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта возможностей и разделов СОД «Стрим-кад»</title>
+<meta name="description" content="Что можно делать в СОД «Стрим-кад»: разделы продукта, роли и доступ, где искать в интерфейсе, что получится и ссылки на подробную справку.">
+<link rel="canonical" href="https://landing.stream-cad.ru/docs/karta-vozmozhnostey-sod_2026-12-29.html">
+<style>
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-cyrillic.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:block;src:url('fonts/golos-text-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{--navy:#12233f;--navy2:#1b355d;--ink:#17263b;--muted:#5d708a;--line:#d8e1ee;--soft:#f4f7fb;--gold:#c88a12;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#eef2f7;color:var(--ink);}
+body{font-family:'Golos Text','Segoe UI',Arial,sans-serif;font-size:10.2pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.sheet{max-width:1020px;margin:0 auto;background:#fff;padding:34px 40px 30px;}
+header.doc-head{border-bottom:3px solid var(--gold);padding-bottom:16px;margin-bottom:22px;}
+.doc-kicker{font-size:8.4pt;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px;}
+h1{font-size:28pt;line-height:1.08;letter-spacing:-.6px;color:var(--navy);margin:0 0 10px;font-weight:700;}
+.lead{font-size:11pt;color:#33475f;margin:0 0 8px;max-width:820px;}
+.doc-meta{font-size:8.4pt;color:var(--muted);margin:8px 0 0;}
+h2{font-size:17pt;line-height:1.15;color:var(--navy);margin:28px 0 12px;padding-top:6px;border-top:1px solid var(--line);font-weight:700;}
+h2:first-of-type{border-top:none;padding-top:0;}
+h3{font-size:12pt;color:var(--navy2);margin:18px 0 8px;font-weight:600;}
+p{margin:0 0 10px;}
+ul,ol{margin:0 0 12px 22px;padding:0;}
+li{margin:0 0 5px;}
+a{color:var(--navy2);text-decoration:underline;text-underline-offset:2px;}
+code{font-family:Consolas,'Courier New',monospace;font-size:8.8pt;color:var(--navy2);background:#eef3fa;padding:1px 4px;border-radius:2px;word-break:break-word;}
+.note{background:var(--soft);border-left:4px solid var(--gold);padding:12px 14px;margin:14px 0;font-size:9.6pt;color:#33475f;}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 18px;}
+.toc h2{font-size:13pt;border:none;margin:0 0 6px;padding:0;}
+.toc ol{columns:2;column-gap:28px;margin:0 0 0 18px;font-size:9.6pt;}
+.toc a{text-decoration:none;}
+.table-wrap{width:100%;overflow-x:auto;margin:8px 0 16px;}
+table{width:100%;border-collapse:collapse;font-size:8.9pt;line-height:1.4;min-width:760px;}
+th{background:#eaf0f8;color:var(--navy);text-align:left;font-weight:600;padding:8px 9px;border:1px solid var(--line);}
+td{padding:8px 9px;border:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:#fafcff;}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;background:#eef3fa;color:var(--navy2);font-size:8.2pt;font-weight:600;}
+.small{font-size:8.8pt;color:var(--muted);}
+.doc-footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;font-size:8.8pt;color:var(--muted);}
+@media (max-width:760px){
+  .sheet{padding:22px 16px 24px;}
+  h1{font-size:22pt;}h2{font-size:15pt;}
+  .toc ol{columns:1;}
+  table{min-width:680px;font-size:8.5pt;}
+}
+@media print{
+  html,body{background:#fff;}
+  .sheet{max-width:none;margin:0;padding:0;}
+  @page{size:A4 landscape;margin:12mm 10mm 12mm;}
+  h2{page-break-after:avoid;} tr{page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="doc-head">
+  <div class="doc-kicker">Stream-CAD · СОД «Стрим-кад» · карта возможностей</div>
+  <h1>Карта возможностей и разделов<br>СОД «Стрим-кад»</h1>
+  <p class="lead">Короткая навигация по рабочим разделам продукта: что это и зачем, кому доступно, куда идти в интерфейсе, что получится и где прочитать подробную инструкцию.</p>
+  <p class="doc-meta">Версия 1.0 · 29 декабря 2026 · сведения сверены с кодом и справкой СОД · пилотная активация ИИ-агентов (не экспертная аттестация)</p>
+</header>
+
+<nav class="toc" aria-label="Содержание">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#roles">Роли и общие правила доступа</a></li>
+    <li><a href="#map">Карта разделов СОД</a></li>
+    <li><a href="#flow">Как пройти типовой сценарий</a></li>
+    <li><a href="#ai">ИИ-разделы и их границы</a></li>
+    <li><a href="#help">Где искать подробную инструкцию</a></li>
+  </ol>
+</nav>
+
+<div class="note"><b>Как читать карту.</b> Некоторые разделы видны не всем: доступ зависит от роли в компании, участия в проекте и feature-флага <code>AI_CHECKS_ENABLED</code>. Если раздела нет в меню или страница отвечает 403/404 — проверьте роль, компанию и флаг; это не обязательно ошибка.</div>
+<div class="note"><b>Справка СОД.</b> Ссылки из колонки «Справка СОД» ведут в раздел помощи внутри работающей системы <code>https://stream-cad.ru/help/</code>. Для просмотра нужен вход в СОД: анонимно откроется страница входа, а не текст статьи.</div>
+
+<h2 id="roles">1. Роли и общие правила доступа</h2>
+<ul>
+  <li><b>Администратор</b> — компания, участники, проекты, API-токены, настройки ИИ, обращения обратной связи.</li>
+  <li><b>ГИП</b> — проекты, задания, циклы, РВИ, замечания, почта (как оператор), конструктор графов.</li>
+  <li><b>Руководитель (manager)</b> — работа в проектах и почтовом контуре; права действий определяются сервисами.</li>
+  <li><b>Разработчик</b> — документы, задания и замечания в доступных разделах.</li>
+  <li><b>Проверяющий, нормоконтроль, заказчик</b> — работа с замечаниями и документами по матрице ролей; заказчик не видит внутренние циклы.</li>
+  <li><b>Смежник</b> — только разрешённые разделы; <b>наблюдатель</b> — чтение без раздела РВИ.</li>
+</ul>
+<p>Проекты и документы изолированы компанией и участием в проекте. Страницы <code>/ai/</code> и <code>/institute/</code> при выключенном <code>AI_CHECKS_ENABLED</code> возвращают 404.</p>
+
+<h2 id="map">2. Карта разделов СОД</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Раздел</th><th>Что это и зачем</th><th>Куда идти</th><th>Кто может</th><th>Что получится</th><th>Справка СОД (нужен вход)</th></tr></thead>
+<tbody>
+<tr><td><b>Проекты и заказчики</b></td><td>Реестр проектов компании, создание и архивирование, корзина, заказчики.</td><td><code>/</code>, «Заказчики» <code>/customers/</code></td><td>Все вошедшие видят доступные проекты; создают/архивируют админ и ГИП; удаляют/восстанавливают админ и суперпользователь.</td><td>Открыт проект, создана карточка, проект в архиве или восстановлен из корзины.</td><td><a href="https://stream-cad.ru/help/projects/">Проекты</a></td></tr>
+<tr><td><b>Документы</b></td><td>Реестр документов проекта: разделы, папки, версии, статусы, корзина, публичные ссылки.</td><td>Проект → «Документы»</td><td>Участники проекта по роли и разделам; управление структурой и корзиной — управляющие проекта.</td><td>Загружена версия с причиной, документ перемещён, скачан ZIP/Excel, создана ссылка.</td><td><a href="https://stream-cad.ru/help/documents/">Документы</a></td></tr>
+<tr><td><b>Вьювер</b></td><td>Просмотр PDF, листы, масштаб, сравнение версий и замечания-маркапы.</td><td>Клик по документу в реестре</td><td>Доступ к документу; создание замечаний — роли с правом замечаний.</td><td>Просмотрен лист, создано замечание, сравнены версии, скачан PDF с маркапами.</td><td><a href="https://stream-cad.ru/help/viewer/">Вьювер</a></td></tr>
+<tr><td><b>РВИ</b></td><td>Разрешения на внесение изменений (формы 9/9а), утверждение, аннулирование, печать.</td><td>Проекты → вкладка «РВИ» <code>/rvi/</code></td><td>Все, кроме viewer; черновик — ГИП проекта; утверждение — Руководитель/ГИП по матрице.</td><td>Создан и утверждён документ РВИ, скачан PDF/печатная форма.</td><td><a href="https://stream-cad.ru/help/rvi/">РВИ</a></td></tr>
+<tr><td><b>Замечания</b></td><td>Замечания к документам: пины и области, статусы, ответы, блокирующие замечания, итог A/B/C.</td><td>Проект → «Замечания», «Мои замечания» <code>/my-issues/</code></td><td>Чтение — по доступу к документу; статусы и ответ — по матрице ролей; обход блокировки — ГИП.</td><td>Замечание создано, отработано и закрыто; реестр выгружен в Excel.</td><td><a href="https://stream-cad.ru/help/issues/">Замечания</a></td></tr>
+<tr><td><b>Задания</b></td><td>Работы между разделами проекта: срок, исполнитель, вложения, чек-лист, оценки в нормо-часах.</td><td>Проект → «Задания», форма «Выдать задание»</td><td>Участники проекта; выдача — из раздела с правом записи; сводка и матрица — ГИП/админ.</td><td>Задание выдано и выполнено, чек-лист закрыт, оценка внесена, сводка/матрица выгружена.</td><td><a href="https://stream-cad.ru/help/tasks/">Задания</a></td></tr>
+<tr><td><b>RFI</b></td><td>Запросы информации между участниками проекта со сроком и ответственным.</td><td>Проект → вкладка «RFI»</td><td>Чтение — участники проекта; создание и действия — по правам сервиса.</td><td>RFI создан, направлен, получен ответ и приложены документы.</td><td><a href="https://stream-cad.ru/help/rfi/">RFI</a></td></tr>
+<tr><td><b>Циклы и комплекты</b></td><td>Плановые периоды работ, комплекты документов, контроль готовности, приёмка, скорость цикла.</td><td>Проект → вкладка «Циклы»</td><td>Участники без роли заказчика; создание и приёмка комплектов — управляющие проекта.</td><td>Создан цикл и комплект, пройден чек-лист готовности, комплект принят.</td><td><a href="https://stream-cad.ru/help/cycles/">Циклы</a> · <a href="https://stream-cad.ru/help/waves/">Комплекты</a></td></tr>
+<tr><td><b>Почта</b></td><td>Реестр писем компании, подтверждение категории LLM, конвертация в задания и документы, ящики и очередь.</td><td><code>/mail/</code> (пункт меню у операторов почты)</td><td>Реестр — штатные роли, кроме customer/contractor; действия и дашборд — gip/manager/admin.</td><td>Письмо найдено, категория подтверждена, создано задание или зарегистрирован документ.</td><td><a href="https://stream-cad.ru/help/mail/">Почта</a></td></tr>
+<tr><td><b>ИИ-поиск и база знаний</b></td><td>Вопросы по документам и стандартам, история поиска, загрузка стандартов, отчёт ГИПу.</td><td>Проект → «ИИ-поиск», «База знаний», «Отчёт ГИПу»; настройки <code>/ai/settings/</code></td><td>Только при <code>AI_CHECKS_ENABLED</code>; отчёт и история отчётов — ГИП/админ; настройки ИИ — админ компании.</td><td>Получен ответ с источниками, стандарт проиндексирован, отчёт выгружен в PDF/DOCX.</td><td><a href="https://stream-cad.ru/help/ai-checks/">ИИ-поиск и отчёт</a></td></tr>
+<tr><td><b>ИИ-агенты и Институт</b></td><td>28 должностей-агентов, 258 навыков v2 + 6 старых, выдачи и аттестация, находки, наблюдаемость.</td><td><code>/institute/agents/</code>, <code>/institute/grants/</code>, <code>/institute/skills/</code></td><td>Только при <code>AI_CHECKS_ENABLED</code> и доступе к своей компании; действия выдач — по ролям.</td><td>Агент должности запущен с проекта, навык выдан/аттестован, находка обработана.</td><td><a href="https://stream-cad.ru/help/ai-agents/">ИИ-агенты</a></td></tr>
+<tr><td><b>Конструктор графов</b></td><td>Графы агентов: узлы, связи, режимы workflow/agent/multi-agent, версии, запуски и трасса.</td><td><code>/agent-builder/graphs/</code>, «Запуски»</td><td>Чтение — роли компании; создание и правка — admin/ГИП.</td><td>Сохранена версия графа, выполнен запуск, изучена трасса и ошибки.</td><td><a href="https://stream-cad.ru/help/agent-builder/">Конструктор графов</a></td></tr>
+<tr><td><b>Внешний API</b></td><td>API-токены компании со scopes и сроком действия для интеграций по спайну.</td><td><code>/api-tokens/</code></td><td>Только администратор своей компании (суперпользователь — с выбором компании).</td><td>Токен создан и сохранён один раз, при необходимости отозван.</td><td><a href="https://stream-cad.ru/help/external-api/">API-токены</a></td></tr>
+<tr><td><b>Администрирование и обратная связь</b></td><td>Компания, участники и роли, настройки ИИ, обращения «Сообщить об ошибке».</td><td><code>/dashboard/</code>, <code>/feedback/</code>, значок жука</td><td>Панель — админ/ГИП; обращения — админ компании; отправить ошибку — любой вошедший.</td><td>Участник добавлен и получил доступ, обращение отправлено и обработано.</td><td><a href="https://stream-cad.ru/help/admin/">Администрирование</a> · <a href="https://stream-cad.ru/help/feedback-howto/">Обратная связь</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="flow">3. Как пройти типовой сценарий</h2>
+<ol>
+  <li><b>Открыть проект.</b> «Проекты» → строка проекта. Проверьте стадию и ГИПа в верхней панели.</li>
+  <li><b>Загрузить документ.</b> Вкладка «Документы» → «Загрузить» → выбрать причину версии и источник. Файл станет новой версией или создаст документ.</li>
+  <li><b>Проверить документ.</b> Открыть его во вьювере, при необходимости поставить замечание на листе.</li>
+  <li><b>Выдать задание и запрос.</b> Вкладка «Задания» → «Выдать задание»; если не хватает данных — вкладка «RFI» → «Создать запрос информации».</li>
+  <li><b>Собрать цикл.</b> Вкладка «Циклы» → «Новый цикл» → «Новый комплект» → отметить готовность и принять комплект.</li>
+  <li><b>Найти письмо.</b> «Почта» → фильтры → карточка письма → подтвердить категорию или создать задание/документ.</li>
+</ol>
+
+<h2 id="ai">4. ИИ-разделы и их границы</h2>
+<ul>
+  <li><b>ИИ-поиск и база знаний</b> отвечают по документам проекта и внутренним стандартам; источники показываются в ответе.</li>
+  <li><b>ИИ-агенты Института</b> запускаются с карточки должности и проекта; модель берётся из настроек компании, а не из поля узла.</li>
+  <li><b>Конструктор графов</b> собирает общие сценарии; граф должности автоматически привязывается к должности и запускается с её карточки.</li>
+  <li><b>Границы:</b> агент только предлагает результат — не меняет статусы документов, замечаний и заданий, не подписывает и не выпускает документацию. Решение остаётся за человеком.</li>
+  <li><b>Пилот:</b> 258 навыков v2 активированы как пилотная активация, это не экспертная аттестация; нормативные ориентиры не подтверждены построчно.</li>
+</ul>
+
+<h2 id="help">5. Где искать подробную инструкцию</h2>
+<ul>
+  <li>В СОД в каждом разделе есть раскрывающийся блок <b>«Что здесь можно сделать»</b> со ссылкой на статью.</li>
+  <li>Полная справка — <code>https://stream-cad.ru/help/</code>, карта всех статей — <code>https://stream-cad.ru/help/map/</code>. Обе страницы требуют входа в СОД.</li>
+  <li>Руководство пользователя — <a href="stream-cad-user-guide.pdf">PDF</a>; руководства по ИИ-агентам и администрированию — в разделе «Материалы» на лендинге.</li>
+</ul>
+
+<footer class="doc-footer">
+  <p><b>См. также:</b>
+    <a href="ai-agents-sod-user-guide_2026-12-27.html">«ИИ-агенты СОД: руководство пользователя»</a>
+    <a href="ai-institute-sod-admin-guide_2026-12-27.html">«ИИ-Институт СОД: администрирование»</a>
+    <a href="api-agent-builder-reference_2026-12-27.html">«API ИИ-агентов: справочник интегратора»</a>
+    <a href="kak-sobrat-graf-agenta_2026-12-29.html">«Как собрать граф агента»</a>
+  </p>
+  <p>Версия 1.0 · 29 декабря 2026 · Stream-CAD. Сведения сверены с кодом и справкой СОД; пилотная активация навыков — не экспертная аттестация.</p>
+</footer>
+</div>
+</body>
+</html>
