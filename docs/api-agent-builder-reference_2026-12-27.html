@@ -352,7 +352,7 @@ Content-Type: application/json
 </div></div>
 <h3 id="sec-4-2">4.2. Валидация</h3>
 <div class="endpoint"><div class="ep-head"><span class="m">POST</span><span>validate/</span><span class="scope">agent:write</span></div><div class="ep-body">
-<p>Валидация документа графа без сохранения. Тело <code>{graph_json}</code>. Ответ <code>200 {schema_version, valid, errors[], warnings[], count}</code>; <code>invalid_graph</code> не отдаётся — валидность выражается полем <code>valid</code>. Ошибки схемы тела — <code>422 validation_error</code>. Аудит: <code>agent.validate</code>.</p>
+<p>Валидация документа графа без сохранения. Тело <code>{graph_json}</code>. Ответ <code>200 {schema_version, valid, errors[], warnings[], count}</code>; <code>invalid_graph</code> не отдаётся — валидность выражается полем <code>valid</code>. Ошибки схемы тела — <code>422 validation_error</code>. Аудит: <code>agent.validate</code>. <code>warnings[]</code> может содержать <code>unknown_key</code> (в <code>message</code> уже есть подсказка; дополнительно может быть поле <code>suggestion</code>); предупреждения не делают <code>valid=false</code>. <code>errors[]</code> может содержать <code>secret_in_graph</code> для <code>settings</code>. Неизвестные ключи <code>settings</code> сохраняются при сохранении графа; форма ответа и контракт K7 не меняются.</p>
 <pre><code>{"schema_version": "agent-builder-v1", "valid": false,
  "errors": [{"severity": "error", "code": "invalid_graph",
    "message": "Поле nodes графа должно быть списком.", "node_id": null, "path": "nodes"}],

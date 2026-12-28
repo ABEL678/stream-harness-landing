@@ -902,6 +902,8 @@ components:
           type: [string, "null"]
         path:
           type: string
+        suggestion:
+          type: string
     GraphCreateRequest:
       type: object
       required: [name, graph]
