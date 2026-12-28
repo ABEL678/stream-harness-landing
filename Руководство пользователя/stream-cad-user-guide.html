@@ -69,7 +69,10 @@ tr:nth-child(even) td{background:#fafcff;}
 .toc-sub .toc-page{color:#40536b;font-weight:500;}
 /* final */
 .ending{border-top:2px solid var(--gold);padding-top:4mm;margin-top:7mm;font-size:8.4pt;color:var(--muted);}
-.ai-section a{color:#1b355d;text-decoration:underline;text-underline-offset:1.5px;}.ai-section code{font-family:Consolas,'Courier New',monospace;font-size:8.3pt;color:#1b355d;background:#eef3fa;padding:0 .8mm;border-radius:1.5px;}</style></head><body>
+.ai-section a{color:#1b355d;text-decoration:underline;text-underline-offset:1.5px;}.ai-section code{font-family:Consolas,'Courier New',monospace;font-size:8.3pt;color:#1b355d;background:#eef3fa;padding:0 .8mm;border-radius:1.5px;}
+/* Точечное уплотнение страниц с переполнением по высоте (стр. 25 и 34); запасные правила переноса для широких ячеек и кода. */
+.page-fit h2{margin-bottom:2.5mm;}.page-fit h3{margin:3mm 0 1.5mm;}.page-fit p{margin-bottom:2mm;}.page-fit .steps{margin-bottom:2mm;}.page-fit .fig{margin-bottom:2.5mm;}
+td,th,code{overflow-wrap:anywhere;}code{white-space:pre-wrap;}</style></head><body>
 
 <div class="cover">
   <div class="cover-grid"></div>
@@ -454,7 +457,7 @@ tr:nth-child(even) td{background:#fafcff;}
 </table>
 <div class="warn"><b>Честная оговорка по форме 10.</b> Графы «Листы изменённые», «Листы заменённые», «Листы новые», «Листы аннулированные» и «Всего листов в док.» печатаются прочерками: в текущей версии листы не являются структурированной сущностью и хранятся как свободный текст.</div>
 <p>PDF с маркапами наносит на лист видимые маркеры замечаний и подходит для совещаний и передачи подрядчику. Ведомость документов в Excel содержит гиперссылки на документы.</p>
-</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">24</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>10. Задания между разделами</span></div><div class="body">
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">24</span></div></section><section class="page page-fit"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>10. Задания между разделами</span></div><div class="body">
 <h2>10. Задания между разделами</h2>
 <!-- recon: Е4 -->
 <p>Работа движется по цепочке: этап договора → циклы работ (1–2 недели) → задания (с оценкой в нормо-часах) → комплекты → тома. Документ всегда находится в одном звене этой цепочки: его цикл и этап будут видны в реестре документов, а карточка документа покажет блок «Где в процессе» (появится с пакетом Ф2.1). Статусы цикла — «Планируется → В работе → На ревью → Завершён»; статус документа — отдельная цепочка «В работе → На согласовании → Опубликовано → Архив».</p>
@@ -572,7 +575,7 @@ tr:nth-child(even) td{background:#fafcff;}
 </ol>
 <p>Исходящие письма получают реестровый номер <b>ИСХ-YY-N</b> при отправке. В карточке исходящего видны адресаты, текст, статус и связанный объект.</p>
 <p>Если отправка недоступна, черновик остаётся в статусе <b>Черновик</b>; причина ошибки отображается в карточке.</p>
-</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">33</span></div></section><section class="page"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>13. ИИ-помощник</span></div><div class="body">
+</div><div class="pf"><span>© Белов А. В., 2026</span><span class="pno">33</span></div></section><section class="page page-fit"><div class="ph"><span><b>Stream-CAD</b> · Руководство пользователя</span><span>13. ИИ-помощник</span></div><div class="body">
 <h2>13. ИИ-помощник</h2>
 <!-- recon: М8 -->
 <p>Помощник работает с документами вашего проекта через инструменты анализа: он видит комплект, ведомости и матрицу заданий и находит логические связи — радиатор в разделе ОВ означает, что разделу ЭОМ нужно задание; превышение расхода в ВК — повод для запроса на информацию. Результаты помощника — черновики заданий, запросов и чек-листов; каждый черновик утверждает человек. Проверки с точным ответом (комплектность, реквизиты, версии) выполняются правилами и дают одинаковый результат при повторе.</p>
