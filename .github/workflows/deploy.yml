@@ -3,7 +3,7 @@ name: deploy
 # Деплой статики лендинга на свой сервер (адрес задаётся секретом SSH_HOST).
 # Триггеры: push в main и ручной запуск (workflow_dispatch).
 # Схема: rsync в новый каталог релиза /var/www/releases/stream-harness-landing-<sha>,
-# затем атомарная подмена симлинка /var/www/stream-harness-landing и ротация (последние 5).
+# затем атомарная подмена симлинка /var/www/landing/stream-harness-landing и ротация (последние 5).
 # Подробности, секреты и откат — deploy/README.md.
 
 on:
@@ -21,7 +21,7 @@ concurrency:
 
 env:
   RELEASES_DIR: /var/www/releases
-  LINK_PATH: /var/www/stream-harness-landing
+  LINK_PATH: /var/www/landing/stream-harness-landing
   RELEASE_PREFIX: stream-harness-landing
   KEEP_RELEASES: "5"
   SITE_HOST: landing.stream-cad.ru

@@ -117,17 +117,25 @@ ssh-keyscan -p 22 "$SSH_HOST"
 Выполняет владелец сервера; workflow сам ничего не создаёт, кроме каталога релиза.
 
 ```bash
-# 1. дерево релизов
+# 1. каталог симлинка — отдельный, под пользователем деплоя:
+#    workflow создаёт/подменяет туда симлинк через mv -Tf,
+#    не требуя прав на /var/www целиком:
+sudo mkdir -p $(dirname ${LINK_PATH})
+sudo chown deploy:www-data $(dirname ${LINK_PATH})
+sudo chmod 755 $(dirname ${LINK_PATH})
+
+# 2. дерево релизов
 sudo mkdir -p ${RELEASES_DIR}
 sudo chown deploy:www-data ${RELEASES_DIR}      # deploy = SSH_USER, www-data — группа nginx
 sudo chmod 755 ${RELEASES_DIR}                  # nginx должен входить и читать
 
-# 2. если на месте симлинка уже лежит настоящий каталог от старой ручной выкладки —
+# 3. если на месте симлинка уже лежит настоящий каталог от старой ручной выкладки —
 #    отодвинуть его (имя на выбор), он мешает атомарной подмене:
 [ -d ${LINK_PATH} ] && [ ! -L ${LINK_PATH} ] \
   && sudo mv ${LINK_PATH} ${LINK_PATH}.old
 
-# 3. проверить, что пользователь деплоя пишет в releases и читает своё:
+# 4. проверить, что пользователь деплоя пишет в каталог симлинка и releases и читает своё:
+sudo -u deploy touch $(dirname ${LINK_PATH})/.probe && rm $(dirname ${LINK_PATH})/.probe
 sudo -u deploy touch ${RELEASES_DIR}/.probe && rm ${RELEASES_DIR}/.probe
 ```
 
