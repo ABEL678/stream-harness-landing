@@ -220,15 +220,16 @@ section[id],footer[id]{scroll-margin-top:76px}
   transition:box-shadow .2s;
 }
 .topbar.scrolled{box-shadow:0 6px 20px rgba(15,26,43,.25)}
-.topbar .container{display:flex;align-items:center;gap:28px;height:60px}
+.topbar .container{display:flex;align-items:center;gap:18px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
 .brand:hover{text-decoration:none}
 .brand img{width:30px;height:30px;border-radius:7px}
 .brand small{display:block;font-size:10.5px;font-weight:500;color:#9AA7BD;letter-spacing:.02em;line-height:1}
-.nav{display:flex;gap:20px;margin-left:8px}
-.nav a{color:#C9D3E4;font-size:14.5px;font-weight:500}
+.nav{display:flex;gap:13px;margin-left:4px}
+.nav a{color:#C9D3E4;font-size:13.5px;font-weight:500;white-space:nowrap}
 .nav a:hover{color:#fff;text-decoration:none}
 .topbar .spacer{flex:1}
+.topbar .btn{padding:10px 18px;font-size:14px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   padding:11px 22px;border-radius:10px;border:1px solid transparent;
@@ -526,6 +527,34 @@ summary .plus::after{top:0;bottom:0;left:8px;width:2px}
 details[open] summary .plus::after{transform:scaleY(0)}
 details .answer{padding:0 22px 20px;color:var(--ink-2);font-size:15.5px;max-width:680px;margin:0}
 
+/* ===== Документация ===== */
+.docs-band{background:var(--surface);border-block:1px solid var(--line)}
+.docs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.doc-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 24px;display:flex;flex-direction:column;gap:9px;
+}
+.doc-card h3{font-size:17.5px;letter-spacing:-.01em;color:var(--ink)}
+.doc-card .doc-meta{margin:0;color:var(--ink-3);font-size:13.5px;line-height:1.5}
+.doc-card .doc-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;padding-top:8px}
+.doc-card .doc-links a{
+  color:var(--accent);font-size:14.5px;font-weight:600;
+  border-bottom:1px solid rgba(47,91,234,.35);padding-bottom:2px;
+}
+@media (min-width:760px){
+  .doc-card .doc-links a{white-space:nowrap}
+}
+.doc-card .doc-links a:hover{color:var(--accent-hover);border-color:var(--accent-hover);text-decoration:none}
+.docs-foot{
+  display:grid;grid-template-columns:1fr 1.4fr;gap:26px 40px;align-items:start;
+  margin-top:26px;padding-top:24px;border-top:1px solid var(--line);
+}
+.docs-foot h3{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.docs-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.docs-foot li{margin:0}
+.docs-foot a{color:var(--accent);font-weight:600}
+.docs-foot a:hover{color:var(--accent-hover)}
+
 /* ===== Финальный CTA ===== */
 .cta{
   background:
@@ -583,16 +612,23 @@ footer .bottom{
 }
 
 /* ===== Адаптив ===== */
+@media (max-width:1180px){
+  /* Шапка на ≤1180 px: горизонтальное меню + CTA не влезают (7 пунктов) —
+     переключаем на бургер. Горизонтальное меню остаётся от 1181 px. */
+  .topbar .btn{display:none}          /* CTA остаётся в hero и в S10 */
+  .nav{
+    display:none;position:absolute;top:60px;left:0;right:0;
+    background:var(--header);flex-direction:column;gap:0;
+    padding:10px 24px 18px;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:12px 0;font-size:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .burger{display:block}
+}
 @media (max-width:1060px){
   .float-cmp{left:6px;bottom:18px;width:230px}
   .flow{grid-template-columns:repeat(4,minmax(0,1fr))}
   .flow li::after{content:""}
-  /* Шапка на 901–1060 px: горизонтальное меню остаётся, но плотнее —
-     иначе логотип + 6 пунктов + CTA не влезают и пункты рвутся по буквам. */
-  .topbar .container{gap:14px}
-  .nav{gap:14px;margin-left:2px}
-  .nav a{font-size:13.5px;white-space:nowrap}
-  .topbar .btn{padding:10px 16px;font-size:14px}
 }
 @media (max-width:900px){
   .section{padding:64px 0}
@@ -603,18 +639,6 @@ footer .bottom{
   .scenes,.scope{grid-template-columns:1fr}
   footer .cols{grid-template-columns:1fr 1fr}
   .shot-float{display:none}
-
-  /* Шапка на ≤900 px: только здесь происходит переход в мобильный режим.
-     Горизонтальное меню при 761–900 px не влезало и разваливалось. */
-  .topbar .btn{display:none}          /* CTA остаётся в hero и в S10 */
-  .nav{
-    display:none;position:absolute;top:60px;left:0;right:0;
-    background:var(--header);flex-direction:column;gap:0;
-    padding:10px 24px 18px;border-bottom:1px solid rgba(255,255,255,.1);
-  }
-  .nav.open{display:flex}
-  .nav a{padding:12px 0;font-size:16px;border-bottom:1px solid rgba(255,255,255,.07)}
-  .burger{display:block}
 }
 @media (max-width:760px){
   .brand small{display:none}
@@ -662,7 +686,7 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
 /* Flex-элементы, которые обязаны сжиматься, а не выпирать */
 .brand{min-width:0}
 .brand span{min-width:0}
-.topbar .container{flex-wrap:nowrap;gap:20px}
+.topbar .container{flex-wrap:nowrap;gap:18px}
 .topbar .btn{flex:0 0 auto}
 .topbar .burger{flex:none}
 .btn{max-width:100%}
@@ -683,6 +707,10 @@ a,.doc-link,.req,.system-line,.hero-note,summary,.answer{overflow-wrap:anywhere}
   .topbar .container{gap:12px}
   .topbar .brand span{display:none}
   .topbar .btn{font-size:13.5px;padding:9px 14px}
+}
+@media (max-width:760px){
+  .docs-grid{grid-template-columns:1fr}
+  .docs-foot{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   .flow{grid-template-columns:1fr 1fr}
@@ -990,6 +1018,7 @@ p.mt-18{margin-top:18px}
       <a href="#s6">Способы связи</a>
       <a href="#s7">Роли</a>
       <a href="#s9">Вопросы</a>
+      <a href="#s-docs">Документация</a>
     </nav>
     <span class="spacer"></span>
     <a class="btn btn-primary" href="mailto:info@stream-cad.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%A1%D0%9E%D0%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC-%D0%BA%D0%B0%D0%B4">Запросить демонстрацию</a>
@@ -1994,6 +2023,128 @@ p.mt-18{margin-top:18px}
           <summary>Что уже умеют ИИ-агенты Института?<span class="plus" aria-hidden="true"></span></summary>
           <p class="answer">В СОД — раздел «ИИ-агенты»: 28 должностей-агентов, 258 навыков (37 дисциплин × стадии ПП/ПД/РД × 5 функций; не все комбинации применимы: 53 пары «дисциплина × стадия» × 5 функций минус 7 = 258), конструктор из 27 шаблонов. С 27.12.2026 — пилотная активация: 258 навыков одобрены в пилотном режиме, 260 активных выдач; это не экспертная аттестация, 1223 нормативных ориентира ждут проверки. Агент только предлагает результат, статусы документов не меняет. Руководство — <a href="docs/ai-agents-sod-user-guide_2026-12-27.html">«ИИ-агенты СОД: руководство пользователя»</a>.</p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Документация ================= -->
+  <section class="section docs-band" id="s-docs" aria-labelledby="s-docs-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Материалы и документация</span>
+        <h2 id="s-docs-title">Документация</h2>
+        <p>Все материалы комплекса — руководства, справочники и презентации по СОД «Стрим-кад» и ГИП-Ассистенту. HTML-версии читают прямо на странице, PDF — скачивают и передают коллегам.</p>
+      </div>
+
+      <div class="docs-grid">
+        <article class="doc-card reveal">
+          <h3>Презентация СОД</h3>
+          <p class="doc-meta">PDF · 15 стр. · 6,7 МБ</p>
+          <div class="doc-links">
+            <a href="docs/stream-cad-presentation.pdf" download>Скачать PDF</a>
+          </div>
+        </article>
+
+        <article class="doc-card reveal">
+          <h3>Руководство пользователя СОД</h3>
+          <p class="doc-meta">PDF · 42 стр. · 3,3 МБ</p>
+          <div class="doc-links">
+            <a href="docs/stream-cad-user-guide.pdf" download>Скачать PDF</a>
+          </div>
+        </article>
+
+        <article class="doc-card reveal">
+          <h3>Карта возможностей и разделов СОД</h3>
+          <p class="doc-meta">HTML и PDF · 2026-12-29</p>
+          <div class="doc-links">
+            <a href="docs/karta-vozmozhnostey-sod_2026-12-29.html">Читать HTML</a>
+            <a href="docs/karta-vozmozhnostey-sod_2026-12-29.pdf" download>Скачать PDF</a>
+          </div>
+        </article>
+
+        <article class="doc-card reveal">
+          <h3>Как собрать граф агента</h3>
+          <p class="doc-meta">HTML и PDF · 2026-12-29</p>
+          <div class="doc-links">
+            <a href="docs/kak-sobrat-graf-agenta_2026-12-29.html">Читать HTML</a>
+            <a href="docs/kak-sobrat-graf-agenta_2026-12-29.pdf" download>Скачать PDF</a>
+          </div>
+        </article>
+
+        <article class="doc-card reveal">
+          <h3>ИИ-агенты СОД: руководство пользователя</h3>
+          <p class="doc-meta">HTML и PDF · 14 стр. · 0,8 МБ</p>
+          <div class="doc-links">
+            <a href="docs/ai-agents-sod-user-guide_2026-12-27.html">Читать HTML</a>
+            <a href="docs/ai-agents-sod-user-guide_2026-12-27.pdf" download>Скачать PDF (14 стр., 0,8 МБ)</a>
+          </div>
+        </article>
+
+        <article class="doc-card reveal">
+          <h3>ИИ-Институт СОД: администрирование и настройка</h3>
+          <p class="doc-meta">HTML и PDF · 24 стр. · 1,1 МБ</p>
+          <div class="doc-links">
+            <a href="docs/ai-institute-sod-admin-guide_2026-12-27.html">Читать HTML</a>
+            <a href="docs/ai-institute-sod-admin-guide_2026-12-27.pdf" download>Скачать PDF (24 стр., 1,1 МБ)</a>
+          </div>
+        </article>
+
+        <article class="doc-card reveal">
+          <h3>API ИИ-агентов: справочник интегратора</h3>
+          <p class="doc-meta">HTML и PDF · 34 стр. · 1,8 МБ</p>
+          <div class="doc-links">
+            <a href="docs/api-agent-builder-reference_2026-12-27.html">Читать HTML</a>
+            <a href="docs/api-agent-builder-reference_2026-12-27.pdf" download>Скачать PDF (34 стр., 1,8 МБ)</a>
+          </div>
+        </article>
+
+        <article class="doc-card reveal">
+          <h3>OpenAPI 3.1 — контракты комплекса</h3>
+          <p class="doc-meta">YAML · СОД K7 · GIP gateway · GIP BFF</p>
+          <div class="doc-links">
+            <a href="docs/api/sod-k7-agent-builder-openapi.yaml" download>Скачать СОД K7</a>
+            <a href="docs/api/gip-agent-gateway-tools-openapi.yaml" download>Скачать GIP gateway</a>
+            <a href="docs/api/gip-bff-agent-builder-openapi.yaml" download>Скачать GIP BFF</a>
+          </div>
+        </article>
+
+        <article class="doc-card reveal">
+          <h3>Презентация продукта ГИП-Ассистент</h3>
+          <p class="doc-meta">PDF · 20 стр. · 3,4 МБ</p>
+          <div class="doc-links">
+            <a href="docs/gip-assistant-presentation.pdf" download>Скачать PDF</a>
+          </div>
+        </article>
+
+        <article class="doc-card reveal">
+          <h3>Философия комплекса</h3>
+          <p class="doc-meta">PDF · 4 стр. · 0,3 МБ</p>
+          <div class="doc-links">
+            <a href="docs/stream-harness-philosophy.pdf" download title="Философия комплекса — PDF, 4 страницы, скачать">Скачать PDF</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="docs-foot reveal">
+        <div class="docs-group">
+          <h3>Сайт и связь</h3>
+          <ul>
+            <li><a href="https://gip-assistant.ru/">ГИП-Ассистент — сайт продукта</a></li>
+            <li><a href="mailto:info@stream-cad.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%A1%D0%9E%D0%94%20%D0%A1%D1%82%D1%80%D0%B8%D0%BC-%D0%BA%D0%B0%D0%B4">Поддержка — info@stream-cad.ru</a></li>
+          </ul>
+        </div>
+        <div class="docs-group">
+          <h3>Разделы сайта</h3>
+          <ul>
+            <li><a href="#s2">Устройство</a></li>
+            <li><a href="#s4">СОД «Стрим-кад»</a></li>
+            <li><a href="#s5">ГИП-Ассистент</a></li>
+            <li><a href="#s-institute">ИИ-агенты Института</a></li>
+            <li><a href="#s6">Способы связи</a></li>
+            <li><a href="#s8">Границы</a></li>
+            <li><a href="#s9">Вопросы и ответы</a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
