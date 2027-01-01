@@ -69,9 +69,9 @@
 
 Решения по спорным путям:
 
-- **`docs/` — публикуется.** В `index.html` есть ссылки на все 7 PDF из `docs/`
+- **`docs/` — публикуется.** В `index.html` есть ссылки на все 8 PDF из `docs/`
   (`stream-cad-presentation.pdf`, `gip-assistant-presentation.pdf`, `stream-cad-user-guide.pdf`,
-  `stream-harness-philosophy.pdf`, `ai-agents-sod-user-guide_2026-12-27.pdf`,
+  `stream-harness-philosophy.pdf`, `novoe-razdelenie-truda_2027-01-01.pdf`, `ai-agents-sod-user-guide_2026-12-27.pdf`,
   `ai-institute-sod-admin-guide_2026-12-27.pdf`, `api-agent-builder-reference_2026-12-27.pdf`),
   а также на 3 HTML-руководства, 3 YAML OpenAPI, 8 SVG-схем и 2 шрифта. Их убирать нельзя:
   кнопки «презентация»/«руководство» и API-документация на странице перестанут работать.
