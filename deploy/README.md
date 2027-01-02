@@ -69,11 +69,14 @@
 
 Решения по спорным путям:
 
-- **`docs/` — публикуется.** В `index.html` есть ссылки на все 8 PDF из `docs/`
+- **`docs/` — публикуется.** В `index.html` есть ссылки на все 10 PDF из `docs/`
   (`stream-cad-presentation.pdf`, `gip-assistant-presentation.pdf`, `stream-cad-user-guide.pdf`,
+  `karta-vozmozhnostey-sod_2026-12-29.pdf`, `kak-sobrat-graf-agenta_2026-12-29.pdf`,
   `stream-harness-philosophy.pdf`, `novoe-razdelenie-truda_2027-01-02.pdf`, `ai-agents-sod-user-guide_2026-12-27.pdf`,
   `ai-institute-sod-admin-guide_2026-12-27.pdf`, `api-agent-builder-reference_2026-12-27.pdf`),
-  а также на 3 HTML-руководства, 3 YAML OpenAPI, 8 SVG-схем и 2 шрифта. Их убирать нельзя:
+  а также на 5 HTML-документов (`karta-vozmozhnostey-sod_2026-12-29.html`, `kak-sobrat-graf-agenta_2026-12-29.html`,
+  `ai-agents-sod-user-guide_2026-12-27.html`, `ai-institute-sod-admin-guide_2026-12-27.html`,
+  `api-agent-builder-reference_2026-12-27.html`), 3 YAML OpenAPI, 8 SVG-схем и 2 шрифта. Их убирать нельзя:
   кнопки «презентация»/«руководство» и API-документация на странице перестанут работать.
   PDF уже сжаты, gzip для них в nginx не нужен.
 - **`screenshots/` — публикуется целиком.** Страница ссылается на `.webp`-версии и `print-form.png`;
